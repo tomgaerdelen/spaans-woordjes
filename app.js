@@ -94,8 +94,8 @@ function home() {
   praat(kies(["¡Hola! Ik ben Kiko. Kies een tegel!", "¡Hola! Spring je mee? Kies een tegel.", "¡Vamos, kangoeroes! Kies een tegel."]));
   const nieuwste = Math.max(...LESSEN.map(l => l.nr));
   scherm.innerHTML = `<h1>Spaanse woordjes</h1><div class="tegels">
-    <a class="tegel alles" href="#alles">${hoeken}<span class="pl">🌈</span><b>Alles door elkaar</b><small>${ALLE.length} woorden van het hele jaar</small><span class="maat">${maat(ALLE)}</span></a>
-    ${[...LESSEN].reverse().map(l => {
+    <a class="tegel alles" href="#alles">${hoeken}<svg class="vlag" viewBox="0 0 30 20" aria-hidden="true"><path fill="#c60b1e" d="M0 0H30V20H0Z"/><path fill="#ffc400" d="M0 5H30V15H0Z"/></svg><b>Alles door elkaar</b><small>${ALLE.length} woorden van het hele jaar</small><span class="maat">${maat(ALLE)}</span></a>
+    ${[...LESSEN].sort((a, b) => a.nr - b.nr).map(l => {
       const lijst = ALLE.filter(w => w.les === l.nr);
       return `<a class="tegel" style="--k:${KLEUREN[(l.nr - 1) % KLEUREN.length]}" href="#les${l.nr}">${hoeken}${l.nr === nieuwste ? '<span class="nieuw">nieuw</span>' : ""}
         <span class="pl">${l.plaatje}</span><small>Les ${l.nr}</small><b>${l.titel}</b><span class="maat">${maat(lijst)}</span></a>`;
