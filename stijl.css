@@ -1,0 +1,111 @@
+:root{
+  --kobalt:#1d4e9e; --zon:#ffc83d; --tomaat:#e2483d; --blad:#2e9e6b;
+  --tegel:#f7faff; --inkt:#14213d; --lucht:#dcebff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{
+  font-family:Nunito,system-ui,sans-serif;font-weight:600;color:var(--inkt);
+  background:var(--lucht) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cg fill='none' stroke='%231d4e9e' stroke-opacity='.11' stroke-width='2'%3E%3Ccircle cx='0' cy='0' r='28'/%3E%3Ccircle cx='80' cy='0' r='28'/%3E%3Ccircle cx='0' cy='80' r='28'/%3E%3Ccircle cx='80' cy='80' r='28'/%3E%3Cpath d='M40 22 58 40 40 58 22 40Z'/%3E%3C/g%3E%3C/svg%3E");
+  min-height:100vh;padding:0 14px 40px;-webkit-tap-highlight-color:transparent;
+}
+h1,h2,h3,.groot,button,.tegel{font-family:"Baloo 2",Nunito,sans-serif}
+main,.kop{max-width:720px;margin:0 auto}
+button{font:inherit;font-family:"Baloo 2",sans-serif;font-weight:600;color:inherit;cursor:pointer;border:0;background:none}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:4px solid var(--tomaat);outline-offset:3px}
+
+.kop{display:flex;align-items:center;gap:8px;padding:10px 0}
+.terug{font-size:2.4rem;line-height:1;width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center;padding-bottom:6px;box-shadow:0 4px 0 #b7cdee;flex:none}
+.papegaai{width:64px;height:64px;flex:none}
+.papegaai.blij{animation:spring .7s ease}
+.wolkje{position:relative;background:#fff;border-radius:18px;padding:6px 14px;font-family:"Baloo 2";font-size:1.15rem;margin-right:auto;min-width:0}
+.wolkje::before{content:"";position:absolute;left:-9px;top:50%;margin-top:-8px;border:8px solid transparent;border-right-color:#fff;border-left:0;border-right-width:10px}
+.sterren{background:var(--zon);border-radius:99px;padding:6px 12px;font-family:"Baloo 2";white-space:nowrap}
+.geluid{font-size:1.4rem;width:42px;height:42px;flex:none}
+@keyframes spring{30%{transform:translateY(-14px) rotate(-10deg)}60%{transform:translateY(0) rotate(8deg)}}
+
+h1{font-size:clamp(2rem,8vw,3rem);line-height:1.05;text-align:center;color:var(--kobalt);margin:8px 0 18px}
+h2{font-size:1.6rem;text-align:center;line-height:1.15;margin:4px 0 14px}
+
+/* tegels: keramische azulejos */
+.tegels{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.tegel{
+  position:relative;aspect-ratio:1;border-radius:14px;background:var(--tegel);
+  border:7px solid var(--k);box-shadow:0 7px 0 rgba(20,33,61,.22);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px;
+  transition:transform .12s;overflow:hidden;
+}
+.tegel:hover{transform:translateY(-3px) rotate(-1deg)}
+.tegel:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(20,33,61,.22)}
+.tegel i{position:absolute;width:56px;height:56px;border-radius:50%;border:8px double var(--k);opacity:.45}
+.tegel i:nth-of-type(1){left:-30px;top:-30px}.tegel i:nth-of-type(2){right:-30px;top:-30px}
+.tegel i:nth-of-type(3){left:-30px;bottom:-30px}.tegel i:nth-of-type(4){right:-30px;bottom:-30px}
+.tegel .pl{font-size:2.6rem;line-height:1.2}
+.tegel b{font-size:1.1rem;line-height:1.1}
+.tegel small{font-family:Nunito;font-size:.85rem}
+.tegel .maat{font-size:1rem;letter-spacing:2px}
+.tegel.alles{grid-column:1/-1;aspect-ratio:auto;min-height:150px;--k:var(--zon);background:var(--kobalt);color:#fff;border-style:solid}
+.tegel.alles i{border-color:var(--zon);opacity:.8}
+.tegel.alles b{font-size:1.7rem}
+.nieuw{position:absolute;top:8px;right:8px;background:var(--tomaat);color:#fff;border-radius:99px;padding:0 9px;font-size:.8rem;transform:rotate(8deg)}
+
+/* spelkeuze */
+.spellen{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.spel{display:flex;align-items:center;gap:14px;text-align:left;background:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 6px 0 var(--k);border:3px solid var(--k)}
+.spel span{font-size:2.2rem}
+.spel b{display:block;font-size:1.3rem;line-height:1.1}
+.spel small{font-family:Nunito;font-size:.9rem}
+.lijst{margin-top:24px;background:#fff;border-radius:18px;padding:6px 14px}
+.lijst summary{font-family:"Baloo 2";font-size:1.2rem;cursor:pointer;padding:6px 0}
+.lijst div{display:grid;grid-template-columns:34px 1fr 1fr 40px;align-items:center;gap:6px;border-top:2px dashed var(--lucht);padding:6px 0}
+
+.balk{height:16px;border-radius:99px;background:#fff;overflow:hidden;margin-bottom:16px}
+.balk i{display:block;height:100%;background:var(--blad);transition:width .3s}
+
+.richting{display:flex;justify-content:center;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.richting button{background:#fff;border-radius:99px;padding:5px 14px;border:3px solid var(--kobalt)}
+.richting button[aria-pressed=true]{background:var(--kobalt);color:#fff}
+
+/* flashcard */
+.kaartvak{perspective:1000px;max-width:460px;margin:0 auto}
+.kaart{position:relative;width:100%;height:300px;transform-style:preserve-3d;transition:transform .45s;display:block}
+.kaart.om{transform:rotateY(180deg)}
+.zijde{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;border:9px solid var(--kobalt);background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;text-align:center}
+.zijde.achter{transform:rotateY(180deg);border-color:var(--zon);background:#fffaea}
+.zijde .pl{font-size:4.5rem;line-height:1.1}
+.groot{font-size:clamp(1.8rem,7vw,2.6rem);line-height:1.15;font-weight:800;overflow-wrap:anywhere}
+
+.knoppen{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.knop{background:var(--k,var(--kobalt));color:#fff;border-radius:16px;padding:10px 24px;font-size:1.25rem;box-shadow:0 5px 0 rgba(20,33,61,.3)}
+.knop:active{transform:translateY(4px);box-shadow:none}
+.knop.wit{background:#fff;color:var(--inkt)}
+
+.vraag{background:#fff;border-radius:22px;border:7px solid var(--kobalt);text-align:center;padding:18px 12px;margin-bottom:16px}
+.vraag .pl{font-size:3.5rem;line-height:1.2}
+.keuzes{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.keuze{background:#fff;border-radius:16px;padding:14px;font-size:1.35rem;box-shadow:0 5px 0 #a9c3ea;min-height:64px}
+.keuze.juist{background:var(--blad);color:#fff;animation:spring .5s}
+.keuze.fout{background:var(--tomaat);color:#fff;animation:schud .4s}
+@keyframes schud{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+
+.typ input{width:100%;font:800 1.6rem "Baloo 2";text-align:center;padding:12px;border-radius:16px;border:4px solid var(--kobalt)}
+.tekens{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.tekens button{background:#fff;border-radius:10px;min-width:36px;height:42px;font-size:1.4rem;box-shadow:0 3px 0 #a9c3ea}
+.uitleg{text-align:center;font-size:1.2rem;margin-top:14px;min-height:2em}
+
+.memory{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(min-width:560px){.memory{grid-template-columns:repeat(4,1fr)}}
+.m{min-height:105px;border-radius:14px;padding:6px;background:var(--kobalt);border:5px solid var(--zon);color:#fff;font-size:2rem;overflow-wrap:anywhere}
+.m.open{background:#fff;color:var(--inkt);font-size:1.05rem;line-height:1.2}
+.m.klaar{background:var(--blad);border-color:var(--blad);color:#fff;font-size:1.05rem;line-height:1.2}
+
+.einde{text-align:center;background:#fff;border-radius:24px;border:9px solid var(--zon);padding:24px 16px}
+.einde .pl{font-size:5rem;line-height:1.2}
+.einde .rij{font-size:2.6rem;letter-spacing:6px}
+
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
+.pop{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);z-index:10;pointer-events:none;font:800 clamp(2.4rem,11vw,4.5rem) "Baloo 2";color:var(--tomaat);text-shadow:-3px -3px 0 #fff,3px -3px 0 #fff,-3px 3px 0 #fff,3px 3px 0 #fff,0 8px 0 rgba(20,33,61,.25);white-space:nowrap;animation:pop 1.2s ease forwards}
+@keyframes pop{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.15) rotate(-5deg)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-90%) scale(1)}}
+@media(max-width:420px){.papegaai{width:48px;height:48px}.wolkje{font-size:.95rem;padding:5px 10px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}.pop{animation:none}}
