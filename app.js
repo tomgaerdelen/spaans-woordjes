@@ -52,7 +52,7 @@ $("#geluid").onclick = () => { bewaar.stil = !bewaar.stil; opslaan(); toonGeluid
 const LOF = ["¡Muy bien!", "¡Genial!", "¡Fantástico!", "¡Súper!", "¡Bravo!", "¡Olé!", "¡Excelente!", "¡Perfecto!"];
 const TROOST = ["Bijna! Volgende keer lukt het.", "Niet erg, zo leer je!", "Goed geprobeerd!", "Kijk even goed en onthoud."];
 const praat = t => $("#wolkje").textContent = t;
-function spring() { const p = $("#papegaai"); p.classList.remove("blij"); void p.offsetWidth; p.classList.add("blij"); }
+function spring() { const p = $("#kiko"); p.classList.remove("blij"); void p.offsetWidth; p.classList.add("blij"); }
 let reeks = 0;
 function goed() {
   reeks++; bewaar.sterren++; opslaan(); $("#sterren").textContent = bewaar.sterren;
@@ -91,7 +91,7 @@ const later = (fn, ms) => { const b = beurt; setTimeout(() => { if (b === beurt)
 const hoeken = "<i></i><i></i><i></i><i></i>";
 
 function home() {
-  praat(kies(["¡Hola! Kies een tegel.", "¡Hola! Zin om te oefenen?", "¡Vamos! We beginnen."]));
+  praat(kies(["¡Hola! Ik ben Kiko. Kies een tegel!", "¡Hola! Spring je mee? Kies een tegel.", "¡Vamos, kangoeroes! Kies een tegel."]));
   const nieuwste = Math.max(...LESSEN.map(l => l.nr));
   scherm.innerHTML = `<h1>Spaanse woordjes</h1><div class="tegels">
     <a class="tegel alles" href="#alles">${hoeken}<span class="pl">🌈</span><b>Alles door elkaar</b><small>${ALLE.length} woorden van het hele jaar</small><span class="maat">${maat(ALLE)}</span></a>
@@ -110,7 +110,7 @@ const SPELLEN = [
   ["typ", "✏️", "Schrijven", "Typ het Spaanse woord", "#e07a00"]
 ];
 function menu(sleutel, lijst, titel) {
-  praat("Wat wil je doen?");
+  praat("Wat gaan we doen?");
   scherm.innerHTML = `<h2>${titel}</h2><div class="spellen">${SPELLEN.map(([s, pl, naam, uitleg, k]) =>
     `<a class="spel" style="--k:${k}" href="#${sleutel}/${s}"><span>${pl}</span><div><b>${naam}</b><small>${uitleg}</small></div></a>`).join("")}</div>
     <details class="lijst"><summary>📖 Bekijk de woorden</summary>${lijst.map((w, i) =>
@@ -129,8 +129,8 @@ function richtingKnoppen(opnieuw) {
 function einde(juist, totaal, opnieuw, sleutel) {
   const deel = juist / totaal, n = deel >= .9 ? 3 : deel >= .65 ? 2 : 1;
   const [pl, tekst] = n === 3 ? ["🏆", "¡Fantástico! Wat ben jij goed!"] : n === 2 ? ["🎉", "¡Muy bien! Knap gedaan!"] : ["💪", "Goed geoefend! Nog een keer en je kent ze nog beter."];
-  praat(n > 1 ? "¡Bravo!" : "¡Vamos!"); spring(); toon([523, 659, 784, 1047]); if (n > 1) confetti(180);
-  scherm.innerHTML = `<div class="einde"><div class="pl">${pl}</div><h2>${tekst}</h2><div class="rij">${"⭐".repeat(n)}</div>
+  praat(n > 1 ? "¡Bravo! Ik spring van blijdschap!" : "¡Vamos! Ik help je."); spring(); toon([523, 659, 784, 1047]); if (n > 1) confetti(180);
+  scherm.innerHTML = `<div class="einde"><img src="kiko.svg?v=2" alt=""><div class="pl">${pl}</div><h2>${tekst}</h2><div class="rij">${"⭐".repeat(n)}</div>
     <h2>${juist} van de ${totaal} meteen juist</h2>
     <div class="knoppen"><button class="knop" id="nog">Nog een keer</button><a class="knop wit" href="#${sleutel}">Ander spel</a></div></div>`;
   $("#nog").onclick = () => { beurt++; opnieuw(); };
@@ -255,6 +255,7 @@ function route() {
   const terug = $("#terug");
   terug.hidden = !lijst; terug.href = spel ? "#" + sleutel : "#";
   window.scrollTo(0, 0);
+  document.body.classList.toggle("thuis", !lijst);
   if (!lijst) return home();
   const titel = les ? `Les ${les.nr}: ${les.titel}` : "Alles door elkaar";
   if (spel === "kaarten") kaarten(lijst, sleutel);
