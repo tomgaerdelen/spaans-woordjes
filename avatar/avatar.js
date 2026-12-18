@@ -12,11 +12,11 @@
   /* ── 1. Levels (6 rangen) ── */
   const LEVELS = [
     { level: 1, xp: 0,    title: "Hola-Starter",      es: "¡Hola!",     emoji: "👋" },
-    { level: 2, xp: 100,  title: "Woorden-Ontdekker", es: "Explorador", emoji: "🧭" },
-    { level: 3, xp: 250,  title: "Reiziger",          es: "Viajero",    emoji: "🎒" },
-    { level: 4, xp: 450,  title: "Fiesta-Vriend",     es: "Amigo",      emoji: "🎉" },
-    { level: 5, xp: 700,  title: "Taal-Avonturier",   es: "Aventurero", emoji: "🚀" },
-    { level: 6, xp: 1000, title: "¡Campeón!",         es: "Campeón",    emoji: "👑" }
+    { level: 2, xp: 500, title: "Woorden-Ontdekker", es: "Explorador", emoji: "🧭" },
+    { level: 3, xp: 1500, title: "Reiziger",          es: "Viajero",    emoji: "🎒" },
+    { level: 4, xp: 3500, title: "Fiesta-Vriend",     es: "Amigo",      emoji: "🎉" },
+    { level: 5, xp: 7000, title: "Taal-Avonturier",   es: "Aventurero", emoji: "🚀" },
+    { level: 6, xp: 12000, title: "¡Campeón!",         es: "Campeón",    emoji: "👑" }
   ];
 
   /* ── 2. Badges (badges geven geen extra sterren) ── */
