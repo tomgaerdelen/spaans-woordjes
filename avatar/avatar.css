@@ -498,6 +498,13 @@
   color: #4f5f82;
 }
 
+.sa-empty { grid-column: 1 / -1; background: #fff; border: 2px dashed #c3d8f7; border-radius: 14px; padding: 12px; }
+.sa-confirm { position: fixed; inset: 0; z-index: 950; background: rgba(20, 33, 61, 0.65); display: flex; padding: 14px; overflow-y: auto; }
+.sa-confirm-card { margin: auto; width: min(340px, 100%); background: var(--sa-tegel); border: 6px solid var(--sa-zon); border-radius: 24px; padding: 14px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; font-family: Nunito, sans-serif; color: var(--sa-inkt); }
+.sa-confirm-card b { font-family: "Baloo 2", sans-serif; font-size: 1.35rem; line-height: 1.1; }
+.sa-confirm-card .sa-stage { max-width: min(250px, 40vh); flex: none; }
+.sa-confirm-card .sa-btn { font-size: 1.1rem; }
+
 /* Badges grid */
 .sa-badges-grid {
   display: grid;

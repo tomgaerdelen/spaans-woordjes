@@ -975,14 +975,44 @@
       renderModalContent();
       return;
     }
-    if (curLevel < item.level) {
-      showToast("🔒", "Nog even oefenen!", `Beschikbaar vanaf Level ${item.level}.`);
-      return;
-    }
-    if (state.coins < item.price) {
-      showToast("⭐", "Nog even sparen", `Je hebt nog ${item.price - state.coins} sterren nodig.`);
-      return;
-    }
+    showPreview(catKey, item);
+  }
+
+  function closePreview() {
+    const el = backdropEl && backdropEl.querySelector(".sa-confirm");
+    if (el) el.remove();
+    return !!el;
+  }
+
+  function showPreview(catKey, item) {
+    closePreview();
+    const locked = getLevelInfo().level < item.level;
+    const short = item.price - state.coins;
+    const hint = locked ? `🔒 Kan vanaf level ${item.level}. Blijf oefenen!`
+      : short > 0 ? `Nog ${short} ${short === 1 ? "ster" : "sterren"} sparen.`
+      : `Je hebt ⭐ ${state.coins}. Daarna nog ⭐ ${-short}.`;
+    const el = document.createElement("div");
+    el.className = "sa-confirm";
+    el.innerHTML = `<div class="sa-confirm-card">
+      <b>${item.name}</b><small lang="es">${item.es}</small>
+      <div class="sa-stage">${renderAvatarSVG({ ...state.equipped, [catKey]: item.id })}</div>
+      <p>${hint}</p>
+      <div class="sa-preview-actions">
+        <button type="button" class="sa-btn" data-no>${locked || short > 0 ? "Terug" : "Niet nu"}</button>
+        ${locked || short > 0 ? "" : `<button type="button" class="sa-btn blad" data-yes>Koop voor ⭐ ${item.price}</button>`}
+      </div>
+    </div>`;
+    backdropEl.appendChild(el);
+    el.onclick = e => { if (e.target === el) closePreview(); };
+    el.querySelector("[data-no]").onclick = closePreview;
+    const yes = el.querySelector("[data-yes]");
+    if (yes) yes.onclick = () => buyItem(catKey, item);
+    (yes || el.querySelector("[data-no]")).focus();
+  }
+
+  function buyItem(catKey, item) {
+    if (state.owned.includes(item.id) || state.coins < item.price || getLevelInfo().level < item.level) return;
+    closePreview();
     state.coins -= item.price;
     state.owned.push(item.id);
     state.equipped[catKey] = item.id;
@@ -990,6 +1020,18 @@
     showToast(item.icon, `${item.name} gekocht!`, "Meteen aangetrokken.", "badge");
     shootConfetti(50);
     renderModalContent();
+  }
+
+  /* een paar dingen die nu binnen budget zijn: om de beurt uit elke categorie */
+  function affordableItems(max = 8) {
+    const level = getLevelInfo().level;
+    const perCat = CATEGORIES.filter(c => CATALOG[c.key]).map(c => CATALOG[c.key]
+      .filter(i => !state.owned.includes(i.id) && level >= i.level && state.coins >= i.price)
+      .map(i => ({ ...i, cat: c.key })));
+    const out = [];
+    for (let r = 0; out.length < max && perCat.some(l => l[r]); r++)
+      perCat.forEach(l => { if (l[r] && out.length < max) out.push(l[r]); });
+    return out;
   }
 
   function randomizeAvatar() {
@@ -1046,6 +1088,8 @@
       if (e.target === backdropEl) closeStudioModal();
     });
     document.body.appendChild(backdropEl);
+    if (affordableItems(1).length) activeCat = "nu";
+    else if (activeCat === "nu") activeCat = "bg";
     renderModalContent();
     document.addEventListener("keydown", onEsc);
   }
@@ -1058,7 +1102,7 @@
   }
 
   function onEsc(e) {
-    if (e.key === "Escape") closeStudioModal();
+    if (e.key === "Escape" && !closePreview()) closeStudioModal();
   }
 
   function renderSubOptions() {
@@ -1099,6 +1143,7 @@
   function renderModalContent() {
     if (!backdropEl) return;
     const info = getLevelInfo();
+    const shopScroll = backdropEl.querySelector(".sa-body")?.scrollTop || 0;
     const xpText = info.next ? `${state.xp} / ${info.next.xp} XP` : `${state.xp} XP (MAX!)`;
 
     const studioHTML = `
@@ -1117,15 +1162,17 @@
         </div>
         <div class="sa-shop-col">
           <div class="sa-cats">
+            <button type="button" class="sa-cat" data-cat="nu" aria-pressed="${activeCat === "nu"}">🎁 Nu te koop</button>
             ${CATEGORIES.map(c => `<button type="button" class="sa-cat" data-cat="${c.key}" aria-pressed="${activeCat === c.key}">${c.icon} ${c.label}</button>`).join("")}
           </div>
           ${renderSubOptions()}
           ${activeCat === "body"
             ? `<p style="font-size:.9rem;color:#4b5d82;background:#fff;padding:12px;border-radius:14px;border:2px dashed #c3d8f7;">Kies hierboven jouw huidskleur en lichaamsvorm. Alle brillen, kapsels en hoeden passen er automatisch perfect op!</p>`
             : `<div class="sa-items">
-                ${(CATALOG[activeCat] || []).map(item => {
+                ${activeCat === "nu" && !affordableItems(1).length ? `<p class="sa-empty">Nog niets binnen je budget. Verdien 10 sterren en kies iets moois!</p>` : ""}
+                ${(activeCat === "nu" ? affordableItems() : CATALOG[activeCat] || []).map(item => {
                   const owned = state.owned.includes(item.id);
-                  const equipped = state.equipped[activeCat] === item.id;
+                  const equipped = state.equipped[item.cat || activeCat] === item.id;
                   const levelOk = info.level >= item.level;
                   const cls = equipped ? "selected" : (!owned && !levelOk ? "locked-level" : "");
                   let tag = "";
@@ -1133,7 +1180,7 @@
                   else if (owned) tag = `<span class="sa-item-badge owned">Van jou</span>`;
                   else if (!levelOk) tag = `<span class="sa-item-badge lvl">🔒 Lvl ${item.level}</span>`;
                   else tag = `<span class="sa-item-badge price">⭐ ${item.price}</span>`;
-                  return `<button type="button" class="sa-item ${cls}" data-item="${item.id}">
+                  return `<button type="button" class="sa-item ${cls}" data-item="${item.id}" data-incat="${item.cat || activeCat}">
                     <span class="sa-item-icon">${item.icon}</span>
                     <span class="sa-item-name">${item.name}</span>
                     <span class="sa-item-es">${item.es}</span>
@@ -1184,6 +1231,7 @@
         ${activeModeTab === "studio" ? studioHTML : badgesHTML}
       </div>`;
 
+    backdropEl.querySelector(".sa-body").scrollTop = shopScroll;
     const stage = backdropEl.querySelector("#sa-stage");
     if (stage) renderPngOverlays(stage);
 
@@ -1213,8 +1261,8 @@
     });
     backdropEl.querySelectorAll("[data-item]").forEach(b => {
       b.onclick = () => {
-        const item = (CATALOG[activeCat] || []).find(i => i.id === b.dataset.item);
-        if (item) selectOrBuyItem(activeCat, item);
+        const item = (CATALOG[b.dataset.incat] || []).find(i => i.id === b.dataset.item);
+        if (item) selectOrBuyItem(b.dataset.incat, item);
       };
     });
   }
