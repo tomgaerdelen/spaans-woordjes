@@ -54,6 +54,7 @@ const TROOST = ["Bijna! Volgende keer lukt het.", "Niet erg, zo leer je!", "Goed
 const praat = t => $("#wolkje").textContent = t;
 function spring() { const p = $("#kiko"); p.classList.remove("blij"); void p.offsetWidth; p.classList.add("blij"); }
 let reeks = 0;
+const herkanst = () => window.SpaansAvatar?.awardPoints({ isRetryCorrect: true, isCorrect: null });
 function goed() {
   reeks++; bewaar.sterren++; opslaan(); $("#sterren").textContent = bewaar.sterren;
   const extra = reeks % 5 === 0;
@@ -63,8 +64,12 @@ function goed() {
   const p = document.createElement("div"); p.className = "pop"; p.textContent = lof; p.setAttribute("aria-hidden", "true");
   document.body.append(p); setTimeout(() => p.remove(), 1200);
   confetti(extra ? 140 : 30);
+  window.SpaansAvatar?.awardPoints({ xp: 10, coins: 1, isCorrect: true, isListen: location.hash.includes("/luister") });
+  const saldo = window.SpaansAvatar?.getState().coins;
+  if (saldo && saldo % 10 === 0) praat("🎁 " + saldo + " sterren! Tik op je avatar en kies iets.");
 }
-function mis() { reeks = 0; praat(kies(TROOST)); toon([240, 180]); }
+function mis() { reeks = 0; praat(kies(TROOST)); toon([240, 180]);
+  window.SpaansAvatar?.awardPoints({ xp: 0, coins: 0, isCorrect: false, isListen: location.hash.includes("/luister") }); }
 
 const doek = $("#confetti"), ctx = doek.getContext("2d");
 let snippers = [], bezig = false;
@@ -127,6 +132,7 @@ function richtingKnoppen(opnieuw) {
 }
 
 function einde(juist, totaal, opnieuw, sleutel) {
+  window.SpaansAvatar?.awardPoints({ xp: 25, coins: 0, completedRound: true, isPerfect: juist === totaal, topic: location.hash });
   const deel = juist / totaal, n = deel >= .9 ? 3 : deel >= .65 ? 2 : 1;
   const [pl, tekst] = n === 3 ? ["🏆", "¡Fantástico! Wat ben jij goed!"] : n === 2 ? ["🎉", "¡Muy bien! Knap gedaan!"] : ["💪", "Goed geoefend! Nog een keer en je kent ze nog beter."];
   praat(n > 1 ? "¡Bravo! Ik spring van blijdschap!" : "¡Vamos! Ik help je."); spring(); toon([523, 659, 784, 1047]); if (n > 1) confetti(180);
@@ -152,7 +158,7 @@ function kaarten(lijst, sleutel) {
     richtingKnoppen(() => kaarten(lijst, sleutel));
     $("#kaart").onclick = () => { const om = $("#kaart").classList.toggle("om"); $("#oordeel").hidden = false; if (om === nl) zeg(w.es); };
     $("#hoor").onclick = () => zeg(w.es);
-    $("#ken").onclick = () => { stapel.shift(); klaar++; if (!gemist.has(w.id)) { meteen++; onthoud(w, true); } goed(); volgende(); };
+    $("#ken").onclick = () => { stapel.shift(); klaar++; if (!gemist.has(w.id)) { meteen++; onthoud(w, true); } goed(); if (gemist.has(w.id)) herkanst(); volgende(); };
     $("#nogniet").onclick = () => { stapel.shift(); stapel.splice(3, 0, w); gemist.add(w.id); onthoud(w, false); reeks = 0; praat("Die komt straks terug."); volgende(); };
   })();
 }
@@ -231,7 +237,7 @@ function typ(lijst, sleutel) {
       if (kaal(invoer.value) === kaal(w.es)) {
         const precies = netjes(invoer.value) === netjes(w.es);
         if (kans === 1) juist++;
-        onthoud(w, kans === 1); goed(); zeg(w.es);
+        onthoud(w, kans === 1); goed(); if (kans === 2) herkanst(); zeg(w.es);
         $("#uit").innerHTML = precies ? `✅ <b lang="es">${w.es}</b>` : `✅ Goed! Let op de streepjes: <b lang="es">${w.es}</b>`;
         af = true;
       } else if (kans === 1) {
@@ -248,6 +254,7 @@ function typ(lijst, sleutel) {
 /* ── navigatie via #les2/memory, zodat de terugknop van de tablet werkt ── */
 function route() {
   beurt++; reeks = 0;
+  window.SpaansAvatar?.closeStudioModal();
   if (window.speechSynthesis) speechSynthesis.cancel();
   const [sleutel, spel] = location.hash.slice(1).split("/");
   const les = LESSEN.find(l => "les" + l.nr === sleutel);
@@ -269,4 +276,6 @@ window.onhashchange = route;
 if (window.speechSynthesis) speechSynthesis.getVoices();
 $("#sterren").textContent = bewaar.sterren;
 toonGeluid();
+window.SpaansAvatar?.init({ userId: "KANGOEROE", startCoins: bewaar.sterren });
+window.SpaansAvatar?.mountWidget("#avatar-slot");
 route();
