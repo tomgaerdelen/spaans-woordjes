@@ -225,7 +225,8 @@
       { id: "sk_cactus",      name: "Vrolijke cactus",  es: "Cactus",         price: 10, level: 1 },
       { id: "sk_papegaai",    name: "Papegaai",         es: "Loro",           price: 10, level: 1 },
       { id: "sk_gekko",       name: "Gekko",            es: "Geco",           price: 10, level: 1 },
-      { id: "sk_zeepaard",    name: "Zeepaardje",       es: "Caballito",      price: 10, level: 2 },
+      { id: "sk_poes",        name: "Poesje",           es: "Gatito",         price: 10, level: 1 },
+      { id: "sk_konijn",      name: "Konijntje",        es: "Conejito",       price: 10, level: 2 },
       { id: "sk_kiko",        name: "Mini-Kiko",        es: "Canguro",        price: 10, level: 2 },
       { id: "sk_stier",       name: "Schattige stier",  es: "Torito",         price: 10, level: 3 },
       { id: "sk_paard",       name: "Paardje",          es: "Caballo",        price: 10, level: 3 },
@@ -1533,19 +1534,37 @@
           ${eye(33, 39, 6)}${eye(65, 39, 6)}
           ${blush(28, 62)}${blush(70, 62)}
           <path d="M40 60 Q49 70 58 60" fill="none" stroke-width="3"/>`);
-      case "sk_zeepaard":
+      case "sk_poes":
         return wrap(`
-          <path d="M54 46 Q86 54 74 80 Q66 94 76 100 Q92 104 90 88" fill="none" stroke="${INK}" stroke-width="36"/>
-          <path d="M54 46 Q86 54 74 80 Q66 94 76 100 Q92 104 90 88" fill="none" stroke="#ffa62b" stroke-width="28"/>
-          <path d="M66 64 q10 3 16 -2 M66 76 q10 3 16 -2" stroke="#f0801e" stroke-width="3" fill="none"/>
-          <path d="M62 58 Q42 56 38 78 Q50 80 62 74 Z" fill="#ffd36b"/>
-          <g fill="#ff6b6b"><path d="M84 42 l14 -4 -5 12 Z"/><path d="M90 60 l14 0 -7 11 Z"/></g>
-          <circle cx="48" cy="34" r="28" fill="#ffa62b"/>
-          <path d="M58 40 Q76 40 82 50 Q86 60 72 62 Q56 62 52 52 Z" fill="#ffc15e"/>
-          <circle cx="70" cy="56" r="1.8" fill="${INK}" stroke="none"/>
-          <path d="M34 8 l4 -12 5 10 5 -11 5 11 5 -9 2 11" fill="#ffd36b"/>
-          ${eye(42, 28, 8)}${blush(34, 44)}
-          <path d="M54 50 Q62 56 70 52" fill="none" stroke-width="2.5"/>`);
+          <path d="M84 96 Q112 98 106 66 Q104 52 94 56" fill="none" stroke="${INK}" stroke-width="17"/>
+          <path d="M84 96 Q112 98 106 66 Q104 52 94 56" fill="none" stroke="#ffb35c" stroke-width="10"/>
+          <ellipse cx="55" cy="80" rx="31" ry="25" fill="#ffb35c"/>
+          <ellipse cx="55" cy="86" rx="17" ry="16" fill="#fff4e0" stroke="none"/>
+          <ellipse cx="40" cy="100" rx="11" ry="7" fill="#fff4e0"/><ellipse cx="70" cy="100" rx="11" ry="7" fill="#fff4e0"/>
+          <path d="M18 36 L16 2 L46 18 Z" fill="#ffb35c"/><path d="M92 36 L94 2 L64 18 Z" fill="#ffb35c"/>
+          <path d="M22 28 L21 11 L36 19 Z" fill="#ff9db5" stroke="none"/><path d="M88 28 L89 11 L74 19 Z" fill="#ff9db5" stroke="none"/>
+          <ellipse cx="55" cy="46" rx="40" ry="33" fill="#ffb35c"/>
+          <path d="M55 14 V26 M45 16 L47 27 M65 16 L63 27" stroke="#e5892c" stroke-width="3.5" fill="none"/>
+          <ellipse cx="55" cy="58" rx="17" ry="12" fill="#fff4e0" stroke="none"/>
+          ${eye(37, 44, 8)}${eye(73, 44, 8)}${blush(28, 58)}${blush(82, 58)}
+          <path d="M51 52 L59 52 L55 57 Z" fill="#ff7f9a" stroke-width="2.5"/>
+          <path d="M55 57 Q49 65 43 60 M55 57 Q61 65 67 60" fill="none" stroke-width="2.8"/>
+          <path d="M20 52 L6 48 M20 58 L6 60 M90 52 L104 48 M90 58 L104 60" stroke-width="2.5" fill="none"/>`);
+      case "sk_konijn":
+        return wrap(`
+          <circle cx="92" cy="92" r="11" fill="#fff"/>
+          <ellipse cx="55" cy="80" rx="31" ry="25" fill="#f3eee6"/>
+          <ellipse cx="55" cy="86" rx="17" ry="16" fill="#fff" stroke="none"/>
+          <ellipse cx="40" cy="100" rx="11" ry="7" fill="#fff"/><ellipse cx="70" cy="100" rx="11" ry="7" fill="#fff"/>
+          <path d="M26 32 Q14 -4 30 -4 Q46 -2 44 30 Z" fill="#f3eee6"/><path d="M84 32 Q96 -4 80 -4 Q64 -2 66 30 Z" fill="#f3eee6"/>
+          <path d="M29 26 Q22 4 31 3 Q40 4 39 26 Z" fill="#ffb3c6" stroke="none"/><path d="M81 26 Q88 4 79 3 Q70 4 71 26 Z" fill="#ffb3c6" stroke="none"/>
+          <ellipse cx="55" cy="50" rx="37" ry="31" fill="#f3eee6"/>
+          <ellipse cx="55" cy="60" rx="16" ry="11" fill="#fff" stroke="none"/>
+          ${eye(39, 46, 8)}${eye(71, 46, 8)}${blush(29, 60)}${blush(81, 60)}
+          <path d="M51 55 L59 55 L55 60 Z" fill="#ff7f9a" stroke-width="2.5"/>
+          <path d="M55 60 Q50 67 44 62 M55 60 Q60 67 66 62" fill="none" stroke-width="2.8"/>
+          <rect x="51" y="65" width="8" height="8" rx="2" fill="#fff" stroke-width="2.5"/>
+          <path d="M52 55 L52 54" stroke="none"/>`);
       case "sk_kiko":
         return `<g transform="translate(20 340) scale(0.5)">
                   <ellipse cx="128" cy="252" rx="74" ry="14" fill="#3a2117" opacity="0.2"/>
