@@ -1488,46 +1488,66 @@
   }
 
   function svgSidekick(id) {
+    /* Alle sidekicks: lokaal vak 110x110, grond op y=104, grote kop, grote ogen, blosjes */
+    const eye = (x, y, r = 6.5) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${INK}" stroke="none"/><circle cx="${x + r * 0.32}" cy="${y - r * 0.35}" r="${r * 0.38}" fill="#fff" stroke="none"/><circle cx="${x - r * 0.35}" cy="${y + r * 0.4}" r="${r * 0.18}" fill="#fff" stroke="none"/>`;
+    const blush = (x, y) => `<ellipse cx="${x}" cy="${y}" rx="6" ry="4" fill="#ff7f8f" opacity="0.55" stroke="none"/>`;
+    const shadow = `<ellipse cx="55" cy="105" rx="40" ry="7" fill="#3a2117" opacity="0.18" stroke="none"/>`;
+    const wrap = (inner) => `<g transform="translate(22 362)" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">${shadow}${inner}</g>`;
     switch (id) {
       case "sk_cactus":
-        return `<g transform="translate(34 348)" stroke="${INK}" stroke-width="4" stroke-linejoin="round">
-                  <ellipse cx="44" cy="116" rx="30" ry="7" fill="#3a2117" opacity="0.18" stroke="none"/>
-                  <polygon points="18,80 70,80 62,114 26,114" fill="#d96b43"/>
-                  <rect x="30" y="16" width="28" height="66" rx="14" fill="#31b277"/>
-                  <path d="M30 48 H16 a8 8 0 0 1 -8 -8 V28" fill="none" stroke="#31b277" stroke-width="10" stroke-linecap="round"/>
-                  <path d="M58 44 H72 a8 8 0 0 0 8 -8 V24" fill="none" stroke="#31b277" stroke-width="10" stroke-linecap="round"/>
-                  <circle cx="39" cy="38" r="3" fill="${INK}" stroke="none"/><circle cx="49" cy="38" r="3" fill="${INK}" stroke="none"/>
-                  <path d="M39 46 Q44 51 49 46" fill="none" stroke-width="2.5"/>
-                  <circle cx="44" cy="12" r="8" fill="#ff7ab6"/>
-                </g>`;
+        return wrap(`
+          <path d="M26 74 H84 L77 104 H33 Z" fill="#e0704a"/><rect x="22" y="68" width="66" height="12" rx="6" fill="#ee8a5f"/>
+          <path d="M30 58 H18 a8 8 0 0 1 -8 -8 V36" fill="none" stroke="${INK}" stroke-width="18"/>
+          <path d="M30 58 H18 a8 8 0 0 1 -8 -8 V36" fill="none" stroke="#3fc486" stroke-width="11"/>
+          <path d="M80 50 H92 a8 8 0 0 0 8 -8 V28" fill="none" stroke="${INK}" stroke-width="18"/>
+          <path d="M80 50 H92 a8 8 0 0 0 8 -8 V28" fill="none" stroke="#3fc486" stroke-width="11"/>
+          <rect x="30" y="12" width="50" height="66" rx="25" fill="#3fc486"/>
+          <path d="M44 22 V66 M66 22 V66" stroke="#2a9f69" stroke-width="2.5" fill="none" opacity="0.7"/>
+          ${eye(44, 44)}${eye(66, 44)}${blush(37, 55)}${blush(73, 55)}
+          <path d="M49 54 Q55 61 61 54" fill="none" stroke-width="3"/>
+          <g fill="#ff7ab6"><circle cx="55" cy="8" r="6"/><circle cx="47" cy="12" r="6"/><circle cx="63" cy="12" r="6"/><circle cx="50" cy="3" r="5.5"/><circle cx="60" cy="3" r="5.5"/></g>
+          <circle cx="55" cy="9" r="4" fill="#ffd047" stroke-width="2.5"/>`);
       case "sk_papegaai":
-        return `<g transform="translate(32 342)" stroke="${INK}" stroke-width="4" stroke-linejoin="round">
-                  <ellipse cx="48" cy="120" rx="28" ry="7" fill="#3a2117" opacity="0.18" stroke="none"/>
-                  <ellipse cx="46" cy="74" rx="26" ry="34" fill="#31b277"/>
-                  <circle cx="48" cy="34" r="22" fill="#ed5546"/>
-                  <path d="M68 30 L84 36 L68 44 Z" fill="#ffd047"/>
-                  <circle cx="56" cy="30" r="4.5" fill="${INK}" stroke="none"/><circle cx="57" cy="28" r="1.5" fill="#fff" stroke="none"/>
-                  <ellipse cx="36" cy="74" rx="13" ry="22" fill="#2a6fd6"/>
-                  <path d="M36 106 V118 M54 106 V118" stroke="#f0a818" stroke-width="5" stroke-linecap="round"/>
-                </g>`;
+        return wrap(`
+          <path d="M70 70 Q92 84 84 104 Q74 96 66 80 Z" fill="#2a6fd6"/><path d="M62 74 Q78 90 70 104 Q62 94 58 82 Z" fill="#ffd047"/>
+          <ellipse cx="50" cy="68" rx="28" ry="32" fill="#ed5546"/>
+          <path d="M34 60 Q22 76 38 92 Q50 84 48 66 Z" fill="#2a6fd6"/>
+          <circle cx="50" cy="34" r="27" fill="#ed5546"/>
+          <path d="M48 8 Q52 -2 60 4 Q54 6 56 12 Z" fill="#ffd047"/>
+          <ellipse cx="38" cy="38" rx="12" ry="13" fill="#fff"/><ellipse cx="64" cy="38" rx="12" ry="13" fill="#fff"/>
+          ${eye(39, 39, 6)}${eye(63, 39, 6)}
+          <path d="M44 46 Q51 40 58 46 Q58 62 51 66 Q44 62 44 46 Z" fill="#ffc531"/>
+          <path d="M44 46 Q51 50 58 46" fill="none" stroke-width="2.5"/>
+          <path d="M42 100 V106 M58 100 V106" stroke="#f0a818" stroke-width="6"/>`);
       case "sk_gekko":
-        return `<g transform="translate(26 364)" stroke="${INK}" stroke-width="4" stroke-linejoin="round">
-                  <ellipse cx="48" cy="96" rx="34" ry="7" fill="#3a2117" opacity="0.18" stroke="none"/>
-                  <path d="M8 76 Q-2 36 34 40" fill="none" stroke="#31b277" stroke-width="12" stroke-linecap="round"/>
-                  <ellipse cx="48" cy="56" rx="28" ry="20" fill="#52d17c"/>
-                  <circle cx="72" cy="36" r="18" fill="#52d17c"/>
-                  <circle cx="78" cy="30" r="6" fill="#fff" stroke-width="2.5"/><circle cx="80" cy="30" r="3" fill="${INK}" stroke="none"/>
-                  <path d="M68 44 Q76 50 84 44" fill="none" stroke-width="2.5"/>
-                </g>`;
+        return wrap(`
+          <path d="M96 84 Q110 70 98 62 Q90 56 94 48" fill="none" stroke="${INK}" stroke-width="15"/>
+          <path d="M96 84 Q110 70 98 62 Q90 56 94 48" fill="none" stroke="#52d17c" stroke-width="8"/>
+          <ellipse cx="54" cy="82" rx="38" ry="20" fill="#52d17c"/>
+          <ellipse cx="54" cy="88" rx="24" ry="11" fill="#d8f7b6" stroke="none"/>
+          <path d="M26 98 l-8 6 M82 98 l8 6" stroke="#2fa85a" stroke-width="9"/>
+          <circle cx="30" cy="62" r="12" fill="#52d17c"/><circle cx="68" cy="62" r="12" fill="#52d17c"/>
+          <ellipse cx="49" cy="56" rx="33" ry="27" fill="#52d17c"/>
+          <circle cx="40" cy="70" r="3" fill="#2fa85a" stroke="none"/><circle cx="58" cy="72" r="3" fill="#2fa85a" stroke="none"/>
+          <circle cx="32" cy="38" r="12" fill="#fff"/><circle cx="66" cy="38" r="12" fill="#fff"/>
+          ${eye(33, 39, 6)}${eye(65, 39, 6)}
+          ${blush(28, 62)}${blush(70, 62)}
+          <path d="M40 60 Q49 70 58 60" fill="none" stroke-width="3"/>`);
       case "sk_zeepaard":
-        return `<g transform="translate(38 338)" stroke="${INK}" stroke-width="4" stroke-linejoin="round">
-                  <path d="M40 22 Q68 22 60 54 Q56 80 32 90 Q18 98 26 110 Q42 116 46 100" fill="none" stroke="#ff9f1c" stroke-width="22" stroke-linecap="round"/>
-                  <circle cx="48" cy="24" r="18" fill="#ff9f1c"/>
-                  <rect x="62" y="20" width="16" height="8" rx="4" fill="#ff9f1c" stroke-width="3"/>
-                  <circle cx="52" cy="20" r="4" fill="${INK}" stroke="none"/><circle cx="53" cy="18.5" r="1.4" fill="#fff" stroke="none"/>
-                </g>`;
+        return wrap(`
+          <path d="M54 46 Q86 54 74 80 Q66 94 76 100 Q92 104 90 88" fill="none" stroke="${INK}" stroke-width="36"/>
+          <path d="M54 46 Q86 54 74 80 Q66 94 76 100 Q92 104 90 88" fill="none" stroke="#ffa62b" stroke-width="28"/>
+          <path d="M66 64 q10 3 16 -2 M66 76 q10 3 16 -2" stroke="#f0801e" stroke-width="3" fill="none"/>
+          <path d="M62 58 Q42 56 38 78 Q50 80 62 74 Z" fill="#ffd36b"/>
+          <g fill="#ff6b6b"><path d="M84 42 l14 -4 -5 12 Z"/><path d="M90 60 l14 0 -7 11 Z"/></g>
+          <circle cx="48" cy="34" r="28" fill="#ffa62b"/>
+          <path d="M58 40 Q76 40 82 50 Q86 60 72 62 Q56 62 52 52 Z" fill="#ffc15e"/>
+          <circle cx="70" cy="56" r="1.8" fill="${INK}" stroke="none"/>
+          <path d="M34 8 l4 -12 5 10 5 -11 5 11 5 -9 2 11" fill="#ffd36b"/>
+          ${eye(42, 28, 8)}${blush(34, 44)}
+          <path d="M54 50 Q62 56 70 52" fill="none" stroke-width="2.5"/>`);
       case "sk_kiko":
-        return `<g transform="translate(26 356) scale(0.42)">
+        return `<g transform="translate(20 340) scale(0.5)">
                   <ellipse cx="128" cy="252" rx="74" ry="14" fill="#3a2117" opacity="0.2"/>
                   <path d="M168 222 C202 224 226 198 232 162 C236 144 242 150 240 172 C236 218 208 248 164 250 Z" fill="#d9853b" stroke="${INK}" stroke-width="10"/>
                   <path d="M74 238 C70 198 86 158 126 158 C166 158 182 198 178 238 Z" fill="#d9853b" stroke="${INK}" stroke-width="10"/>
@@ -1542,33 +1562,44 @@
                   <path d="M83 158 C104 176 148 176 169 158 L128 198 Z" fill="#ed5546" stroke="${INK}" stroke-width="8"/>
                 </g>`;
       case "sk_stier":
-        return `<g transform="translate(26 356)" stroke="${INK}" stroke-width="4" stroke-linejoin="round">
-                  <ellipse cx="49" cy="104" rx="34" ry="7" fill="#3a2117" opacity="0.18" stroke="none"/>
-                  <path d="M26 24 Q12 -4 36 16 M72 24 Q86 -4 62 16" fill="#fff5cc"/>
-                  <ellipse cx="49" cy="68" rx="32" ry="28" fill="#6e422e"/>
-                  <circle cx="49" cy="36" r="24" fill="#6e422e"/>
-                  <ellipse cx="49" cy="45" rx="14" ry="10" fill="#e6ad87"/>
-                  <circle cx="40" cy="29" r="3.5" fill="${INK}" stroke="none"/><circle cx="58" cy="29" r="3.5" fill="${INK}" stroke="none"/>
-                  <rect x="30" y="90" width="12" height="16" rx="4" fill="#4f2c1c"/><rect x="56" y="90" width="12" height="16" rx="4" fill="#4f2c1c"/>
-                </g>`;
+        return wrap(`
+          <path d="M96 78 Q108 80 104 94" fill="none" stroke-width="4"/><circle cx="104" cy="96" r="5" fill="#4f2c1c"/>
+          <rect x="26" y="86" width="16" height="18" rx="6" fill="#4f2c1c"/><rect x="68" y="86" width="16" height="18" rx="6" fill="#4f2c1c"/>
+          <ellipse cx="55" cy="78" rx="40" ry="22" fill="#8a5538"/>
+          <path d="M20 28 Q2 14 12 -2 Q18 14 32 20 Z" fill="#fff4cc"/><path d="M90 28 Q108 14 98 -2 Q92 14 78 20 Z" fill="#fff4cc"/>
+          <ellipse cx="22" cy="44" rx="13" ry="9" fill="#8a5538" transform="rotate(-25 22 44)"/><ellipse cx="88" cy="44" rx="13" ry="9" fill="#8a5538" transform="rotate(25 88 44)"/>
+          <ellipse cx="22" cy="44" rx="6" ry="4" fill="#ffb3a1" stroke="none" transform="rotate(-25 22 44)"/><ellipse cx="88" cy="44" rx="6" ry="4" fill="#ffb3a1" stroke="none" transform="rotate(25 88 44)"/>
+          <ellipse cx="55" cy="46" rx="34" ry="30" fill="#8a5538"/>
+          <path d="M44 20 Q55 10 66 20 Q55 26 44 20 Z" fill="#6e422e" stroke="none"/>
+          <ellipse cx="55" cy="58" rx="20" ry="14" fill="#ffc9a8"/>
+          <circle cx="48" cy="58" r="2.6" fill="${INK}" stroke="none"/><circle cx="62" cy="58" r="2.6" fill="${INK}" stroke="none"/>
+          <path d="M50 65 Q55 69 60 65" fill="none" stroke-width="2.5"/>
+          ${eye(40, 40)}${eye(70, 40)}${blush(33, 52)}${blush(77, 52)}`);
       case "sk_paard":
-        return `<g transform="translate(26 350)" stroke="${INK}" stroke-width="4" stroke-linejoin="round">
-                  <ellipse cx="49" cy="112" rx="34" ry="7" fill="#3a2117" opacity="0.18" stroke="none"/>
-                  <ellipse cx="48" cy="70" rx="30" ry="24" fill="#b87646"/>
-                  <path d="M62 60 L68 22 Q74 10 86 24 L82 64 Z" fill="#b87646"/>
-                  <path d="M64 22 Q56 38 58 58" fill="none" stroke="#52301b" stroke-width="8" stroke-linecap="round"/>
-                  <circle cx="77" cy="28" r="3.5" fill="${INK}" stroke="none"/>
-                  <rect x="28" y="88" width="11" height="24" rx="4" fill="#9c5e34"/><rect x="58" y="88" width="11" height="24" rx="4" fill="#9c5e34"/>
-                </g>`;
+        return wrap(`
+          <path d="M88 76 Q108 74 102 98 Q94 92 86 88 Z" fill="#5a3320"/>
+          <rect x="26" y="86" width="14" height="18" rx="6" fill="#b87646"/><rect x="70" y="86" width="14" height="18" rx="6" fill="#b87646"/>
+          <rect x="26" y="98" width="14" height="6" rx="3" fill="#5a3320"/><rect x="70" y="98" width="14" height="6" rx="3" fill="#5a3320"/>
+          <ellipse cx="55" cy="78" rx="38" ry="22" fill="#d08a52"/>
+          <path d="M26 30 L22 4 Q36 8 42 24 Z" fill="#d08a52"/><path d="M84 30 L88 4 Q74 8 68 24 Z" fill="#d08a52"/>
+          <path d="M28 22 L26 10 L36 16 Z" fill="#ffb3a1" stroke="none"/><path d="M82 22 L84 10 L74 16 Z" fill="#ffb3a1" stroke="none"/>
+          <path d="M40 14 Q55 -8 70 14 Q76 28 55 24 Q34 28 40 14 Z" fill="#5a3320"/>
+          <ellipse cx="55" cy="46" rx="31" ry="30" fill="#d08a52"/>
+          <path d="M44 20 Q55 6 66 20 Q60 32 55 30 Q50 32 44 20 Z" fill="#5a3320"/>
+          <ellipse cx="55" cy="60" rx="21" ry="15" fill="#f6d2b0"/>
+          <circle cx="48" cy="60" r="2.6" fill="${INK}" stroke="none"/><circle cx="62" cy="60" r="2.6" fill="${INK}" stroke="none"/>
+          <path d="M50 67 Q55 71 60 67" fill="none" stroke-width="2.5"/>
+          ${eye(41, 44)}${eye(69, 44)}${blush(34, 55)}${blush(76, 55)}`);
       case "sk_zonnevogel":
-        return `<g transform="translate(28 342)" stroke="${INK}" stroke-width="4" stroke-linejoin="round">
-                  <ellipse cx="48" cy="118" rx="28" ry="7" fill="#3a2117" opacity="0.18" stroke="none"/>
-                  <path d="M16 48 L48 16 L80 48 L48 76 Z" fill="#ffd047"/>
-                  <circle cx="52" cy="52" r="24" fill="#ff9f1c"/>
-                  <polygon points="74,48 92,54 74,60" fill="#ed5546"/>
-                  <circle cx="60" cy="46" r="4" fill="${INK}" stroke="none"/>
-                  <path d="M40 76 V112 M56 76 V112" stroke="#ed5546" stroke-width="5" stroke-linecap="round"/>
-                </g>`;
+        return wrap(`
+          <path d="M44 100 V106 M66 100 V106" stroke="#ed5546" stroke-width="6"/>
+          <g fill="#ffd047"><path d="M55 -2 l8 16 h-16 Z"/><path d="M26 6 l16 8 -10 10 Z"/><path d="M84 6 l-16 8 10 10 Z"/><path d="M10 30 l18 2 -6 14 Z"/><path d="M100 30 l-18 2 6 14 Z"/></g>
+          <ellipse cx="55" cy="66" rx="38" ry="36" fill="#ff9f1c"/>
+          <ellipse cx="55" cy="78" rx="24" ry="20" fill="#ffd9a0" stroke="none"/>
+          <path d="M16 64 Q2 80 18 90 Q30 84 28 66 Z" fill="#ffbb3d"/><path d="M94 64 Q108 80 92 90 Q80 84 82 66 Z" fill="#ffbb3d"/>
+          <circle cx="55" cy="40" r="28" fill="#ff9f1c"/>
+          ${eye(42, 38, 7)}${eye(68, 38, 7)}${blush(34, 50)}${blush(76, 50)}
+          <path d="M48 46 Q55 42 62 46 L55 58 Z" fill="#ed5546"/>`);
       default: return "";
     }
   }
