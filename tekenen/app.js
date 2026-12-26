@@ -5,9 +5,11 @@
   const GROEPEN = {
     basis: ['Opwarmen', 'Een losse hand, dat is het begin van elke tekening.'],
     schaduw: ['Werken met schaduw', 'Van plat naar rond, met alleen licht en donker.'],
-    dieren: ['Dieren', 'Van gladde huid over veertjes tot zachte vacht.']
+    dieren: ['Dieren', 'Van gladde huid over veertjes tot zachte vacht.'],
+    houtskool: ['Houtskool', 'Donker, zacht en snel. Je veegt met je vinger en tekent licht met je gom.']
   };
   const VAARDIG = { vorm: 'Vorm en verhouding', lijn: 'Lijnen', schaduw: 'Licht en schaduw', textuur: 'Vacht en details' };
+  const MATERIAAL = { potlood: 'Potlood', houtskool: 'Houtskool' };
   const NIVEAU = ['', 'net begonnen', 'op weg', 'goed', 'sterk'];
   const sleutel = t => { let h = 5381; for (const c of t) h = (Math.imul(h, 33) + c.codePointAt(0)) >>> 0; return h.toString(16).padStart(8, '0'); };
   // elk kind heeft een eigen adres (/<kind>/tekenen/) en dus een eigen map; het eerste adres houdt de oorspronkelijke namen zonder achtervoegsel
@@ -17,7 +19,7 @@
   /* ---------- bewaren ---------- */
   let staat = { gezien: {}, klaar: {}, traag: false, stil: false, code: '' };
   try { staat = Object.assign(staat, JSON.parse(localStorage.getItem(STAAT) || '{}')); } catch (e) { /* onleesbaar: met een lege map beginnen */ }
-  if (!staat.code) try { staat.code = localStorage.getItem('verhalendraak.code') || JSON.parse(localStorage.getItem('tekenatelier.v1') || '{}').code || ''; } catch (e) { /* zelfde code als de Verhalendraak of de eerste map */ }
+  if (!staat.code && !ACHTER) try { staat.code = localStorage.getItem('verhalendraak.code') || ''; } catch (e) { /* zelfde code als de Verhalendraak; elk ander adres heeft een eigen code */ }
   const bewaar = () => { try { localStorage.setItem(STAAT, JSON.stringify(staat)); } catch (e) { /* privévenster */ } };
   let _db;
   const db = () => _db || (_db = new Promise((ja, nee) => {
@@ -41,7 +43,7 @@
   const datum = id => new Date(id).toLocaleDateString('nl-BE', { day: 'numeric', month: 'long', year: 'numeric' });
   let opruimen = [], urls = [];
   const fotoUrl = b => { const u = URL.createObjectURL(b); urls.push(u); return u; };
-  const IC = { speel: 'M7 4v16l13-8z', pauze: 'M6 4h4v16H6zM14 4h4v16h-4z', terug: 'M6 5h3v14H6zM20 5v14L10 12z', verder: 'M15 5h3v14h-3zM4 5v14l10-7z', weer: 'M12 5V1L6 6l6 5V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z', aan: 'M4 9v6h4l5 5V4L8 9zM16 8a5 5 0 0 1 0 8zM16 4a9 9 0 0 1 0 16v-2a7 7 0 0 0 0-12z', uit: 'M4 9v6h4l5 5V4L8 9zM15 9l6 6M21 9l-6 6' };
+  const IC = { links: 'M14 4l2.5 2.5L11 12l5.500 5.500L14 20l-8-8z', speel: 'M7 4v16l13-8z', pauze: 'M6 4h4v16H6zM14 4h4v16h-4z', terug: 'M6 5h3v14H6zM20 5v14L10 12z', verder: 'M15 5h3v14h-3zM4 5v14l10-7z', weer: 'M12 5V1L6 6l6 5V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z', aan: 'M4 9v6h4l5 5V4L8 9zM16 8a5 5 0 0 1 0 8zM16 4a9 9 0 0 1 0 16v-2a7 7 0 0 0 0-12z', uit: 'M4 9v6h4l5 5V4L8 9zM15 9l6 6M21 9l-6 6' };
   const ic = n => `<svg viewBox="0 0 24 24" aria-hidden="true"${n === 'uit' ? ' stroke="currentColor" stroke-width="2"' : ''}><path d="${IC[n]}"/></svg>`;
 
   /* ---------- start ---------- */
@@ -83,13 +85,15 @@
     const doel = el('figure', { class: 'doel', hidden: true, onclick: () => wissel() }, el('img', { src: `voorbeelden/${l.id}.webp`, alt: '' }), el('figcaption', {}, 'Dit ga je tekenen'));
     const knop = (naam, tekst, f, extra) => el('button', Object.assign({ type: 'button', 'aria-label': tekst, title: tekst, onclick: f, html: ic(naam) }, extra));
     const bSpeel = el('button', { type: 'button', class: 'speel', onclick: () => wissel() });
+    const bVorig = el('button', { type: 'button', 'aria-label': 'Vorige stap', onclick: () => { ga(Math.max(0, si - 1), 0); speel(true); }, html: ic('terug') + 'Vorige' });
+    const opnieuw = () => { ga(si, 0); speel(true); };
     const bTraag = el('button', { type: 'button', onclick: () => { staat.traag = !staat.traag; bewaar(); zetKnoppen(); } }, 'Trager');
     const bStil = el('button', { type: 'button', onclick: () => { staat.stil = !staat.stil; bewaar(); zetKnoppen(); } });
     l.stappen.forEach((s, i) => lijst.append(el('li', {}, el('button', { type: 'button', onclick: () => { ga(i, 0); speel(true); } }, el('i', {}, String(i + 1)), s.titel))));
     scherm.replaceChildren(el('section', { class: 'les' },
       el('div', { class: 'tekenblad' }, c, doel),
       el('div', { class: 'zij' }, el('h1', {}, l.titel), zin, beurt, lijst),
-      el('div', { class: 'bediening' }, knop('terug', 'Vorige stap', () => { ga(Math.max(0, si - 1), 0); speel(true); }), bSpeel, knop('weer', 'Stap opnieuw', () => { ga(si, 0); speel(true); }), knop('verder', 'Volgende stap', () => volgende()), el('div', { class: 'balk' }, vul), bTraag, bStil)));
+      el('div', { class: 'bediening' }, bVorig, bSpeel, knop('weer', 'Stap opnieuw', () => opnieuw()), el('button', { type: 'button', 'aria-label': 'Volgende stap', onclick: () => volgende(), html: 'Volgende' + ic('verder') }), el('div', { class: 'balk' }, vul), bTraag, bStil)));
     const t = new Tekenaar(c, l, Math.min(1.7, Math.max(1, c.clientWidth * devicePixelRatio / 1000)));
     let si = 0, di = 0, u = 0, speelt = false, klaarStap = false, vorig = 0, raf = 0, slot = null;
     c.addEventListener('click', () => wissel());
@@ -100,7 +104,7 @@
     function zetKnoppen() {
       bSpeel.innerHTML = ic(speelt ? 'pauze' : 'speel') + (speelt ? 'Pauze' : 'Speel');
       bTraag.setAttribute('aria-pressed', staat.traag); bStil.innerHTML = ic(staat.stil ? 'uit' : 'aan'); bStil.setAttribute('aria-label', staat.stil ? 'Stem aanzetten' : 'Stem uitzetten');
-      stem.muted = staat.stil; stem.playbackRate = staat.traag ? .8 : 1;
+      bVorig.disabled = si === 0; stem.muted = staat.stil; stem.playbackRate = staat.traag ? .8 : 1;
     }
     function zetStap() {
       zin.textContent = deel().zeg;
@@ -121,7 +125,8 @@
       const laatste = si === l.stappen.length - 1;
       staat.gezien[l.id] = laatste ? 0 : Math.max(staat.gezien[l.id] || 0, si + 1); if (laatste) staat.klaar[l.id] = true; bewaar();
       beurt.replaceChildren(el('p', {}, el('b', {}, laatste ? 'Klaar met je tekening?' : 'Jouw beurt'), laatste ? 'Werk rustig af en neem er een foto van.' : l.stappen[si].doen),
-        laatste ? el('a', { class: 'knop', href: '#/foto/' + l.id }, 'Neem een foto') : el('button', { type: 'button', class: 'knop', onclick: volgende }, 'Volgende stap'));
+        laatste ? el('a', { class: 'knop', href: '#/foto/' + l.id }, 'Neem een foto') : el('button', { type: 'button', class: 'knop', onclick: volgende }, 'Volgende stap'),
+        el('button', { type: 'button', class: 'knop stil', onclick: opnieuw }, 'Bekijk deze stap opnieuw'));
       beurt.hidden = false; zin.hidden = true;
     }
     function beeld(nu) {
@@ -160,13 +165,14 @@
   const fotoKnop = (tekst, f, stil) => [el('input', { type: 'file', accept: 'image/*', class: 'bestand', id: 'fotokeuze', onchange: e => e.target.files[0] && f(e.target.files[0]) }), el('label', { class: 'knop' + (stil ? ' stil' : ''), for: 'fotokeuze' }, tekst)];
 
   function toonFoto(l) {
-    const fout = el('p', { class: 'fout', role: 'alert', hidden: true });
+    const fout = el('p', { class: 'fout', role: 'alert', hidden: true }); let materiaal = l.materiaal || 'potlood';
     scherm.replaceChildren(el('section', { class: 'papier' }, el('h1', {}, 'Neem een foto van je tekening'),
       el('p', {}, 'Leg je blad plat, op een plek met veel licht. Hou je tablet er recht boven, zonder schaduw van je hand.'),
+      el('fieldset', { class: 'keuze' }, el('legend', {}, 'Waarmee tekende je?'), Object.keys(MATERIAAL).map(m => el('label', {}, el('input', { type: 'radio', name: 'materiaal', checked: m === materiaal, onchange: () => { materiaal = m; } }), MATERIAAL[m]))),
       el('div', { class: 'rij' }, fotoKnop('Foto nemen of kiezen', async b => {
-        try { const foto = await verklein(b), p = { id: Date.now(), les: l.id, foto, check: [], feedback: null }; await bewaarPoging(p); if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); location.hash = '#/tekening/' + p.id; }
+        try { const foto = await verklein(b), p = { id: Date.now(), les: l.id, materiaal, foto, check: [], feedback: null }; await bewaarPoging(p); if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); location.hash = '#/tekening/' + p.id; }
         catch (e) { fout.textContent = e.message || 'De foto is niet bewaard. Probeer het nog eens.'; fout.hidden = false; }
-      }), el('a', { class: 'knop stil', href: '#/les/' + l.id }, 'Terug naar de les')), fout));
+      })), fout));
   }
 
   const schaal = n => el('span', { class: 'schaal', role: 'img', 'aria-label': NIVEAU[n] }, [1, 2, 3, 4].map(i => el('i', { class: i <= n ? 'v' + i : undefined })));
@@ -176,7 +182,7 @@
     const vb = await fetch(`voorbeelden/${l.id}.webp`).then(r => r.blob()).catch(() => null);
     let r;
     try {
-      r = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ code: staat.code, titel: l.titel, aandacht: l.aandacht, stappen: l.stappen.map(s => s.titel), vorige: vorige || '', foto: (await blobNaarData(p.foto)).split(',')[1], voorbeeld: vb ? (await blobNaarData(vb)).split(',')[1] : '' }) });
+      r = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ code: staat.code, titel: l.titel, materiaal: p.materiaal || l.materiaal || 'potlood', aandacht: l.aandacht, stappen: l.stappen.map(s => s.titel), vorige: vorige || '', foto: (await blobNaarData(p.foto)).split(',')[1], voorbeeld: vb ? (await blobNaarData(vb)).split(',')[1] : '' }) });
     } catch (e) { throw new Error('Er is geen internet. Je foto is bewaard, dus je kunt later feedback vragen.'); }
     const j = await r.json().catch(() => null);
     if (!r.ok || !j) throw new Error({ 401: 'De code voor feedback klopt niet. Vraag aan mama of papa om ze na te kijken bij Ouders.', 429: 'Je hebt vandaag al veel feedback gevraagd. Morgen kan het weer. Je foto is bewaard.', 503: 'De feedback is nog niet aangezet. Je foto is bewaard, dus je kunt ze later vragen.' }[r.status] || 'De feedback lukt nu niet. Je foto is bewaard, dus probeer het straks opnieuw.');
@@ -207,7 +213,7 @@
         el('div', { class: 'rij' }, vraag), fout);
     }
     scherm.replaceChildren(el('section', { class: 'papier' }, el('h1', {}, l.titel),
-      el('div', { class: 'naast' }, el('figure', {}, el('img', { src: fotoUrl(p.foto), alt: 'Jouw tekening' }), el('figcaption', {}, 'Jouw tekening, ' + datum(p.id))),
+      el('div', { class: 'naast' }, el('figure', {}, el('img', { src: fotoUrl(p.foto), alt: 'Jouw tekening' }), el('figcaption', {}, `Jouw tekening${p.materiaal === 'houtskool' ? ' in houtskool' : ''}, ${datum(p.id)}`)),
         el('figure', {}, el('img', { src: eerder.length ? fotoUrl(eerder[0].foto) : `voorbeelden/${l.id}.webp`, alt: eerder.length ? 'Je eerste tekening' : 'Het voorbeeld' }), el('figcaption', {}, eerder.length ? 'Je eerste poging, ' + datum(eerder[0].id) : 'Het voorbeeld'))),
       vak, el('div', { class: 'rij' }, el('a', { class: 'knop stil', href: '#/foto/' + l.id }, 'Nieuwe foto'), el('a', { class: 'knop stil', href: '#/map' }, 'Naar mijn map'))));
   }
@@ -232,7 +238,7 @@
   function toonOuders() {
     const inv = el('input', { type: 'password', id: 'code', autocomplete: 'off', value: staat.code }), meld = el('p', { role: 'status' }), meld2 = el('p', { role: 'status' });
     scherm.replaceChildren(el('section', { class: 'papier' }, el('h1', {}, 'Voor ouders'),
-      el('h2', {}, 'Feedback op tekeningen'), el('p', {}, 'Na een klik op "Vraag feedback" gaat enkel de foto van de tekening naar Claude (Anthropic). Dat kost enkele eurocent per foto, met een maximum per dag. De code is dezelfde als bij de Verhalendraak. Zorg dat er geen personen op de foto staan.'),
+      el('h2', {}, 'Feedback op tekeningen'), el('p', {}, 'Na een klik op "Vraag feedback" gaat enkel de foto van de tekening naar Claude (Anthropic). Dat kost enkele eurocent per foto, met een maximum per dag. ' + (ACHTER ? 'Deze pagina heeft een eigen code.' : 'De code is dezelfde als bij de Verhalendraak.') + ' Zorg dat er geen personen op de foto staan.'),
       el('div', { class: 'rij' }, el('label', { for: 'code' }, 'Code'), inv, el('button', { type: 'button', class: 'knop', onclick: () => { staat.code = inv.value.trim(); bewaar(); meld.textContent = staat.code ? 'De code is bewaard op dit toestel.' : 'De code is gewist.'; } }, 'Code bewaren')), meld,
       el('h2', {}, 'Reservekopie'), el('p', {}, 'De tekeningen staan enkel op dit toestel. Bewaar af en toe een kopie, zeker voor je de browsergegevens wist of van toestel wisselt.'),
       el('div', { class: 'rij' }, el('button', { type: 'button', class: 'knop stil', onclick: async () => {
@@ -245,11 +251,20 @@
   }
 
   /* ---------- navigatie ---------- */
+  const terug = $('#terug'); let hier = '', vandaan = '';
+  // elk scherm behalve het startscherm heeft een terugknop; van een tekening naar de les of de camera ga je terug naar die tekening
+  function zetTerug(a, l) {
+    if (location.hash !== hier) { vandaan = hier; hier = location.hash; }
+    const tek = vandaan.startsWith('#/tekening/') && (a === 'les' || a === 'foto');
+    const [naar, tekst] = tek ? [vandaan, 'Mijn tekening'] : a === 'foto' && l ? ['#/les/' + l.id, 'Terug naar de les'] : a === 'tekening' ? ['#/map', 'Mijn map'] : ['#/', 'Alle lessen'];
+    terug.hidden = !(a === 'les' && l || a === 'foto' && l || a === 'tekening' || a === 'map' || a === 'ouders');
+    terug.href = naar; terug.innerHTML = ic('links') + '<span></span>'; terug.lastChild.textContent = tekst;
+  }
   async function route() {
     opruimen.forEach(f => f()); opruimen = []; urls.forEach(u => URL.revokeObjectURL(u)); urls = [];
     const [, a, b, c] = location.hash.split('/'), l = les(b);
     document.querySelectorAll('[data-nav]').forEach(n => n.dataset.nav === ({ map: 'map', tekening: 'map', ouders: 'ouders' }[a] || '') ? n.setAttribute('aria-current', 'page') : n.removeAttribute('aria-current'));
-    scrollTo(0, 0);
+    zetTerug(a, l); scrollTo(0, 0);
     if (a === 'les' && l) toonLes(l, c ? +c - 1 : undefined); else if (a === 'foto' && l) toonFoto(l); else if (a === 'tekening') await toonTekening(+b); else if (a === 'map') await toonMap(); else if (a === 'ouders') toonOuders(); else await start();
     document.title = (a === 'les' && l ? l.titel + ' | ' : '') + 'Tekenatelier';
   }

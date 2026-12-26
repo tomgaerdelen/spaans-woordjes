@@ -22,14 +22,17 @@ Volgorde die werkt: hulpvormen, omtrek, details, gommen, eerste laag, schaduw, a
 | `vacht` | haartjes, zelfde velden; `knip: true` houdt ze binnen het vlak |
 | `haren` | haartjes langs een lijn |
 | `gom` | licht weggommen, zelfde velden als `toon` |
+| `veeg` | uitvegen met de vinger in vlak `v` (`hoek` of `veld`, `buiten`, `dik`, `a`, `om: true` = van rechts naar links); neem het vlak iets ruimer dan de tekening |
 | `gomhulp` | alle hulplijnen weg |
 | `pijl`, `label`, `ring`, `licht` | aanduidingen, enkel tijdens de stap |
 
 Vormen (`v`): punten `[[x, y], ...]` (vloeiend), `{ recht: [...] }`, `{ ovaal: [x, y, rx, ry, hoek, van, tot] }` of een lijst van vormen.
+Houtskool: zet `materiaal: 'houtskool'` bij de les en `kool: true` bij `lijn`, `toon`, `vacht` en `haren` (voorbeeld: `kerkuil.js`).
 Extra: `samen: true` (tegelijk met de vorige), `van`/`tot` (breuk van het deel).
 
 `check` = vragen voor zelfcontrole, `aandacht` = waar de feedback op let.
 
 ## Feedback
 `POST feedback` gaat naar de Cloudflare Worker (functie `tekenFeedback`), die Claude aanspreekt. Sleutel en code staan enkel daar.
+De app stuurt mee of er met potlood of houtskool getekend is. Elk adres `/<kind>/tekenen/` heeft een eigen map en een eigen code.
 Tekeningen staan in IndexedDB op het toestel, voortgang in localStorage `tekenatelier.v1`. Dat formaat compatibel houden.

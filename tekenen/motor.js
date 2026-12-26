@@ -2,7 +2,7 @@
    Een les bestaat uit stappen, een stap uit delen {zeg, doe:[opdrachten]}. Zie LEESMIJ.md. */
 (function () {
   const W = 1000, H = 750;
-  const POTLOOD = '#2e2e2e', HULP = '#4f86b8', NADRUK = '#c2255c';
+  const POTLOOD = '#2e2e2e', KOOL = '#1a1918', HULP = '#4f86b8', NADRUK = '#c2255c';
 
   function toeval(z) { return () => { z |= 0; z = z + 0x6D2B79F5 | 0; let t = Math.imul(z ^ z >>> 15, 1 | z); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
   const klem = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -66,8 +66,8 @@
 
   /* papierkorrel: de streek raakt enkel de toppen van het papier */
   const korrels = {};
-  function korrel(kleur, sterk) {
-    const s = kleur + sterk; if (korrels[s]) return korrels[s];
+  function korrel(kleur, sterk, grof) {
+    const s = kleur + sterk + (grof || ''); if (korrels[s]) return korrels[s];
     const n = 256, c = document.createElement('canvas'); c.width = c.height = n;
     const x = c.getContext('2d'), d = x.createImageData(n, n), r = toeval(7);
     const a = new Float32Array(n * n).map(() => r()), b = new Float32Array(n * n);
@@ -75,10 +75,15 @@
       let t = 0; for (const [u, v, w] of [[0, 0, .4], [1, 0, .15], [0, 1, .15], [n - 1, 0, .15], [0, n - 1, .15]]) t += a[((i + u) % n) * n + (j + v) % n] * w;
       b[i * n + j] = t;
     }
+    if (grof) { // houtskool: grovere, rondere korrel
+      const m = new Float32Array(n * n); for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { let t = 0; for (let u = -1; u < 2; u++) for (let v = -1; v < 2; v++) t += b[((i + u + n) % n) * n + (j + v + n) % n] * (2 - Math.abs(u)) * (2 - Math.abs(v)) / 16; m[i * n + j] = .5 + (t - .5) * 2; }
+      b.set(m);
+    }
     const k = [1, 3, 5].map(i => parseInt(kleur.slice(i, i + 2), 16));
     for (let i = 0; i < n * n; i++) { d.data.set(k, i * 4); d.data[i * 4 + 3] = 255 * klem((b[i] - .5) * 3.2 + sterk, .04, 1); }
     x.putImageData(d, 0, 0);
-    return korrels[s] = x.createPattern(c, 'repeat');
+    const p = x.createPattern(c, 'repeat'); if (grof) p.setTransform(new DOMMatrix().scale(grof));
+    return korrels[s] = p;
   }
 
   /* ---------- opdrachten omzetten naar streken ---------- */
@@ -110,12 +115,12 @@
     if (o.op === 'lijn' || o.op === 'hulp') {
       const q = punten(o.v), hulp = o.op === 'hulp';
       let len = 0; for (let i = 1; i < q.length; i++) len += Math.hypot(q[i][0] - q[i - 1][0], q[i][1] - q[i - 1][1]);
-      uit.push({ soort: 'lijn', q, w: o.dik || (hulp ? 3 : 3.4), laag: hulp ? 'hulp' : 'lijn', kleur: o.kleur || (hulp ? HULP : POTLOOD), a: o.a || (hulp ? .75 : .95), len, f: r() * 9, spits: o.spits !== false && !hulp });
+      uit.push({ soort: 'lijn', q, w: o.dik || (hulp ? 3 : o.kool ? 5 : 3.4), laag: hulp ? 'hulp' : 'lijn', kool: o.kool, kleur: o.kleur || (hulp ? HULP : o.kool ? KOOL : POTLOOD), a: o.a || (hulp ? .75 : .95), len, f: r() * 9, spits: o.spits !== false && !hulp });
       uit.gewicht = len + 60;
     } else if (o.op === 'toon' || o.op === 'vacht' || o.op === 'gom') {
       const q = punten(o.v), nee = (o.buiten || []).map(punten), t = toonFunctie(o), ri = richting(o), vacht = o.op === 'vacht', gom = o.op === 'gom';
       const x0 = Math.min(...q.map(a => a[0])), x1 = Math.max(...q.map(a => a[0])), y0 = Math.min(...q.map(a => a[1])), y1 = Math.max(...q.map(a => a[1]));
-      const st = o.stap || (vacht ? 8 : 7), len = o.len || (vacht ? 24 : 26), w = o.dik || (vacht ? 1.7 : 2.3);
+      const kool = o.kool && !vacht, st = o.stap || (kool ? 11 : vacht ? 8 : 7), len = o.len || (kool ? 60 : vacht ? 24 : 26), w = o.dik || (kool ? 13 : vacht ? 1.7 : 2.3);
       const passes = vacht ? [[0, 0], [.32, .12], [.55, -.12]] : o.fijn ? [[0, 0], [.2, .5], [.4, -.4], [.6, 1]] : [[0, 0], [.3, .35], [.55, -.35]];
       passes.forEach(([min, dh], pi) => {
         const deel = [];
@@ -130,14 +135,24 @@
           deel.push({ soort: 'streek', x: px + dx * s, y: py + dy * s, dx, dy, bo, w: w * (.75 + .5 * k3), a: klem((vacht ? .14 + tt * .8 : .02 + tt * .66) * (gom ? 1.5 : 1), 0, 1), o: Math.round((px * .8 + py) / 60) * 1000 + (px - py) });
         }
         deel.sort((a, b) => a.o - b.o);
-        deel.forEach(s => { s.laag = o.laag || 'toon'; s.kleur = o.kleur || POTLOOD; s.gom = gom; s.vacht = vacht; s.clip = (vacht && !o.knip) || o.vrij ? null : (o._p = o._p || pad(q)); s.niet = s.clip && nee.length ? (o._n = o._n || nee.map(n => { const p = pad(n); p.rect(-50, -50, W + 100, H + 100); return p; })) : null; });
+        deel.forEach(s => { s.laag = o.laag || 'toon'; s.kleur = o.kleur || (o.kool ? KOOL : POTLOOD); s.kool = kool; s.gom = gom; s.vacht = vacht; s.clip = (vacht && !o.knip) || o.vrij ? null : (o._p = o._p || pad(q)); s.niet = s.clip && nee.length ? (o._n = o._n || nee.map(n => { const p = pad(n); p.rect(-50, -50, W + 100, H + 100); return p; })) : null; });
         uit.push(...deel);
-        if (!vacht && !gom && pi === 0 && !o.ruw) { // zacht uitgewreven ondergrond
+        if (!vacht && !gom && pi === 0 && !o.ruw && !kool) { // zacht uitgewreven ondergrond
           const zacht = deel.filter((s, i) => i % 3 === 0).map(s => ({ ...s, w: 17, a: s.a * .2, zacht: true }));
           for (let i = zacht.length - 1; i >= 0; i--) uit.splice(Math.min(uit.length, i * 4), 0, zacht[i]);
         }
       });
       uit.gewicht = Math.min(2600, uit.length * 1.1 + 150);
+    } else if (o.op === 'veeg') { // met de vinger uitvegen
+      const q = punten(o.v), nee = (o.buiten || []).map(punten), ri = richting(o), st = o.stap || 17, len = o.len || 64, p = pad(q);
+      const niet = nee.length ? nee.map(n => { const k = pad(n); k.rect(-50, -50, W + 100, H + 100); return k; }) : null;
+      const xs = q.map(a => a[0]), ys = q.map(a => a[1]);
+      for (let y = Math.min(...ys); y < Math.max(...ys) + st; y += st) for (let x = Math.min(...xs); x < Math.max(...xs) + st; x += st) {
+        const px = x + (r() - .5) * st, py = y + (r() - .5) * st; if (!binnen(q, px, py) || nee.some(n => binnen(n, px, py))) continue;
+        const h = ri(px, py) + (r() - .5) * .3, dx = Math.cos(h) * len, dy = Math.sin(h) * len;
+        uit.push({ soort: 'streek', veeg: true, x: px - dx / 2, y: py - dy / 2, dx, dy, bo: (r() - .5) * .2, w: o.dik || 34, a: o.a || .38, laag: 'toon', clip: p, niet, o: Math.round((px * .8 + py) / 90) * 1000 + (px - py) });
+      }
+      uit.sort((a, b) => o.om ? b.o - a.o : a.o - b.o); uit.gewicht = Math.min(1500, uit.length * 2 + 200);
     } else if (o.op === 'haren') { // haartjes langs een lijn
       const q = punten(o.v), st = o.stap || 7, len = o.len || 18;
       let rest = 0;
@@ -145,7 +160,7 @@
         const dx = q[i][0] - q[i - 1][0], dy = q[i][1] - q[i - 1][1], d = Math.hypot(dx, dy); rest += d;
         if (rest < st) continue; rest = 0;
         const h = Math.atan2(dy, dx) + (o.hoek || 25) * Math.PI / 180 + (r() - .5) * .5, l = len * (.6 + .8 * r());
-        uit.push({ soort: 'streek', vacht: true, x: q[i][0] + (r() - .5) * 4, y: q[i][1] + (r() - .5) * 4, dx: Math.cos(h) * l, dy: Math.sin(h) * l, bo: (o.bocht || -.2) + (r() - .5) * .3, w: (o.dik || 2.2) * (.7 + .6 * r()), a: o.a || .85, laag: 'lijn', kleur: o.kleur || POTLOOD });
+        uit.push({ soort: 'streek', vacht: true, x: q[i][0] + (r() - .5) * 4, y: q[i][1] + (r() - .5) * 4, dx: Math.cos(h) * l, dy: Math.sin(h) * l, bo: (o.bocht || -.2) + (r() - .5) * .3, w: (o.dik || 2.2) * (.7 + .6 * r()), a: o.a || .85, laag: 'lijn', kleur: o.kleur || (o.kool ? KOOL : POTLOOD) });
       }
       uit.gewicht = uit.length * 9 + 60;
     } else uit.gewicht = o.op === 'gomhulp' ? 260 : 120;
@@ -165,7 +180,7 @@
     }
     wis() {
       for (const n in this.lagen) this.lagen[n].x.clearRect(0, 0, W, H);
-      this.hulpA = 1; this.stap = 0; this.deel = 0; this.gedaan = 0; this.punt = null; this.aant = []; this.gomt = false;
+      this.hulpA = 1; this.stap = 0; this.deel = 0; this.gedaan = 0; this.punt = null; this.aant = []; this.gomt = false; this.veegt = false;
     }
     /* één deel plannen: alle streken met begin en einde tussen 0 en 1 */
     plan(si, di) {
@@ -185,7 +200,7 @@
     /* minimale tekentijd van een deel in seconden */
     duur(si, di) { this.plan(si, di); const d = this.les.stappen[si].delen[di]; return d.duur || Math.min(11, d._gewicht / 330); }
 
-    begin(si, di) { this.stap = si; this.deel = di; this.plan(si, di).forEach(p => { p.i = 0; p.k = 0; }); if (di === 0) this.aant = []; }
+    begin(si, di) { this.stap = si; this.deel = di; this.plan(si, di).forEach(p => { p.i = 0; p.k = 0; p.wazig = null; }); if (di === 0) this.aant = []; }
     /* verder tekenen tot breuk f van het huidige deel */
     tot(f) {
       for (const p of this.plan(this.stap, this.deel)) {
@@ -197,22 +212,23 @@
         if (p.s[0].soort === 'lijn') this.lijn(p, g);
         else {
           const n = Math.round(g * p.s.length);
-          for (; p.i < n; p.i++) this.streek(p.s[p.i]);
-          if (g > 0 && g < 1) { const s = p.s[Math.min(p.i, p.s.length - 1)]; const q = [s.x + s.dx, s.y + s.dy]; this.punt = this.punt ? [this.punt[0] * .8 + q[0] * .2, this.punt[1] * .8 + q[1] * .2] : q; this.gomt = !!s.gom; }
+          if (n && p.s[0].veeg && !p.wazig) p.wazig = this.wazig();
+          for (; p.i < n; p.i++) p.wazig ? this.veeg(p.s[p.i], p.wazig) : this.streek(p.s[p.i]);
+          if (g > 0 && g < 1) { const s = p.s[Math.min(p.i, p.s.length - 1)]; const q = [s.x + s.dx, s.y + s.dy]; this.punt = this.punt ? [this.punt[0] * .8 + q[0] * .2, this.punt[1] * .8 + q[1] * .2] : q; this.gomt = !!s.gom; this.veegt = !!s.veeg; }
         }
       }
-      if (f >= 1) { this.punt = null; this.gomt = false; }
+      if (f >= 1) { this.punt = null; this.gomt = this.veegt = false; }
     }
     lijn(p, g) {
       const s = p.s[0], x = this.lagen[s.laag].x, n = Math.round(g * (s.q.length - 1));
-      x.lineCap = 'round'; x.strokeStyle = korrel(s.kleur, s.laag === 'hulp' ? .7 : 1);
+      x.lineCap = 'round'; x.strokeStyle = s.kool ? korrel(s.kleur, .78, .9) : korrel(s.kleur, s.laag === 'hulp' ? .7 : 1);
       for (p.k = p.k || 0; p.k < n; p.k++) {
         const a = s.q[p.k], b = s.q[p.k + 1], u = p.k / (s.q.length - 1);
         const druk = .8 + .3 * Math.sin(u * 7 + s.f) + .12 * Math.sin(u * 31 + s.f), sp = s.spits ? Math.min(1, .35 + Math.min(u, 1 - u) * s.len / 28) : 1;
         x.globalAlpha = s.a; x.lineWidth = s.w * druk * sp;
         x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke();
       }
-      if (g > 0 && g < 1) { this.punt = s.q[n]; this.gomt = false; }
+      if (g > 0 && g < 1) { this.punt = s.q[n]; this.gomt = this.veegt = false; }
     }
     streek(s) {
       const x = this.lagen[s.laag].x;
@@ -225,11 +241,24 @@
         x.fillStyle = korrel(s.kleur, .8); x.beginPath(); x.moveTo(s.x + nx, s.y + ny);
         x.quadraticCurveTo(mx + nx, my + ny, s.x + s.dx, s.y + s.dy); x.quadraticCurveTo(mx - nx, my - ny, s.x - nx, s.y - ny); x.fill();
       } else {
-        x.strokeStyle = s.zacht ? s.kleur : korrel(s.kleur, .62); x.lineWidth = s.w;
+        x.strokeStyle = s.zacht ? s.kleur : s.kool ? korrel(s.kleur, .46, 1.15) : korrel(s.kleur, .62); x.lineWidth = s.w;
         x.beginPath(); x.moveTo(s.x, s.y); x.quadraticCurveTo(mx, my, s.x + s.dx, s.y + s.dy); x.stroke();
       }
       x.globalCompositeOperation = 'source-over';
       if (s.clip) x.restore();
+    }
+    /* wazige kopie van de tekening: door te verkleinen en weer te vergroten (werkt op elke tablet) */
+    wazig() {
+      const maak = (b, w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(b, 0, 0, w, h); return c; };
+      let c = this.lagen.toon.c; for (const w of [800, 400, 200, 100, 50, 100, 200, 400]) c = maak(c, w, w * .75);
+      const p = this.x.createPattern(c, 'no-repeat'); p.setTransform(new DOMMatrix().scale(W / 400)); return p;
+    }
+    veeg(s, wazig) {
+      const x = this.lagen.toon.x, mx = s.x + s.dx / 2 - s.dy * s.bo, my = s.y + s.dy / 2 + s.dx * s.bo;
+      x.save(); x.clip(s.clip); if (s.niet) s.niet.forEach(n => x.clip(n, 'evenodd'));
+      x.lineCap = 'round'; x.lineWidth = s.w; x.globalAlpha = s.a; x.beginPath(); x.moveTo(s.x, s.y); x.quadraticCurveTo(mx, my, s.x + s.dx, s.y + s.dy);
+      x.globalCompositeOperation = 'destination-out'; x.strokeStyle = '#000'; x.stroke();
+      x.globalCompositeOperation = 'lighter'; x.strokeStyle = wazig; x.stroke(); x.restore();
     }
     /* meteen naar het begin van een deel (alles ervoor staat er al) */
     naar(si, di) {
@@ -272,9 +301,18 @@
     }
     potlood(px, py) {
       const x = this.x; x.save(); x.translate(px, py); x.rotate(.62); x.lineJoin = 'round';
+      const kool = this.les.materiaal === 'houtskool';
+      if (this.veegt) { // vingertop
+        x.fillStyle = '#e9b795'; x.strokeStyle = '#b9805d'; x.lineWidth = 2.5; x.beginPath(); x.moveTo(-23, -150); x.lineTo(-23, -8); x.quadraticCurveTo(-22, 18, 0, 18); x.quadraticCurveTo(22, 18, 23, -8); x.lineTo(23, -150); x.fill(); x.stroke();
+        x.fillStyle = '#f6d6c2'; x.beginPath(); x.roundRect(-14, -34, 28, 38, [9, 9, 13, 13]); x.fill(); x.restore(); return;
+      }
+      if (this.gomt && kool) { // kneedgom
+        x.fillStyle = '#9aa3ab'; x.beginPath(); x.moveTo(0, 4); x.bezierCurveTo(-14, -14, -40, -26, -32, -52); x.bezierCurveTo(-24, -76, 22, -80, 34, -54); x.bezierCurveTo(42, -30, 14, -16, 0, 4); x.fill(); x.fillStyle = '#b7bfc6'; x.beginPath(); x.ellipse(-6, -54, 14, 8, -.3, 0, 7); x.fill(); x.restore(); return;
+      }
       if (this.gomt) { x.fillStyle = '#e88aa0'; x.beginPath(); x.roundRect(-20, -62, 40, 66, 9); x.fill(); x.fillStyle = '#3c6fb5'; x.fillRect(-21, -62, 42, 30); x.restore(); return; }
-      x.fillStyle = POTLOOD; x.beginPath(); x.moveTo(0, 0); x.lineTo(-4, -13); x.lineTo(4, -13); x.fill();
-      x.fillStyle = '#ecc99b'; x.beginPath(); x.moveTo(-4, -13); x.lineTo(-12, -40); x.lineTo(12, -40); x.lineTo(4, -13); x.fill();
+      x.fillStyle = kool ? KOOL : POTLOOD; x.beginPath(); if (kool) { x.moveTo(-3, 0); x.lineTo(-8, -26); x.lineTo(8, -26); x.lineTo(3, 0); } else { x.moveTo(0, 0); x.lineTo(-4, -13); x.lineTo(4, -13); } x.fill();
+      x.fillStyle = '#ecc99b'; x.beginPath(); if (kool) { x.moveTo(-8, -26); x.lineTo(-13, -46); x.lineTo(13, -46); x.lineTo(8, -26); } else { x.moveTo(-4, -13); x.lineTo(-12, -40); x.lineTo(12, -40); x.lineTo(4, -13); } x.fill();
+      if (kool) { x.fillStyle = '#33302e'; x.fillRect(-13, -196, 26, 150); x.fillStyle = '#191716'; x.fillRect(5, -196, 8, 150); x.fillStyle = '#c9ccca'; x.fillRect(-13, -170, 26, 7); x.restore(); return; }
       x.fillStyle = '#f2b61b'; x.fillRect(-12, -170, 24, 130); x.fillStyle = '#d99a06'; x.fillRect(4, -170, 8, 130);
       x.fillStyle = '#b9bfc6'; x.fillRect(-12, -184, 24, 14); x.fillStyle = '#e88aa0'; x.beginPath(); x.roundRect(-12, -206, 24, 22, [8, 8, 0, 0]); x.fill();
       x.restore();

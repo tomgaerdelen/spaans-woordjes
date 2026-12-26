@@ -11,6 +11,9 @@ a{color:inherit}
 main{flex:1;outline:none;width:100%;max-width:1240px;margin:0 auto;padding:8px 24px 40px}
 .kop{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;max-width:1240px;margin:0 auto;padding:16px 24px;color:#fff}
 .merk{font-weight:800;font-size:26px;text-decoration:none;padding-top:4px}
+.links{display:flex;align-items:center;gap:20px;min-width:0}
+.terug{display:inline-flex;align-items:center;gap:6px;min-height:52px;padding:8px 20px 6px 10px;border-radius:12px;background:var(--blad);color:var(--grafiet);font:800 19px/1.1 Grandstander,sans-serif;text-decoration:none;white-space:nowrap}
+.terug svg{width:26px;height:26px;fill:currentColor;flex:none;margin-top:-3px}
 .kop nav{display:flex;gap:4px}
 .kop nav a{padding:10px 16px;text-decoration:none;border-bottom:4px solid transparent}
 .kop nav a[aria-current]{border-color:var(--geel);font-weight:700}
@@ -47,6 +50,7 @@ main{flex:1;outline:none;width:100%;max-width:1240px;margin:0 auto;padding:8px 2
 .beurt p{line-height:1.35}
 .beurt b{font:800 21px/1.2 Grandstander,sans-serif;display:block}
 .beurt .knop{background:var(--grafiet);color:#fff;flex:none}
+.beurt .knop.stil{background:transparent;color:var(--grafiet)}
 .zij{padding:20px 22px;display:flex;flex-direction:column;gap:14px;min-width:0}
 .zij h1{font-size:27px;font-weight:800}
 .zin{min-height:7.4em;font-size:18px}
@@ -58,6 +62,7 @@ main{flex:1;outline:none;width:100%;max-width:1240px;margin:0 auto;padding:8px 2
 .stappen [aria-current] i{background:var(--grafiet);border-color:var(--grafiet);color:#fff}
 .bediening{grid-column:1/-1;display:flex;align-items:center;gap:10px;padding:12px 18px;background:var(--grafiet);color:#fff}
 .bediening button{min-width:56px;height:56px;padding:0 14px;border:0;border-radius:12px;background:#474a48;color:#fff;font-weight:600;font-size:17px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.bediening button:disabled{opacity:.4;cursor:default}
 .bediening button svg{width:26px;height:26px;fill:currentColor}
 .bediening .speel{background:var(--geel);color:var(--grafiet);min-width:150px;font-weight:800;font-size:20px}
 .bediening button[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--geel)}
@@ -75,6 +80,10 @@ figure{margin:0}
 figure img{display:block;width:100%;max-height:56vh;object-fit:contain;background:#eceeea}
 figcaption{padding-top:8px;color:var(--zacht)}
 .rij{display:flex;flex-wrap:wrap;gap:14px;margin-top:22px;align-items:center}
+.keuze{border:0;padding:0;margin:22px 0 0;display:flex;flex-wrap:wrap;gap:8px 26px}
+.keuze legend{padding:0;font-weight:700}
+.keuze label{display:flex;gap:12px;align-items:center;min-height:48px;cursor:pointer}
+.keuze input{width:26px;height:26px;accent-color:#14655c}
 .vink{list-style:none;padding:0;margin:0}
 .vink label{display:flex;gap:14px;align-items:center;min-height:48px;cursor:pointer}
 .vink input{width:28px;height:28px;accent-color:#14655c;flex:none}
@@ -96,6 +105,8 @@ input[type=text],input[type=password]{font:inherit;min-height:52px;padding:8px 1
 .bestand{position:absolute;opacity:0;width:1px;height:1px}
 .bestand:focus-visible+.knop{outline:4px solid var(--geel);outline-offset:3px}
 
+/* de kop met de terugknop blijft in beeld bij het scrollen */
+@media (min-height:600px) and (min-width:561px){.kop{position:sticky;top:0;z-index:3;max-width:none;padding-left:max(24px,calc((100vw - 1192px)/2));padding-right:max(24px,calc((100vw - 1192px)/2));background:var(--mat)}}
 @media (max-width:900px){
   main{padding:0 14px 28px}.kop{padding:12px 14px}
   .les{grid-template-columns:minmax(0,1fr)}.tekenblad{border:0}
