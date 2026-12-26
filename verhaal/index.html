@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Verhalendraak</title>
+<meta name="claude:search" content="Schrijfcoach voor kinderen in het Nederlands. In zeven stappen bedenkt een kind een eigen lang verhaal over dieren en fantasie en schrijft het op papier. Een foto van het schrift geeft een compliment en vragen om verder te schrijven. Een slapende draak krijgt kleur bij elke stap. Ook: verhaal schrijven, creatief schrijven, schrijfhulp.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Grandstander:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--lucht:#ffd45e;--draak:#0d7a75;--diep:#0b4a48;--inkt:#12302f;--roos:#cf1b57;--licht:#d8f1ea;--wit:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--wit);color:var(--inkt);font:18px/1.5 "Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip}
+h1,h2,h3,.knop,.nr{font-family:Grandstander,"Comic Sans MS",sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(34px,7vw,52px);font-weight:800}
+h2{font-size:clamp(28px,5.5vw,40px);font-weight:800}
+h3{font-size:22px;font-weight:800}
+p{margin:0;max-width:62ch}
+[hidden]{display:none!important}
+main:focus{outline:none}
+.vak{max-width:860px;margin:0 auto;padding:0 20px}
+.top{background:var(--lucht);overflow:hidden}
+.top .vak{padding-top:26px;display:grid;gap:8px}
+.top svg{display:block;width:100%;max-width:900px;margin:-10px auto 0;overflow:visible}
+.onder{padding-block:26px 48px;display:grid;gap:22px}
+.knop{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 24px;border:0;border-radius:16px;background:var(--roos);color:#fff;font-size:20px;font-weight:800;text-decoration:none;text-align:center;cursor:pointer}
+.knop.rustig{background:var(--licht);color:var(--diep)}
+.knop:hover{filter:brightness(.94)}
+.knop:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:4px solid var(--inkt);outline-offset:3px}
+.rij{display:flex;flex-wrap:wrap;gap:12px}
+ol.stappen{list-style:none;margin:0;padding:0}
+.stappen a{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-bottom:2px solid var(--licht);color:inherit;text-decoration:none}
+.stappen a:hover h3{text-decoration:underline}
+.nr{display:grid;place-items:center;width:48px;height:48px;border-radius:50% 50% 50% 8px;background:var(--licht);color:var(--diep);font-size:22px;font-weight:800;padding-top:4px}
+.klaar .nr{background:var(--draak);color:#fff}
+.nu .nr{background:var(--roos);color:#fff}
+.stand{font-size:16px;white-space:nowrap}
+.kop{background:var(--draak);color:#fff}
+.kop .vak{padding-block:14px 24px;display:grid;gap:10px}
+.kop a{color:#fff;display:inline-flex;align-items:center;min-height:44px;justify-self:start;font-weight:700}
+.blad{background:#fff repeating-linear-gradient(#fff 0 34px,#cfe6f5 34px 36px);border:2px solid #cfe6f5;border-left:6px solid var(--roos);border-radius:4px 14px 14px 4px;padding:18px 20px;line-height:36px}
+.opdracht{font-size:21px}
+.duw{background:var(--lucht);border-radius:4px 18px 18px 18px;padding:16px 20px;font-size:20px}
+.machine{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.machine button{background:var(--diep);color:#fff;border:0;border-radius:14px;min-height:120px;padding:12px;font:700 19px/1.25 "Atkinson Hyperlegible",Verdana,sans-serif;cursor:pointer}
+.machine button[aria-pressed=true]{background:var(--lucht);color:var(--inkt)}
+.klein{font-size:16px}
+.keuze{border:0;margin:0;padding:0;display:grid;gap:8px}
+.keuze legend{padding:0 0 8px;font-weight:700}
+.keuze label{display:flex;gap:12px;align-items:center;min-height:48px;padding:8px 14px;background:var(--licht);border-radius:12px;cursor:pointer}
+.keuze label:has(:checked){background:var(--lucht)}
+.keuze input{width:22px;height:22px;accent-color:var(--roos);flex:none}
+.keuze label.los{background:none;padding:0;min-height:0;font-weight:700}
+.keuze .tekst{width:100%;max-width:420px;height:54px;padding:0 16px;border:3px solid var(--draak);border-radius:14px;background:#fff;color:var(--inkt);font:inherit}
+.fotos{display:flex;flex-wrap:wrap;gap:12px}
+.fotos div{position:relative}
+.fotos img{display:block;height:150px;max-width:100%;border-radius:8px}
+.fotos button{position:absolute;top:4px;right:4px;min-width:44px;height:44px;border:0;border-radius:12px;background:var(--inkt);color:#fff;font-weight:700;cursor:pointer}
+.tips{display:grid;gap:18px}
+.tips ol{margin:0;padding-left:28px;display:grid;gap:12px;font-size:20px}
+.tips li::marker{font-weight:700;color:var(--roos)}
+details{border-top:2px solid var(--licht);padding-top:10px}
+summary{cursor:pointer;min-height:44px;font-weight:700;padding-top:8px}
+.vroeger{display:grid;gap:26px;padding-top:12px}
+@media(max-width:560px){.machine{grid-template-columns:1fr}.machine button{min-height:62px}.rij .knop{flex:1 1 100%}.stand{font-size:14px}}
+@media(prefers-reduced-motion:no-preference){.adem{animation:adem 5s ease-in-out infinite;transform-origin:50% 100%}@keyframes adem{50%{transform:scaleY(1.015)}}}
+</style>
+</head>
+<body>
+<main id="scherm" tabindex="-1"></main>
+<input id="foto-kies" type="file" accept="image/*" multiple hidden>
+<script>
+{
+/* ---------- Inhoud ---------- */
+const STAPPEN=[
+{naam:'Vind je vonk',kort:'Waarover gaat je verhaal?',taken:[
+ {t:'Laat de vonken vliegen',o:'Draai aan de vonkmachine tot je iets ziet waar je nieuwsgierig van wordt. Schrijf drie vonken op die je leuk vindt.',machine:1,d:['Kies gerust iets geks. Gekke vonken geven vaak de beste verhalen.','Welke vonk zou je zelf willen lezen in een boek?','Tik op een vakje om het vast te houden en draai de rest opnieuw.']},
+ {t:'Maak de vonk van jou',o:'Kies je beste vonk en verander er minstens één ding aan. Schrijf je nieuwe vonk op.',d:['Kan je er een ander dier van maken? Of een dier dat niet bestaat?','Wat als precies het omgekeerde gebeurt?','Kan je er iets in stoppen dat jij zelf goed kent, zoals een plek of een hobby?']},
+ {t:'Je verhaal in één zin',o:'Maak deze zin af in je schrift.',b:'Mijn verhaal gaat over … die graag … wil, maar …',d:['Na "maar" komt het probleem. Wat maakt het moeilijk?','Zeg je zin luidop tegen iemand. Wil die weten hoe het verdergaat?','Je mag deze zin later nog veranderen. Hij hoeft nog niet perfect te zijn.']}]},
+{naam:'Maak je held',kort:'Wie beleeft het avontuur?',taken:[
+ {t:'Teken je held',o:'Teken je held en zet de naam erbij. Schrijf rond de tekening drie dingen die je meteen opvallen.',d:['Heeft je held een litteken, een rare staart of een vreemde kleur? Hoe komt dat?','Probeer drie namen uit en zeg ze luidop. Welke klinkt het best?','Hoe beweegt je held: sluipend, stuiterend, waggelend?']},
+ {t:'Wat wil je held het liefst?',o:'Schrijf op wat je held het allerliefste wil, en waarom.',b:'… wil heel graag …, omdat …',d:['Is je held iets of iemand kwijt?','Wil je held ergens bij horen, iets bewijzen of iemand helpen?','Wat gebeurt er als het niet lukt?']},
+ {t:'Bang en niet perfect',o:'Schrijf op waar je held bang voor is en wat je held helemaal niet goed kan.',d:['Een draak met hoogtevrees is leuker dan een draak die alles kan. Wat past bij jouw held?','Welke fout maakt je held telkens opnieuw?','Heeft je held een geheim dat niemand mag weten?']}]},
+{naam:'Vriend en vijand',kort:'Wie helpt en wie zit in de weg?',taken:[
+ {t:'Een vriend voor onderweg',o:'Bedenk een vriend die heel anders is dan je held. Schrijf op hoe die heet en wat die goed kan.',d:['Is je held stil? Dan is een vriend die nooit zwijgt misschien grappig.','Hoe hebben ze elkaar leren kennen?','Waarover maken ze soms ruzie?']},
+ {t:'Wie of wat zit in de weg?',o:'Bedenk wie of wat het je held moeilijk maakt. Dat mag een slechterik zijn, maar ook een storm, een vloek of een oud geheim.',d:['Waarom doet je slechterik dat? Een slechterik met een goede reden is extra spannend.','Wat weet de tegenstander dat je held nog niet weet?','Was de tegenstander vroeger misschien een vriend?']},
+ {t:'Laat ze praten',o:'Laat je held en de tegenstander elkaar voor het eerst ontmoeten. Schrijf vier zinnen die ze tegen elkaar zeggen.',d:['Praat de ene deftig en de andere slordig?','Wie van de twee liegt?','Wat durft je held niet te zeggen?']}]},
+{naam:'Bouw je wereld',kort:'Waar gebeurt het allemaal?',taken:[
+ {t:'Teken een kaart',o:'Teken een kaart van je wereld met minstens vier plekken. Geef elke plek een naam.',d:['Waar woont je held, en waar durft niemand naartoe?','Welke plek ziet er veilig uit, maar is het niet?','Hoe reis je van de ene plek naar de andere?']},
+ {t:'Regels voor de magie',o:'Schrijf op wat er in jouw wereld kan dat bij ons niet kan. Bedenk ook wat de magie níét kan, of wat ze kost.',d:['Als magie alles oplost, is er geen avontuur. Wanneer werkt ze niet?','Kunnen dieren er praten? Verstaan mensen hen?','Wie mag de magie gebruiken en wie niet?']},
+ {t:'Kijk, luister en ruik',o:'Kies één plek op je kaart. Schrijf op wat je held daar ziet, hoort, ruikt en voelt.',d:['Je held heeft de ogen dicht. Wat merkt die dan?','Wat is het vreemdste geluid op die plek?','Is het er anders als het nacht is?']}]},
+{naam:'Teken de verhaallijn',kort:'Wat gebeurt er eerst, en dan?',taken:[
+ {t:'Het einde en het begin',o:'Teken een lange lijn over twee bladzijden. Schrijf links hoe je verhaal begint en rechts hoe het afloopt.',d:['Is je held op het einde veranderd? Wat kan of durft die nu wel?','Weet je het einde nog niet? Bedenk er twee en kies later.','Wat is een gewone dag voor je held, net voor alles misloopt?']},
+ {t:'Er gebeurt iets!',o:'Zet kort na het begin een ster op de lijn. Schrijf erbij wat er gebeurt waardoor je held op avontuur moet.',d:['Krijgt je held een brief, een bezoeker of slecht nieuws?','Waarom kan je held niet gewoon thuisblijven?','Wat verdwijnt er plots, of wat duikt er plots op?']},
+ {t:'Het wordt moeilijker',o:'Zet drie bergjes op de lijn, elk hoger dan het vorige. Schrijf bij elk bergje wat er misgaat.',d:['Wat probeert je held eerst, en waarom lukt dat niet?','Laat de held en de vriend elkaar kwijtraken. Wat dan?','Het derde bergje is het allerspannendste. Lijkt alles daar verloren?']},
+ {t:'Maak er hoofdstukken van',o:'Knip je lijn in stukken met streepjes. Elk stuk is een hoofdstuk. Geef ze een nummer en een titel.',d:['Vijf tot acht hoofdstukken is een mooi begin.','Een goede titel verklapt niet alles. Wat maakt je nieuwsgierig?','Zitten er twee grote gebeurtenissen in één stuk? Maak er twee hoofdstukken van.']}]},
+{naam:'Schrijf je hoofdstukken',kort:'Stukje voor stukje',schrijf:1,taken:[
+ {t:'De eerste zin',o:'Schrijf drie verschillende eerste zinnen voor je hoofdstuk. Omcirkel de beste.',d:['Begin eens midden in de actie. Wat is je held nu aan het doen?','Begin met iets dat iemand zegt.','Begin met iets dat niet klopt, zodat de lezer denkt: hé?']},
+ {t:'Schrijf het hoofdstuk',o:'Kijk naar je verhaallijn en schrijf. Stop niet om fouten te verbeteren, dat doen we later. Een halve bladzijde per keer is prima.',d:['Wat ziet je held op dit moment? En wat denkt die?','Laat iemand iets zeggen. Wat antwoordt de ander?','Wat is het ergste dat nu kan gebeuren?','Schrijf niet "ze was bang", maar laat zien wat haar poten, haar hart en haar staart doen.','Welke geur of welk geluid is er plots?','Laat je held een keuze maken. Wat kiest die, en waarom?']},
+ {t:'Een einde dat nieuwsgierig maakt',o:'Schrijf een laatste zin waardoor je lezer meteen het volgende hoofdstuk wil lezen.',d:['Laat iemand op de deur kloppen. Wie is het?','Stop net voor je vertelt wat je held ziet.','Laat je held iets ontdekken dat alles verandert.']}]},
+{naam:'Maak er een boek van',kort:'Nalezen, titel en kaft',taken:[
+ {t:'Lees het luidop',o:'Lees je verhaal luidop voor. Zet een streepje waar je struikelt of waar je zelf even niet kan volgen.',d:['Lees het voor aan iemand die het nog niet kent. Welke vraag stelt die?','Lees traag. Je oren horen fouten die je ogen missen.']},
+ {t:'Drie zinnen beter maken',o:'Kies drie zinnen die een beetje saai zijn en schrijf ze opnieuw.',d:['Vervang "lopen" door een woord dat toont hóé: sluipen, strompelen, rennen.','Kan je van een lange zin twee korte maken?','Vertel je ergens dat iets eng is? Laat het zien met een detail.']},
+ {t:'Hoofdletters en punten',o:'Ga op speurtocht: begint elke zin met een hoofdletter en eindigt hij met een leesteken? Staat wat iemand zegt tussen aanhalingstekens?',d:['Leg een blad onder de regel die je nakijkt.','Twijfel je over een woord? Zet er een stipje onder en zoek het op.']},
+ {t:'Titel en kaft',o:'Bedenk drie titels, kies de beste en teken een kaft met de titel en je naam.',d:['Zit er een belangrijk voorwerp of een geheime plek in je verhaal? Dat kan een titel zijn.','Wat tonen boeken die jij graag leest op hun kaft?','Schrijf op de achterkant drie zinnen over je verhaal, zonder het einde te verklappen.']}]}
+];
+const VONK=[
+['een egel zonder stekels','een vos die nooit liegt','een draakje dat ijs spuwt','een uil met angst voor het donker','een kat met negen geheimen','een muis die op wolken loopt','een wolf die wil zingen','een otter met een toverschelp','een paard met een staart van sterren','een eekhoorn die alles vergeet','een walvis die kan vliegen','een spin die dromen weeft','een oude schildpad met een kaart op haar schild','een kraai die maar één woord zegt','een eenhoorn zonder hoorn','een das die deuren verzamelt'],
+['vindt een sleutel die ademt','krijgt een brief uit de toekomst','raakt een schaduw kwijt','moet een ei bewaken','hoort het bos fluisteren','wordt per ongeluk koning','kan plots mensen verstaan','breekt een eeuwenoude belofte','ontdekt een trap onder een boom','ruilt van lichaam met een ander dier','moet voor zonsopgang thuis zijn','vindt een spoor dat nergens eindigt','krijgt een vijand als reisgezel','wekt iets dat moest blijven slapen'],
+['in een stad onder een meer','op een eiland dat elke nacht verhuist','in een school voor toverdieren','in een bos waar het altijd herfst is','op de rug van een reus','in een bibliotheek vol levende boeken','achter een waterval','op een markt die alleen bij volle maan bestaat','in een kasteel van glas','in een land zonder kleuren','in een grot vol verloren spullen','op een schip dat door de lucht vaart','in een tuin die niemand kan verlaten','in een dorp waar niemand slaapt']];
+const HULP=['Ik weet niet hoe het verder moet','Ik wil het spannender maken','Ik wil weten of alles duidelijk is','Ik wil mijn personages echter maken'];
+
+/* ---------- Bewaren ---------- */
+const SLEUTEL='verhalendraak.v1',leeg=()=>({t:0,klaar:{},hfst:0,tips:[]});
+let S=leeg();
+const netjes=x=>({t:+x?.t||0,klaar:{...(x?.klaar||{})},hfst:+x?.hfst||0,tips:Array.isArray(x?.tips)?[...x.tips]:[]});
+try{S=netjes(JSON.parse(localStorage.getItem(SLEUTEL)))}catch{}
+function bewaar(){S.t=Date.now();try{localStorage.setItem(SLEUTEL,JSON.stringify(S))}catch{}}
+let code='';try{code=localStorage.getItem('verhalendraak.code')||''}catch{}
+const zetCode=c=>{code=c;try{c?localStorage.setItem('verhalendraak.code',c):localStorage.removeItem('verhalendraak.code')}catch{}};
+
+/* ---------- Hulpjes ---------- */
+const el=document.getElementById('scherm'),kies=document.getElementById('foto-kies');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const id=(s,k)=>s+'-'+k;
+const aantal=s=>STAPPEN[s].taken.filter((_,k)=>S.klaar[id(s,k)]).length;
+const af=s=>aantal(s)===STAPPEN[s].taken.length;
+const nu=()=>{const i=STAPPEN.findIndex((_,s)=>!af(s));return i<0?STAPPEN.length-1:i};
+const eersteOpen=s=>{const k=STAPPEN[s].taken.findIndex((_,k)=>!S.klaar[id(s,k)]);return k<0?0:k};
+const kiesUit=a=>a[Math.floor(Math.random()*a.length)];
+const datum=t=>new Date(t).toLocaleDateString('nl-BE',{weekday:'long',day:'numeric',month:'long'});
+
+/* ---------- De draak ---------- */
+function draak(){
+  const alles=STAPPEN.every((_,s)=>af(s)),n=nu();
+  const stekels=STAPPEN.map((_,s)=>{
+    const g=147-s*18.5,h=g*Math.PI/180,x=402+316*Math.cos(h),y=392-258*Math.sin(h),r=90-g;
+    const kl=af(s)?'#cf1b57':s===n?'#fff':'#5fb3a6',tx=af(s)?'#fff':'#12302f';
+    return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(r*.8).toFixed(1)})"><path d="M-40 16Q-22-20 4-66Q24-22 40 16Z" fill="${kl}"/><text y="4" text-anchor="middle" font-family="Grandstander,sans-serif" font-weight="800" font-size="30" fill="${tx}">${s+1}</text></g>`}).join('');
+  const oog=alles?'<circle cx="800" cy="306" r="17" fill="#fff"/><circle cx="804" cy="307" r="9" fill="#12302f"/><circle cx="807" cy="303" r="3" fill="#fff"/>':'<path d="M782 306q18 14 36 0" fill="none" stroke="#12302f" stroke-width="6" stroke-linecap="round"/>';
+  return `<svg viewBox="0 0 960 420" role="img" aria-label="${alles?'De draak is wakker':'Een slapende draak met zeven stekels, één per stap'}">
+  <circle cx="800" cy="110" r="58" fill="#fff3c4"/>
+  <path d="M-1500 330H0Q130 230 270 310T560 290T960 270H2500V420H-1500Z" fill="#f2a65a"/>
+  <g class="adem">${stekels}
+  <path d="M150 400C20 400 10 300 74 286C60 330 100 340 160 330Z" fill="#0b4a48"/><path d="M74 286L40 262L86 254L100 292Z" fill="#cf1b57"/>
+  <path d="M95 400C95 240 230 143 400 143S700 240 712 400Z" fill="#0d7a75"/>
+  <path d="M95 400C98 372 104 350 114 330C200 390 560 400 700 340Q709 368 712 400Z" fill="#0b4a48"/>
+  <path d="M330 330C300 240 380 190 480 214C450 236 452 256 468 272C436 274 424 292 432 316C396 306 360 310 330 330Z" fill="#5fb3a6"/></g>
+  <path d="M640 400C620 300 690 246 780 250C850 252 868 290 900 312C940 338 930 400 880 400Z" fill="#0d7a75"/>
+  <path d="M706 262L690 200L744 250ZM760 250L772 192L800 254Z" fill="#fff3c4"/>
+  <path d="M668 400C720 372 840 380 922 372Q914 400 880 400Z" fill="#5fb3a6"/>
+  <circle cx="896" cy="334" r="6" fill="#12302f"/>${oog}
+  <path d="M-1500 396H0Q240 384 480 396T960 392H2500V424H-1500Z" fill="#fff"/></svg>`;
+}
+
+/* ---------- Schermen ---------- */
+let zicht={},vonk=VONK.map(kiesUit),vast=[false,false,false],fotos=[],hulp=0,laatste=null,melding='',denkt=false,wisVraag=false;
+
+function thuis(){
+  const n=nu(),alles=STAPPEN.every((_,s)=>af(s)),begonnen=S.t>0&&Object.keys(S.klaar).length>0;
+  el.innerHTML=`<div class="top"><div class="vak"><h1>${alles?'Je draak is wakker!':'Wek de verhalendraak'}</h1>
+  <p>${alles?'Je hebt een heel boek geschreven. Lees het voor aan iedereen die je lief is.':'Verzin je eigen verhaal en schrijf het in je schrift. Bij elke stap die af is, krijgt de draak een gekleurde stekel.'}</p></div>${draak()}</div>
+  <div class="vak onder"><div class="rij">${alles?'':`<a class="knop" href="#stap-${n+1}">${begonnen?'Verder met: ':'Begin met: '}${esc(STAPPEN[n].naam.toLowerCase())}</a>`}<a class="knop rustig" href="#foto">Tips met een foto van mijn schrift</a></div>
+  <ol class="stappen">${STAPPEN.map((s,i)=>`<li class="${af(i)?'klaar':i===n?'nu':''}"><a href="#stap-${i+1}"><span class="nr">${i+1}</span><span><h3>${s.naam}</h3><span>${s.kort}</span></span><span class="stand">${af(i)?'Klaar':aantal(i)+' van '+s.taken.length}</span></a></li>`).join('')}</ol>
+  <div>${wisVraag?`<p><b>Zeker? Alle stappen en tips verdwijnen uit de app.</b> Je schrift blijft natuurlijk van jou.</p><div class="rij" style="margin-top:12px"><button class="knop" id="wis-ja">Ja, nieuw verhaal</button><button class="knop rustig" id="wis-nee">Nee, terug</button></div>`:'<button class="knop rustig" id="wis">Nieuw verhaal beginnen</button>'}</div></div>`;
+}
+
+function stap(s){
+  if(zicht.s!==s)zicht={s,k:eersteOpen(s),duw:-1};
+  const st=STAPPEN[s],k=zicht.k,t=st.taken[k],klaar=S.klaar[id(s,k)];
+  const kop=`<div class="kop"><div class="vak"><a href="#start">Terug naar de draak</a><h2>${s+1}. ${st.naam}</h2><p>${st.schrijf?`Je schrijft nu aan hoofdstuk ${S.hfst+1}.`:`Opdracht ${Math.min(k+1,st.taken.length)} van ${st.taken.length}`}</p></div></div>`;
+  if(zicht.einde){
+    const volgend=STAPPEN[s+1];
+    el.innerHTML=kop+`<div class="vak onder">${st.schrijf&&!af(s)?`<h2>Hoofdstuk ${S.hfst} staat op papier!</h2><p>Komt er nog een hoofdstuk, of is je verhaal helemaal verteld?</p><div class="rij"><button class="knop" id="nog">Volgend hoofdstuk</button><button class="knop rustig" id="verteld">Mijn verhaal is verteld</button></div>`:`<h2>Deze stap is klaar!</h2><p>${volgend?'De draak heeft er een gekleurde stekel bij. Nu verder, of morgen: allebei goed.':'Alle stekels zijn gekleurd. Ga snel kijken naar je draak.'}</p><div class="rij">${volgend?`<a class="knop" href="#stap-${s+2}">Verder: ${volgend.naam.toLowerCase()}</a>`:'<a class="knop" href="#start">Kijk naar de draak</a>'}</div>`}
+    <p>Wil je eerst weten wat er goed is en wat nog beter kan?</p><div class="rij"><a class="knop rustig" href="#foto">Tips met een foto van mijn schrift</a></div></div>`;
+    return;
+  }
+  el.innerHTML=kop+`<div class="vak onder"><h3>${t.t}</h3><p class="opdracht">${t.o}</p>
+  ${t.b?`<div class="blad">${t.b}</div>`:''}
+  ${t.machine?`<div class="machine">${vonk.map((v,i)=>`<button data-vast="${i}" aria-pressed="${vast[i]}">${v}</button>`).join('')}</div><div class="rij"><button class="knop rustig" id="draai">Draai</button></div><p class="klein">Tik op een vakje om het vast te houden.</p>`:''}
+  <div aria-live="polite">${zicht.duw>=0?`<p class="duw">${t.d[zicht.duw%t.d.length]}</p>`:''}</div>
+  <div class="rij"><button class="knop" id="gedaan">Staat in mijn schrift</button><button class="knop rustig" id="duw">${zicht.duw<0?'Ik zit vast, geef een duwtje':'Nog een duwtje'}</button></div>
+  <div class="rij">${k>0?'<button class="knop rustig" id="vorige">Vorige opdracht</button>':''}<a class="knop rustig" href="#foto">Tips met een foto</a></div>
+  ${klaar?'<p class="klein">Deze opdracht heb je al gedaan. Je mag er altijd iets aan veranderen.</p>':''}</div>`;
+}
+
+const toonTips=t=>`<div class="tips"><p class="duw">${esc(t.compliment)}</p><div><h3>Dit las ik in je schrift</h3><p>${esc(t.gelezen)}</p></div><div><h3>Hiermee kan je verder</h3><ol>${t.tips.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div></div>`;
+function foto(){
+  const oud=S.tips.filter(t=>t.id!==laatste?.id);
+  el.innerHTML=`<div class="kop"><div class="vak"><a href="#start">Terug naar de draak</a><h2>Tips bij je schrift</h2><p>Neem een foto van wat je al geschreven hebt. Je krijgt vragen en ideeën om zelf verder te schrijven.</p></div></div>
+  <div class="vak onder">
+  ${!code?`<form id="slot" class="keuze"><label class="los" for="code">Geheime code</label><input class="tekst" id="code" autocomplete="off" autocapitalize="none" spellcheck="false" required><p>Vraag de code aan een volwassene. Je moet ze maar één keer invullen.</p><div class="rij"><button class="knop">Bewaar de code</button></div></form>`:laatste&&!denkt?toonTips(laatste)+`<p>Kies één tip uit, neem je pen en schrijf verder. De rest mag je gewoon vergeten.</p><div class="rij"><a class="knop" href="#stap-${nu()+1}">Verder schrijven</a>${fotos.length?'<button class="knop rustig" id="anders">Andere tips</button>':''}<button class="knop rustig" id="nieuw">Nieuwe foto</button></div>`:`
+  <div class="rij"><button class="knop ${fotos.length?'rustig':''}" id="kies" ${denkt||fotos.length>=4?'disabled':''}>${fotos.length?'Nog een bladzijde':'Neem of kies een foto'}</button></div>
+  ${fotos.length?`<div class="fotos">${fotos.map((f,i)=>`<div><img src="${f.url}" alt="Bladzijde ${i+1}"><button data-weg="${i}" aria-label="Bladzijde ${i+1} weghalen" ${denkt?'disabled':''}>Weg</button></div>`).join('')}</div>
+  <fieldset class="keuze" ${denkt?'disabled':''}><legend>Waar wil je hulp bij?</legend>${HULP.map((h,i)=>`<label><input type="radio" name="hulp" id="hulp-${i}" value="${i}" ${i===hulp?'checked':''}>${h}</label>`).join('')}</fieldset>
+  <div class="rij"><button class="knop" id="vraag" ${denkt?'disabled':''}>${denkt?'De draak leest je verhaal…':'Vraag tips'}</button></div>`:'<p>Leg je schrift plat bij een lamp of het raam en zet de hele bladzijde op de foto. Je kan tot vier bladzijden tegelijk kiezen.</p>'}`}
+  <div role="status">${melding?`<p class="duw">${esc(melding)}</p>`:''}</div>
+  <p class="klein">De tips komen van Claude. Dat is een computerprogramma, geen mens, en het kan zich vergissen. Je foto wordt naar Claude gestuurd om je tekst te lezen. De app bewaart alleen de tips. Zet geen adres, telefoonnummer of gezicht op de foto.</p>
+  ${oud.length?`<details><summary>Vorige tips</summary><div class="vroeger">${oud.map(t=>`<section><p class="klein"><b>${datum(t.id)}</b></p>${toonTips(t)}</section>`).join('')}</div></details>`:''}</div>`;
+}
+
+/* ---------- Foto verkleinen en tips vragen ---------- */
+async function klein(bestand){
+  const bron=URL.createObjectURL(bestand);
+  try{
+    const im=new Image();im.src=bron;await im.decode();
+    const f=Math.min(1,1568/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');
+    c.width=Math.round(im.naturalWidth*f);c.height=Math.round(im.naturalHeight*f);
+    const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+    const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.8));if(!blob)throw Error('leeg');
+    return{blob,url:URL.createObjectURL(blob)};
+  }finally{URL.revokeObjectURL(bron)}
+}
+const FOUT={
+  code:'Deze code klopt niet. Vraag aan een volwassene om ze nog eens in te vullen.',
+  tegoed:'Het tegoed voor de fototips is op. Vraag een volwassene om hulp. Verder schrijven kan altijd, met de duwtjes.',
+  druk:'De draak moet even uitrusten. Probeer het over een paar minuten opnieuw.',
+  niet_ingesteld:'De fototips zijn nog niet ingesteld. Vraag een volwassene om hulp.',
+  sleutel:'De fototips zijn niet juist ingesteld. Vraag een volwassene om hulp.'};
+const basis64=blob=>new Promise((ja,nee)=>{const r=new FileReader();r.onload=()=>ja(r.result.split(',')[1]);r.onerror=nee;r.readAsDataURL(blob)});
+async function vraagTips(){
+  if(denkt||!fotos.length)return;
+  denkt=true;melding='';const vorige=laatste;laatste=null;ververs();
+  try{
+    const r=await fetch('tips',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({code,stap:nu(),hfst:S.hfst,hulp,
+      eerder:S.tips.slice(0,3).map(({gelezen,tips})=>({gelezen,tips})),fotos:await Promise.all(fotos.map(f=>basis64(f.blob)))})});
+    const j=await r.json().catch(()=>({fout:'vorm'}));
+    if(!r.ok||j.fout)throw{code:j.fout||'vorm'};
+    if(j.leesbaar===false)melding='Ik kan dit niet goed lezen. Neem de foto van recht boven je schrift, met veel licht, en probeer opnieuw.';
+    else if(!Array.isArray(j.tips)||!j.tips.length)throw{code:'vorm'};
+    else{
+      laatste={id:Date.now(),gelezen:String(j.gelezen||''),compliment:String(j.compliment||''),tips:j.tips.slice(0,3).map(String)};
+      S.tips=[laatste,...S.tips].slice(0,30);bewaar();
+    }
+  }catch(e){
+    console.warn('Tips',e);laatste=vorige;
+    if(e?.code==='code')zetCode('');
+    melding=FOUT[e?.code]||'Het lukte niet om tips te maken. Kijk of de wifi aanstaat en druk opnieuw op de knop.';
+  }
+  denkt=false;ververs(true);
+}
+
+/* ---------- Sturen ---------- */
+function ververs(naarBoven){
+  const h=location.hash.slice(1),m=h.match(/^stap-([1-7])$/),y=scrollY;
+  if(!m)zicht={};
+  if(m)stap(m[1]-1);else if(h==='foto')foto();else thuis();
+  scrollTo(0,naarBoven?0:y);if(naarBoven)el.focus({preventScroll:true});
+}
+addEventListener('hashchange',()=>{melding='';wisVraag=false;ververs(true)});
+el.addEventListener('change',e=>{if(e.target.name==='hulp')hulp=+e.target.value});
+el.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const s=zicht.s,st=STAPPEN[s];
+  if(b.dataset.vast){vast[b.dataset.vast]=!vast[b.dataset.vast];ververs();el.querySelector(`[data-vast="${b.dataset.vast}"]`)?.focus();return}
+  if(b.dataset.weg){URL.revokeObjectURL(fotos[b.dataset.weg].url);fotos.splice(b.dataset.weg,1);ververs();return}
+  const doe={
+    draai(){vonk=vonk.map((v,i)=>{if(vast[i])return v;let n;do n=kiesUit(VONK[i]);while(n===v);return n})},
+    duw(){zicht.duw++},
+    vorige(){zicht={s,k:zicht.k-1,duw:-1};return 1},
+    gedaan(){
+      const laatsteTaak=zicht.k===st.taken.length-1,wasAf=af(s);
+      if(st.schrijf&&laatsteTaak&&!wasAf)S.hfst++;   // hoofdstuk klaar; de stap zelf pas als het verhaal verteld is
+      else S.klaar[id(s,zicht.k)]=1;
+      bewaar();zicht={s,k:laatsteTaak?zicht.k:zicht.k+1,duw:-1,einde:laatsteTaak};return 1},
+    nog(){st.taken.forEach((_,k)=>delete S.klaar[id(s,k)]);bewaar();zicht={s,k:0,duw:-1};return 1},
+    verteld(){st.taken.forEach((_,k)=>S.klaar[id(s,k)]=1);bewaar();return 1},
+    kies(){kies.click()},vraag(){vraagTips()},anders(){vraagTips()},
+    nieuw(){fotos.forEach(f=>URL.revokeObjectURL(f.url));fotos=[];laatste=null;melding='';return 1},
+    wis(){wisVraag=true},'wis-nee'(){wisVraag=false},
+    'wis-ja'(){S=leeg();laatste=null;wisVraag=false;bewaar();return 1}
+  }[b.id];
+  if(!doe)return;
+  const boven=doe();ververs(!!boven);if(!boven)document.getElementById(b.id)?.focus({preventScroll:true});
+});
+el.addEventListener('submit',e=>{e.preventDefault();const c=document.getElementById('code').value.trim();if(!c)return;zetCode(c);melding='';ververs(true)});
+kies.addEventListener('change',async()=>{
+  const lijst=[...kies.files].slice(0,4-fotos.length);kies.value='';melding='';
+  for(const f of lijst)try{fotos.push(await klein(f))}catch{melding='Deze foto kan ik niet openen. Neem een nieuwe foto en probeer opnieuw.'}
+  ververs();
+});
+ververs();
+}
+</script>
+</body>
+</html>
