@@ -9,16 +9,19 @@
   };
   const VAARDIG = { vorm: 'Vorm en verhouding', lijn: 'Lijnen', schaduw: 'Licht en schaduw', textuur: 'Vacht en details' };
   const NIVEAU = ['', 'net begonnen', 'op weg', 'goed', 'sterk'];
-  const STAAT = 'tekenatelier.v1';
+  const sleutel = t => { let h = 5381; for (const c of t) h = (Math.imul(h, 33) + c.codePointAt(0)) >>> 0; return h.toString(16).padStart(8, '0'); };
+  // elk kind heeft een eigen adres (/<kind>/tekenen/) en dus een eigen map; het eerste adres houdt de oorspronkelijke namen zonder achtervoegsel
+  const KIND = sleutel(location.pathname.split('/')[1].toLowerCase()), ACHTER = KIND === '7c940d7e' ? '' : '-' + KIND;
+  const STAAT = 'tekenatelier.v1' + ACHTER, OPSLAG = 'tekenatelier' + ACHTER;
 
   /* ---------- bewaren ---------- */
   let staat = { gezien: {}, klaar: {}, traag: false, stil: false, code: '' };
   try { staat = Object.assign(staat, JSON.parse(localStorage.getItem(STAAT) || '{}')); } catch (e) { /* onleesbaar: met een lege map beginnen */ }
-  if (!staat.code) try { staat.code = localStorage.getItem('verhalendraak.code') || ''; } catch (e) { /* zelfde code als de Verhalendraak */ }
+  if (!staat.code) try { staat.code = localStorage.getItem('verhalendraak.code') || JSON.parse(localStorage.getItem('tekenatelier.v1') || '{}').code || ''; } catch (e) { /* zelfde code als de Verhalendraak of de eerste map */ }
   const bewaar = () => { try { localStorage.setItem(STAAT, JSON.stringify(staat)); } catch (e) { /* privévenster */ } };
   let _db;
   const db = () => _db || (_db = new Promise((ja, nee) => {
-    const v = indexedDB.open('tekenatelier', 1);
+    const v = indexedDB.open(OPSLAG, 1);
     v.onupgradeneeded = () => v.result.createObjectStore('pogingen', { keyPath: 'id' });
     v.onsuccess = () => ja(v.result); v.onerror = () => nee(v.error);
   }));
@@ -35,7 +38,6 @@
     e.append(...kinderen.flat().filter(k => k !== null && k !== undefined && k !== false)); return e;
   }
   const les = id => window.LESSEN.find(l => l.id === id);
-  const sleutel = t => { let h = 5381; for (const c of t) h = (Math.imul(h, 33) + c.codePointAt(0)) >>> 0; return h.toString(16).padStart(8, '0'); };
   const datum = id => new Date(id).toLocaleDateString('nl-BE', { day: 'numeric', month: 'long', year: 'numeric' });
   let opruimen = [], urls = [];
   const fotoUrl = b => { const u = URL.createObjectURL(b); urls.push(u); return u; };
