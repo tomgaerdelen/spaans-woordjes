@@ -1,0 +1,120 @@
+:root{--mat:#1b5650;--mat-lijn:#2a6b64;--mat-diep:#123f3a;--blad:#fdfdfb;--grafiet:#2e2e2e;--zacht:#5c625f;--geel:#f2b61b;--gom:#e88aa0;--lijn:#d5dad6;--accent:#c2255c}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{height:100%;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100%;display:flex;flex-direction:column;font:400 18px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;color:var(--grafiet);background-color:var(--mat);background-image:linear-gradient(var(--mat-lijn) 1px,transparent 1px),linear-gradient(90deg,var(--mat-lijn) 1px,transparent 1px);background-size:48px 48px;background-attachment:fixed}
+h1,h2,h3,.merk,button,.knop{font-family:Grandstander,"Trebuchet MS",sans-serif}
+h1,h2,h3{line-height:1.15;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:4px solid var(--geel);outline-offset:3px}
+main{flex:1;outline:none;width:100%;max-width:1240px;margin:0 auto;padding:8px 24px 40px}
+.kop{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;max-width:1240px;margin:0 auto;padding:16px 24px;color:#fff}
+.merk{font-weight:800;font-size:26px;text-decoration:none;padding-top:4px}
+.kop nav{display:flex;gap:4px}
+.kop nav a{padding:10px 16px;text-decoration:none;border-bottom:4px solid transparent}
+.kop nav a[aria-current]{border-color:var(--geel);font-weight:700}
+.knop{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:10px 24px 8px;border:0;border-radius:12px;background:var(--geel);color:var(--grafiet);font-weight:800;font-size:19px;text-decoration:none;cursor:pointer}
+.knop:active{transform:translateY(2px)}
+.knop.stil{background:transparent;box-shadow:inset 0 0 0 2px currentColor}
+.knop:disabled{opacity:.5;cursor:default}
+
+/* startscherm */
+.volgend{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);background:var(--blad);margin:8px 0 44px;box-shadow:0 14px 34px rgba(0,0,0,.28)}
+.volgend canvas{display:block;width:100%;aspect-ratio:4/3}
+.volgend div{padding:32px 36px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:16px}
+.volgend h1{font-weight:800;font-size:clamp(30px,4vw,46px)}
+.groep{margin-bottom:40px}
+.groep>h2{color:#fff;font-size:28px}
+.groep>p{color:#d9ebe8;margin:4px 0 18px;max-width:60ch}
+.bladen{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:24px;list-style:none;padding:0;margin:0}
+.vel{display:block;background:var(--blad);text-decoration:none;height:100%;box-shadow:0 6px 14px rgba(0,0,0,.22)}
+.vel img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.vel span{display:block;padding:12px 16px 16px;border-top:1px solid var(--lijn)}
+.vel b{display:block;font:600 21px/1.2 Grandstander,sans-serif}
+.vel small{font-size:16px;color:var(--zacht)}
+.vel small.klaar{color:#14655c;font-weight:700}
+.vel:hover b{text-decoration:underline}
+
+/* les */
+.les{display:grid;grid-template-columns:minmax(0,1fr) 330px;background:var(--blad);box-shadow:0 14px 34px rgba(0,0,0,.28)}
+.tekenblad{position:relative;min-width:0;border-right:1px solid var(--lijn)}
+.tekenblad canvas{display:block;width:100%;aspect-ratio:4/3;cursor:pointer}
+.beurt{padding:16px 18px;background:var(--geel);display:flex;flex-direction:column;gap:14px;align-items:stretch}
+.doel{position:absolute;inset:0;cursor:pointer;background:var(--blad)}
+.doel img{display:block;width:100%;max-height:none;aspect-ratio:4/3}
+.doel figcaption{position:absolute;left:0;bottom:22px;padding:10px 22px 8px;background:var(--grafiet);color:#fff;font:600 20px/1.2 Grandstander,sans-serif}
+.beurt p{line-height:1.35}
+.beurt b{font:800 21px/1.2 Grandstander,sans-serif;display:block}
+.beurt .knop{background:var(--grafiet);color:#fff;flex:none}
+.zij{padding:20px 22px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.zij h1{font-size:27px;font-weight:800}
+.zin{min-height:7.4em;font-size:18px}
+.stappen{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.stappen button{display:flex;gap:12px;align-items:center;width:100%;min-height:42px;padding:6px 10px;border:0;border-radius:8px;background:none;color:var(--zacht);font:400 17px/1.25 "Atkinson Hyperlegible",sans-serif;text-align:left;cursor:pointer}
+.stappen i{flex:none;width:26px;height:26px;border:2px solid #8b928e;font:700 15px/22px "Atkinson Hyperlegible",sans-serif;text-align:center}
+.stappen .gedaan i{background:#8b928e;color:#fff}
+.stappen [aria-current]{background:#eceeea;color:var(--grafiet);font-weight:700}
+.stappen [aria-current] i{background:var(--grafiet);border-color:var(--grafiet);color:#fff}
+.bediening{grid-column:1/-1;display:flex;align-items:center;gap:10px;padding:12px 18px;background:var(--grafiet);color:#fff}
+.bediening button{min-width:56px;height:56px;padding:0 14px;border:0;border-radius:12px;background:#474a48;color:#fff;font-weight:600;font-size:17px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.bediening button svg{width:26px;height:26px;fill:currentColor}
+.bediening .speel{background:var(--geel);color:var(--grafiet);min-width:150px;font-weight:800;font-size:20px}
+.bediening button[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--geel)}
+.balk{flex:1;height:8px;background:#5a5e5b;min-width:30px}
+.balk i{display:block;height:100%;width:0;background:var(--geel)}
+
+/* vellen met tekst: foto, map, ouders */
+.papier{background:var(--blad);padding:32px 36px;box-shadow:0 14px 34px rgba(0,0,0,.28);margin-bottom:28px}
+.papier h1{font-size:34px;font-weight:800;margin-bottom:10px}
+.papier h2{font-size:24px;margin:28px 0 10px}
+.papier p{max-width:66ch}
+.papier p+p{margin-top:10px}
+.naast{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:22px 0}
+figure{margin:0}
+figure img{display:block;width:100%;max-height:56vh;object-fit:contain;background:#eceeea}
+figcaption{padding-top:8px;color:var(--zacht)}
+.rij{display:flex;flex-wrap:wrap;gap:14px;margin-top:22px;align-items:center}
+.vink{list-style:none;padding:0;margin:0}
+.vink label{display:flex;gap:14px;align-items:center;min-height:48px;cursor:pointer}
+.vink input{width:28px;height:28px;accent-color:#14655c;flex:none}
+.goed{padding-left:1.2em;margin:0;max-width:66ch}
+.goed li{margin-bottom:8px}
+.tip{border-left:8px solid var(--geel);padding:4px 0 4px 20px}
+.tinten{display:grid;grid-template-columns:minmax(120px,auto) auto 1fr;gap:12px 18px;align-items:center;margin:0}
+.tinten dt{font-weight:700}
+.tinten dd{margin:0}
+.schaal{display:inline-flex}
+.schaal i{width:34px;height:26px;border:1.5px solid var(--grafiet);margin-right:-1.5px;background:#fff}
+.schaal i.v1{background:#c4c7c5}.schaal i.v2{background:#8f9391}.schaal i.v3{background:#5b5e5c}.schaal i.v4{background:#2e2e2e}
+.fout{border-left:8px solid var(--accent);padding-left:18px;margin-top:18px}
+.wacht{margin:22px 0;font:600 21px/1.4 Grandstander,sans-serif}
+.album{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:18px;margin-top:12px}
+.album a{text-decoration:none}
+.album img{height:140px;width:100%;object-fit:cover}
+input[type=text],input[type=password]{font:inherit;min-height:52px;padding:8px 14px;border:2px solid #8b928e;border-radius:8px;width:min(340px,100%)}
+.bestand{position:absolute;opacity:0;width:1px;height:1px}
+.bestand:focus-visible+.knop{outline:4px solid var(--geel);outline-offset:3px}
+
+@media (max-width:900px){
+  main{padding:0 14px 28px}.kop{padding:12px 14px}
+  .les{grid-template-columns:minmax(0,1fr)}.tekenblad{border:0}
+  .bediening{order:1;position:sticky;bottom:0;z-index:2}.zij{order:2}
+  .zin{min-height:0}
+  .volgend{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  body{font-size:17px}
+  .kop{flex-wrap:wrap;gap:0 16px}.kop nav a{padding:8px 10px}
+  .naast{grid-template-columns:1fr}.papier{padding:22px 18px}
+  .bediening{flex-wrap:wrap;padding:10px}.bediening .balk{flex-basis:100%;order:-1}.bediening .speel{flex:1;min-width:110px}
+  .tinten{grid-template-columns:1fr}.volgend div{padding:22px}
+}
+/* liggende tablet: blad, knoppen en uitleg passen samen op het scherm */
+@media (min-width:901px){
+  .leszicht main{max-width:none;padding:0 14px 14px}
+  .leszicht .kop{max-width:none;padding:8px 24px}
+  .les{width:min(100%,calc((100dvh - 160px)*4/3 + 330px));margin:0 auto}
+  .zij{max-height:calc(100dvh - 160px);overflow:auto}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}

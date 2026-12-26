@@ -1,0 +1,3 @@
+<!DOCTYPE html><meta charset="utf-8"><style>body{margin:0;background:#888}canvas{display:block;width:1000px}</style><canvas id="c"></canvas><script src="motor.js"></script><script>
+const q=new URLSearchParams(location.search);const s=document.createElement('script');s.src='lessen/'+q.get('les')+'.js';s.onload=()=>{const l=LESSEN[0],t=new Tekenaar(document.getElementById('c'),l,1.6);const n=q.get('stap');
+if(n===null)t.alles();else{const i=+n,d=l.stappen[i].delen.length-1;t.naar(i,d);t.tot(+(q.get('f')||1));t.toon()}};document.body.append(s)</script>
