@@ -55,3 +55,6 @@ Tekeningen staan in IndexedDB op het toestel, voortgang in localStorage `tekenat
 Een les kan extra stappen "maak het echt" (schaduw, glans, textuur) krijgen in `uitbreiding.js`: `window.UITBREIDING[<id>] = [{ titel, doen, uitleg, delen }]`. De app plakt ze achter de basisstappen en toont na de basis "Je tekening is klaar!" met de keuze om verder te gaan.
 Zo een les heeft ook `voorbeelden/<id>-echt.webp` nodig (1000×750), te maken met `render.html?les=<id>&echt=1`.
 `uitleg.js` telt enkel de basisstappen; de uitleg van een uitbreiding staat bij de stap zelf.
+
+## Startscherm
+Drie weergaven (`staat.sorteer`): per onderwerp (tegels, elk onderwerp een eigen scherm `#/onderwerp/<groep>`), op moeilijkheid en op tijd. Een nieuwe groep ook in `BLOKKEN` (app.js) zetten, anders heeft ze geen tegel.

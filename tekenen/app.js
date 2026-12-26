@@ -70,6 +70,23 @@
   const leesKnop = teksten => el('button', { type: 'button', class: 'knop stil', onclick: () => leesVoor(teksten), html: ic('aan') + 'Lees voor' });
 
   /* ---------- start ---------- */
+  const SORTEER = { onderwerp: 'Per onderwerp', moeilijk: 'Van makkelijk naar moeilijk', tijd: 'Hoeveel tijd heb je?' };
+  const BLOKKEN = [['Wat wil je tekenen?', ['dieren', 'bloemen', 'landschap', 'gebouwen', 'voertuigen', 'gezichten', 'fantasie', 'houtskool']], ['Leer beter tekenen', ['basis', 'eerste', 'kijken', 'schaduw', 'zelf']]];
+  const opNiveau = (a, b) => a.niveau - b.niveau || !!a.vrij - !!b.vrij || a.minuten - b.minuten;
+  const verbergKnop = opnieuw => el('button', { type: 'button', class: 'verberg', 'aria-pressed': String(!!staat.verberg), onclick: () => { staat.verberg = !staat.verberg; bewaar(); opnieuw(); } }, staat.verberg ? 'Toon ook wat klaar is' : 'Verberg wat klaar is');
+  const bladen = (ls, p, klaar) => el('ul', { class: 'bladen' }, ls.map(l => {
+    const n = p.filter(q => q.les === l.id).length;
+    const st = n ? `${n} ${n === 1 ? 'tekening' : 'tekeningen'} in je map` : klaar(l.id) ? 'Les bekeken' : staat.gezien[l.id] > 0 ? `Bezig, stap ${staat.gezien[l.id] + 1}` : '';
+    return el('li', {}, el('a', { class: 'vel', href: (l.vrij ? '#/zelf/' : '#/les/') + l.id }, l.vrij ? '' : el('img', { src: `voorbeelden/${l.id}.webp`, alt: '', loading: 'lazy', width: 1000, height: 750 }), el('span', {}, el('b', {}, l.titel), l.vrij ? el('em', {}, l.tekst.split('. ')[0] + '.') : '', el('small', {}, el('span', { class: 'bol', 'aria-hidden': 'true' }, '●'.repeat(l.niveau) + '○'.repeat(3 - l.niveau)), `${MOEILIJK[l.niveau]}, ${l.minuten} minuten${l.basis ? ', met uitbreiding' : ''}`), st ? el('small', { class: n || klaar(l.id) ? 'klaar' : undefined }, st) : '')));
+  }));
+  // een onderwerp op een eigen scherm, van makkelijk naar moeilijk
+  async function toonOnderwerp(g) {
+    const p = await pogingen(), klaar = id => staat.klaar[id] || p.some(q => q.les === id);
+    const ls = [...window.LESSEN, ...window.OPDRACHTEN].filter(l => l.groep === g && !(staat.verberg && klaar(l.id))).sort(opNiveau);
+    scherm.replaceChildren(el('section', { class: 'groep' }, el('h1', {}, GROEPEN[g][0]), el('p', {}, GROEPEN[g][1]),
+      el('div', { class: 'spring' }, verbergKnop(() => toonOnderwerp(g))),
+      ls.length ? bladen(ls, p, klaar) : el('p', {}, 'Hier heb je alles al gedaan. Knap!')));
+  }
   async function start() {
     const p = await pogingen(), klaar = id => staat.klaar[id] || p.some(q => q.les === id);
     const volg = window.LESSEN.find(l => !klaar(l.id)) || window.LESSEN[window.LESSEN.length - 1];
@@ -77,17 +94,26 @@
     const uit = [el('section', { class: 'volgend' }, c, el('div', {}, el('h1', {}, volg.titel), el('p', {}, volg.leer), el('a', { class: 'knop', href: '#/les/' + volg.id }, bezig ? 'Verder tekenen' : 'Begin met tekenen')))];
     const alles = [...window.LESSEN, ...window.OPDRACHTEN], van = g => alles.filter(l => l.groep === g);
     let dag = Math.floor(Date.now() / 864e5) % window.OPWARMING.length; const warm = el('p', {}, window.OPWARMING[dag]);
-    uit.push(el('section', { class: 'warm' }, el('div', {}, el('h2', {}, 'Twee minuten opwarmen'), warm), el('button', { type: 'button', class: 'knop stil', onclick: () => { dag = (dag + 1) % window.OPWARMING.length; warm.textContent = window.OPWARMING[dag]; } }, 'Een andere')));
-    uit.push(el('div', { class: 'spring', role: 'group', 'aria-label': 'Ga naar een onderwerp' }, Object.keys(GROEPEN).filter(g => van(g).length).map(g => { const ls = van(g), k = ls.filter(l => klaar(l.id)).length; return el('button', { type: 'button', onclick: () => $('#groep-' + g).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }) }, GROEPEN[g][0], el('small', {}, `${k} van ${ls.length}`)); })));
-    for (const g in GROEPEN) {
-      const ls = van(g); if (!ls.length) continue;
-      uit.push(el('section', { class: 'groep', id: 'groep-' + g }, el('h2', {}, GROEPEN[g][0]), el('p', {}, GROEPEN[g][1]),
-        el('ul', { class: 'bladen' }, ls.map(l => {
-          const n = p.filter(q => q.les === l.id).length;
-          const st = n ? `${n} ${n === 1 ? 'tekening' : 'tekeningen'} in je map` : klaar(l.id) ? 'Les bekeken' : staat.gezien[l.id] > 0 ? `Bezig, stap ${staat.gezien[l.id] + 1}` : '';
-          return el('li', {}, el('a', { class: 'vel', href: (l.vrij ? '#/zelf/' : '#/les/') + l.id }, l.vrij ? '' : el('img', { src: `voorbeelden/${l.id}.webp`, alt: '', loading: 'lazy', width: 1000, height: 750 }), el('span', {}, el('b', {}, l.titel), l.vrij ? el('em', {}, l.tekst.split('. ')[0] + '.') : '', el('small', {}, `${MOEILIJK[l.niveau]}, ${l.minuten} minuten${l.basis ? ', met uitbreiding' : ''}`), st ? el('small', { class: n || klaar(l.id) ? 'klaar' : undefined }, st) : '')));
-        }))));
-    }
+    const warmBlok = (el('section', { class: 'warm' }, el('div', {}, el('h2', {}, 'Twee minuten opwarmen'), warm), el('button', { type: 'button', class: 'knop stil', onclick: () => { dag = (dag + 1) % window.OPWARMING.length; warm.textContent = window.OPWARMING[dag]; } }, 'Een andere')));
+    // drie manieren om te kijken; de keuze wordt onthouden
+    const kies = el('div', { class: 'spring', role: 'group', 'aria-label': 'Sorteer de tekeningen' }), lijst = el('div');
+    const toon = () => {
+      const hoe = SORTEER[staat.sorteer] ? staat.sorteer : 'onderwerp';
+      kies.replaceChildren(...Object.entries(SORTEER).map(([k, naam]) => el('button', { type: 'button', 'aria-pressed': String(k === hoe), onclick: () => { staat.sorteer = k; bewaar(); toon(); } }, naam)),
+        hoe === 'onderwerp' ? '' : verbergKnop(toon));
+      if (hoe === 'onderwerp') lijst.replaceChildren(...BLOKKEN.map(([kop, gs]) => el('section', { class: 'groep' }, el('h2', {}, kop),
+        el('ul', { class: 'bladen tegels' }, gs.filter(g => van(g).length).map(g => {
+          const ls = van(g).sort(opNiveau), k = ls.filter(l => klaar(l.id)).length, beeld = ls.find(l => !l.vrij);
+          return el('li', {}, el('a', { class: 'vel', href: '#/onderwerp/' + g }, beeld ? el('img', { src: `voorbeelden/${beeld.id}.webp`, alt: '', loading: 'lazy', width: 1000, height: 750 }) : '', el('span', {}, el('b', {}, GROEPEN[g][0]), beeld ? '' : el('em', {}, GROEPEN[g][1]), el('small', {}, `${ls.length} ${ls.length === 1 ? 'tekening' : 'tekeningen'}, ${k} klaar`))));
+        })))));
+      else {
+        const over = alles.filter(l => !(staat.verberg && klaar(l.id))).sort(opNiveau);
+        const delen = hoe === 'moeilijk' ? [1, 2, 3].map(n => [MOEILIJK[n], over.filter(l => l.niveau === n)])
+          : [['Even tussendoor, tot 20 minuten', over.filter(l => l.minuten <= 20)], ['Een half uurtje', over.filter(l => l.minuten > 20 && l.minuten <= 30)], ['Lekker lang', over.filter(l => l.minuten > 30)]];
+        lijst.replaceChildren(...delen.filter(d => d[1].length).map(([kop, ls]) => el('section', { class: 'groep' }, el('h2', {}, kop), bladen(ls, p, klaar))));
+      }
+    };
+    toon(); uit.push(kies, lijst, warmBlok);
     scherm.replaceChildren(...uit);
     // de volgende tekening tekent zichzelf één keer
     const t = new Tekenaar(c, volg, Math.min(1.6, Math.max(.6, c.clientWidth * devicePixelRatio / 1000)));
@@ -332,8 +358,8 @@
   function zetTerug(a, l) {
     if (location.hash !== hier) { vandaan = hier; hier = location.hash; }
     const tek = vandaan.startsWith('#/tekening/') && (a === 'les' || a === 'foto' || a === 'zelf');
-    const [naar, tekst] = tek ? [vandaan, 'Mijn tekening'] : a === 'foto' && l ? (l.vrij || location.hash.endsWith('/zelf') ? ['#/zelf/' + l.id, 'Terug naar de opdracht'] : ['#/les/' + l.id, 'Terug naar de les']) : a === 'zelf' && l && !l.vrij ? ['#/les/' + l.id, 'Terug naar de les'] : a === 'tekening' ? ['#/map', 'Mijn map'] : ['#/', 'Alle lessen'];
-    terug.hidden = !(a === 'les' && l || a === 'zelf' && l || a === 'foto' && l || a === 'tekening' || a === 'map' || a === 'ouders');
+    const [naar, tekst] = tek ? [vandaan, 'Mijn tekening'] : a === 'foto' && l ? (l.vrij || location.hash.endsWith('/zelf') ? ['#/zelf/' + l.id, 'Terug naar de opdracht'] : ['#/les/' + l.id, 'Terug naar de les']) : a === 'zelf' && l && !l.vrij ? ['#/les/' + l.id, 'Terug naar de les'] : a === 'tekening' ? ['#/map', 'Mijn map'] : a === 'les' && l && (staat.sorteer || 'onderwerp') === 'onderwerp' ? ['#/onderwerp/' + l.groep, GROEPEN[l.groep][0]] : ['#/', 'Alle lessen'];
+    terug.hidden = !(a === 'onderwerp' || a === 'les' && l || a === 'zelf' && l || a === 'foto' && l || a === 'tekening' || a === 'map' || a === 'ouders');
     terug.href = naar; terug.innerHTML = ic('links') + '<span></span>'; terug.lastChild.textContent = tekst;
   }
   async function route() {
@@ -341,7 +367,7 @@
     const [, a, b, c] = location.hash.split('/'), l = les(b);
     document.querySelectorAll('[data-nav]').forEach(n => n.dataset.nav === ({ map: 'map', tekening: 'map', ouders: 'ouders' }[a] || '') ? n.setAttribute('aria-current', 'page') : n.removeAttribute('aria-current'));
     zetTerug(a, l); scrollTo(0, 0);
-    if (l && (a === 'zelf' || a === 'les' && l.vrij)) toonZelf(l); else if (a === 'les' && l) toonLes(l, c ? +c - 1 : undefined); else if (a === 'foto' && l) toonFoto(l, c === 'zelf'); else if (a === 'tekening') await toonTekening(+b); else if (a === 'map') await toonMap(); else if (a === 'ouders') toonOuders(); else await start();
+    if (l && (a === 'zelf' || a === 'les' && l.vrij)) toonZelf(l); else if (a === 'les' && l) toonLes(l, c ? +c - 1 : undefined); else if (a === 'foto' && l) toonFoto(l, c === 'zelf'); else if (a === 'tekening') await toonTekening(+b); else if (a === 'map') await toonMap(); else if (a === 'ouders') toonOuders(); else if (a === 'onderwerp' && GROEPEN[b]) await toonOnderwerp(b); else await start();
     document.title = ((a === 'les' || a === 'zelf') && l ? l.titel + ' | ' : '') + 'Tekenatelier';
   }
   addEventListener('hashchange', route); route();
