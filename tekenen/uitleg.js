@@ -305,5 +305,31 @@ window.UITLEG = {
     'Het oog staat hoog in de kop, dichter bij de hoorntjes dan bij de snoet.',
     'Teken de vlekken groot in het midden en smaller aan de randen. Dan lijkt de hals rond.',
     'Trek elk haartje van de hals weg naar buiten, in een snelle beweging.',
-    'Gebruik het wit zuinig. Een beetje licht op de juiste plek doet het meeste.']
+    'Gebruik het wit zuinig. Een beetje licht op de juiste plek doet het meeste.'],
+  lieveheersbeestje: [
+    'Zoek de ronde vorm eerst boven het papier, pas daarna zet je door.',
+    'Begin met de middelste stippen en zet daarna de andere erbij. Zo verdeel je ze mooi.',
+    'Teken telkens een pootje links en meteen hetzelfde rechts.',
+    'Kleur in een richting, dan wordt het egaal.'],
+  zonnebloem: [
+    'Het rondje mag je twee keer rondgaan, tot het goed zit.',
+    'Draai gerust je blad terwijl je de blaadjes tekent.',
+    'Trek de steel in een lange beweging, niet in kleine stukjes.',
+    'Begin met geel, het lichtste kleurtje. Donker komt altijd daarna.'],
+  cactus: [
+    'Kijk of de rand van de pot links en rechts even ver uitsteekt.',
+    'Maak de stam even breed van onder tot boven.',
+    'De armen zijn dunner dan de stam.',
+    'Stekels zijn heel kort. Til je potlood na elk streepje op.',
+    'Een zachte en een harde laag groen maken de cactus al rond.'],
+  dennenbos: [
+    'Zet eerst een stip voor de top en een lijn voor de grond. Daartussen past de boom.',
+    'Waar een boom achter een andere staat, teken je niet verder.',
+    'De sneeuw blijft wit: die hoef je niet te kleuren.',
+    'Streep altijd in dezelfde richting als de takken hangen.'],
+  appelboom: [
+    'Laat boven de stam veel plaats vrij voor de kruin.',
+    'Boogjes maak je vanuit je pols, een voor een.',
+    'Zet eerst drie appels ver van elkaar, en vul dan de rest aan.',
+    'Kleine draaiende bewegingen lijken het meest op blaadjes.']
 };
