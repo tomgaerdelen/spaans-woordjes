@@ -287,5 +287,23 @@ window.UITLEG = {
     'Kijk hoe de staart buigt. Ze is breed in het midden en smal aan het einde.',
     'Teken de druppels een voor een, en laat ze elkaar een beetje raken.',
     'Draai je hand rustig rond. Het knotje hoeft niet perfect rond te zijn.',
-    'Wissel de opening van de rondjes af, dan lijken de krullen echter.']
+    'Wissel de opening van de rondjes af, dan lijken de krullen echter.'],
+  zwaan: [
+    'Teken heel licht. Je mag de lijn een paar keer zoeken, het wit komt er straks overheen.',
+    'Kijk hoe breed het lijf is: bijna twee keer zo lang als de hals hoog is.',
+    'Houd je witte potlood schuin, dan krijg je zachte brede strepen.',
+    'Maak de punt van je potlood scherp voor het oog, of draai tot je een hoekje vindt.',
+    'Maak de golfjes onderaan groter dan bovenaan. Dan lijkt het water dichterbij.'],
+  sneeuwman: [
+    'Zwaai elke bol eerst boven het papier, en zet dan pas je potlood neer.',
+    'Draai je streepjes mee met de ronding van de bol. Niet vegen over de rand heen.',
+    'Zwart geeft af. Leg een blaadje onder je hand als je de hoed kleurt.',
+    'Zet de ogen even hoog, en de neus precies in het midden van het hoofd.',
+    'Maak sommige vlokken groot en andere klein, dat lijkt echter.'],
+  giraf: [
+    'De hals is heel lang. Laat hem gerust tot aan de onderkant van je blad lopen.',
+    'Het oog staat hoog in de kop, dichter bij de hoorntjes dan bij de snoet.',
+    'Teken de vlekken groot in het midden en smaller aan de randen. Dan lijkt de hals rond.',
+    'Trek elk haartje van de hals weg naar buiten, in een snelle beweging.',
+    'Gebruik het wit zuinig. Een beetje licht op de juiste plek doet het meeste.']
 };
