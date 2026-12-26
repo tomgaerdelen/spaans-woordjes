@@ -146,3 +146,10 @@ input[type=text],input[type=password]{font:inherit;min-height:52px;padding:8px 1
 .opdracht{font-size:22px;line-height:1.45;border-left:8px solid var(--geel);padding:4px 0 4px 20px;margin-top:16px}
 ol.goed{padding-left:1.4em}
 @media (max-width:560px){.warm{flex-direction:column;align-items:flex-start;padding:18px}}
+
+/* camerascherm in de app */
+.camera{border:0;padding:18px;width:min(920px,96vw);max-height:96dvh;background:var(--blad);color:inherit}
+.camera::backdrop{background:rgba(0,0,0,.75)}
+.camera video{display:block;width:100%;max-height:68dvh;object-fit:contain;background:#222;min-height:200px}
+.camera p{margin:12px 0}
+.knop:disabled{opacity:.45;cursor:default}

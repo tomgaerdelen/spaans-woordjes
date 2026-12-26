@@ -44,4 +44,5 @@ Extra bij `haren`: `wild`, `kort`, `dun`. Hulpfuncties voor vormen: `window.VORM
 ## Feedback
 `POST feedback` gaat naar de Cloudflare Worker (functie `tekenFeedback`), die Claude aanspreekt. Sleutel en code staan enkel daar.
 De app stuurt mee of er met potlood of houtskool getekend is. Bij zelf tekenen gaat er geen voorbeeld mee, wel de opdracht. Elk adres `/<kind>/tekenen/` heeft een eigen map en een eigen code.
+"Neem een foto" opent op Android en iPad de camera-app (`capture`), elders een camerascherm in de app zelf; "Kies een foto" neemt een bestaande.
 Tekeningen staan in IndexedDB op het toestel, voortgang in localStorage `tekenatelier.v1`. Dat formaat compatibel houden.

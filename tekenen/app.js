@@ -185,7 +185,28 @@
     c.getContext('2d').drawImage(b, 0, 0, c.width, c.height); b.close();
     return new Promise(ja => c.toBlob(ja, 'image/jpeg', .85));
   }
-  const fotoKnop = (tekst, f, stil) => [el('input', { type: 'file', accept: 'image/*', class: 'bestand', id: 'fotokeuze', onchange: e => e.target.files[0] && f(e.target.files[0]) }), el('label', { class: 'knop' + (stil ? ' stil' : ''), for: 'fotokeuze' }, tekst)];
+  /* 'Neem een foto': op Android en iPad opent dit meteen de camera-app (capture), elders een camerascherm in de app zelf */
+  const mobiel = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  const bestandKnop = (tekst, f, id, stil, camera) => { const i = el('input', { type: 'file', accept: 'image/*', class: 'bestand', id, onchange: e => { const b = e.target.files[0]; if (b) f(b); } }); if (camera) i.setAttribute('capture', 'environment'); return [i, el('label', { class: 'knop' + (stil ? ' stil' : ''), for: id }, tekst)]; };
+  const fotoKnoppen = f => [
+    !mobiel && navigator.mediaDevices && navigator.mediaDevices.getUserMedia ? el('button', { type: 'button', class: 'knop', onclick: () => camera(f) }, 'Neem een foto') : bestandKnop('Neem een foto', f, 'fotocamera', false, true),
+    bestandKnop('Kies een foto', f, 'fotokeuze', true)].flat();
+  async function camera(f) {
+    const video = el('video', { playsinline: '', autoplay: '' }), melding = el('p', { role: 'status' }, 'De camera gaat open. Kies Toestaan als je tablet dat vraagt.');
+    video.muted = true; let stroom = null, dicht = false;
+    const sluit = () => { if (dicht) return; dicht = true; if (stroom) stroom.getTracks().forEach(t => t.stop()); d.remove(); };
+    const maak = el('button', { type: 'button', class: 'knop', disabled: true, onclick: () => {
+      const c = el('canvas'); c.width = video.videoWidth; c.height = video.videoHeight; c.getContext('2d').drawImage(video, 0, 0);
+      c.toBlob(b => { sluit(); f(b); }, 'image/jpeg', .92);
+    } }, 'Maak de foto');
+    const d = el('dialog', { class: 'camera', 'aria-label': 'Foto nemen', onclose: sluit }, video, melding, el('div', { class: 'rij' }, maak, el('button', { type: 'button', class: 'knop stil', onclick: () => sluit() }, 'Stoppen')));
+    document.body.append(d); d.showModal(); opruimen.push(sluit);
+    try {
+      const s = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: { ideal: 1920 }, height: { ideal: 1440 } } });
+      if (dicht) return s.getTracks().forEach(t => t.stop());
+      stroom = s; video.srcObject = s; await video.play(); maak.disabled = false; melding.textContent = 'Hou je blad helemaal in beeld.';
+    } catch (e) { if (!dicht) melding.textContent = e.name === 'NotAllowedError' ? 'De camera mag niet open. Vraag aan mama of papa om de camera toe te staan voor deze site, of gebruik Kies een foto.' : 'Ik vind geen camera die werkt. Gebruik Kies een foto.'; }
+  }
 
   /* zelf tekenen: een opdracht zonder voorbeeldlijnen, uit een les of los */
   function toonZelf(l) {
@@ -204,7 +225,7 @@
     scherm.replaceChildren(el('section', { class: 'papier' }, el('h1', {}, 'Neem een foto van je tekening'),
       el('p', {}, 'Leg je blad plat, op een plek met veel licht. Hou je tablet er recht boven, zonder schaduw van je hand.'),
       el('fieldset', { class: 'keuze' }, el('legend', {}, 'Waarmee tekende je?'), Object.keys(MATERIAAL).map(m => el('label', {}, el('input', { type: 'radio', name: 'materiaal', checked: m === materiaal, onchange: () => { materiaal = m; } }), MATERIAAL[m]))),
-      el('div', { class: 'rij' }, fotoKnop('Foto nemen of kiezen', async b => {
+      el('div', { class: 'rij' }, fotoKnoppen(async b => {
         try { const foto = await verklein(b), p = { id: Date.now(), les: l.id, zelf: zelf || !!l.vrij, materiaal, foto, check: [], feedback: null }; await bewaarPoging(p); if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); location.hash = '#/tekening/' + p.id; }
         catch (e) { fout.textContent = e.message || 'De foto is niet bewaard. Probeer het nog eens.'; fout.hidden = false; }
       })), fout));
