@@ -3,6 +3,7 @@
   const $ = (s, w) => (w || document).querySelector(s), scherm = $('#scherm'), stem = $('#stem');
   const API = 'feedback';
   const GROEPEN = {
+    eerste: ['Makkelijk beginnen', 'Rustige tekeningen voor wie even zin heeft in iets eenvoudigs.'],
     basis: ['Opwarmen', 'Een losse hand, dat is het begin van elke tekening.'],
     kijken: ['Leren kijken', 'Teken wat je ziet, niet wat je denkt te zien. Dit maakt al je tekeningen beter.'],
     schaduw: ['Werken met schaduw', 'Van plat naar rond, met alleen licht en donker.'],
@@ -11,6 +12,8 @@
     landschap: ['Bomen en landschap', 'Zo maak je diepte: ver weg is licht, dichtbij is donker.'],
     gebouwen: ['Gebouwen', 'Dozen, buizen en kegels worden huizen, torens en kastelen.'],
     zelf: ['Zelf tekenen', 'Opdrachten zonder voorbeeld. Hier word je echt een tekenaar.'],
+    gezichten: ['Gezichten en haar', 'Waar staan de ogen echt, en hoe teken je haar dat beweegt?'],
+    voertuigen: ['Voertuigen en ruimte', 'Auto, robot, vliegtuig en ruimteschip: bouwen met eenvoudige vormen.'],
     houtskool: ['Houtskool', 'Donker, zacht en snel. Je veegt met je vinger en tekent licht met je gom.']
   };
   const VAARDIG = { vorm: 'Vorm en verhouding', lijn: 'Lijnen', schaduw: 'Licht en schaduw', textuur: 'Textuur en details' };
@@ -103,6 +106,8 @@
     const c = el('canvas', { role: 'img', 'aria-label': 'Tekenanimatie: ' + l.titel });
     const zin = el('p', { class: 'zin', 'aria-live': 'polite' }), lijst = el('ol', { class: 'stappen' }), vul = el('i');
     const beurt = el('div', { class: 'beurt', hidden: true });
+    const even = el('div', { class: 'beurt even', hidden: true }, el('p', {}, el('b', {}, 'Teken dit stukje na'), 'Neem rustig je tijd.'), el('button', { type: 'button', class: 'knop', onclick: () => verderDeel() }, 'Klaar, verder'), el('button', { type: 'button', class: 'knop stil', onclick: () => { ga(si, di); speel(true); } }, 'Leg nog eens uit'));
+    const bStukje = el('button', { type: 'button', class: 'stukje', onclick: () => { staat.perStukje = staat.perStukje === false; bewaar(); zetKnoppen(); } });
     const kijk = el('div', { class: 'kijk', hidden: true }, el('b', {}, 'Eerst kijken'), el('ol', {}, (l.kijk || []).map(t => el('li', {}, t))), el('button', { type: 'button', class: 'knop', onclick: () => wissel() }, 'Start de les'), leesKnop(l.kijk || []));
     const doel = el('figure', { class: 'doel', hidden: true, onclick: () => wissel() }, el('img', { src: `voorbeelden/${l.id}.webp`, alt: '' }), el('figcaption', {}, 'Dit ga je tekenen'));
     const knop = (naam, tekst, f, extra) => el('button', Object.assign({ type: 'button', 'aria-label': tekst, title: tekst, onclick: f, html: ic(naam) }, extra));
@@ -114,40 +119,45 @@
     l.stappen.forEach((s, i) => lijst.append(el('li', {}, el('button', { type: 'button', onclick: () => { ga(i, 0); speel(true); } }, el('i', {}, String(i + 1)), s.titel))));
     scherm.replaceChildren(el('section', { class: 'les' },
       el('div', { class: 'tekenblad' }, c, doel),
-      el('div', { class: 'zij' }, el('h1', {}, l.titel), zin, kijk, beurt, lijst),
+      el('div', { class: 'zij' }, el('h1', {}, l.titel), zin, kijk, even, beurt, lijst, bStukje),
       el('div', { class: 'bediening' }, bVorig, bSpeel, knop('weer', 'Stap opnieuw', () => opnieuw()), el('button', { type: 'button', 'aria-label': 'Volgende stap', onclick: () => volgende(), html: 'Volgende' + ic('verder') }), el('div', { class: 'balk' }, vul), bTraag, bStil)));
     const t = new Tekenaar(c, l, Math.min(1.7, Math.max(1, c.clientWidth * devicePixelRatio / 1000)));
-    let si = 0, di = 0, u = 0, speelt = false, klaarStap = false, vorig = 0, raf = 0, slot = null;
+    let wacht = false, si = 0, di = 0, u = 0, speelt = false, klaarStap = false, vorig = 0, raf = 0, slot = null;
     c.addEventListener('click', () => wissel());
 
     const deel = () => l.stappen[si].delen[di];
     const audioDuur = () => (window.DUUR || {})[sleutel(deel().zeg)] || deel().zeg.length / 14;
-    const D = () => Math.max(audioDuur() + .45, t.duur(si, di));
+    const D = () => Math.max(audioDuur() + .9, t.duur(si, di) * 1.25);
+    const tempo = () => staat.traag ? .76 : .92;
     function zetKnoppen() {
-      bSpeel.innerHTML = ic(speelt ? 'pauze' : 'speel') + (speelt ? 'Pauze' : 'Speel');
+      bSpeel.innerHTML = ic(speelt ? 'pauze' : 'speel') + (speelt ? 'Pauze' : wacht ? 'Verder' : 'Speel');
+      const per = staat.perStukje !== false; bStukje.setAttribute('aria-pressed', per); bStukje.textContent = per ? 'Wacht na elk stukje: aan' : 'Wacht na elk stukje: uit';
       bTraag.setAttribute('aria-pressed', staat.traag); bStil.innerHTML = ic(staat.stil ? 'uit' : 'aan'); bStil.setAttribute('aria-label', staat.stil ? 'Stem aanzetten' : 'Stem uitzetten');
-      bVorig.disabled = si === 0; stem.muted = staat.stil; stem.playbackRate = staat.traag ? .8 : 1;
+      bVorig.disabled = si === 0; stem.muted = staat.stil; stem.playbackRate = tempo();
     }
     function zetStap() {
       zin.textContent = deel().zeg;
       [...lijst.children].forEach((li, i) => { const b = li.firstChild; b.classList.toggle('gedaan', i < si); i === si ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'); });
       const s = l.stappen[si], tot = s.delen.length; vul.style.width = 100 * (di + Math.min(1, u / D())) / tot + '%';
     }
-    function laadStem() { stem.src = `audio/${sleutel(deel().zeg)}.mp3`; stem.playbackRate = staat.traag ? .8 : 1; }
-    function ga(s, d) { speelt = false; stem.pause(); si = s; di = d; u = 0; klaarStap = false; beurt.hidden = kijk.hidden = true; zin.hidden = false; doel.hidden = true; stopLezen(); t.naar(si, di); t.toon(); laadStem(); zetStap(); zetKnoppen(); }
+    function laadStem() { stem.src = `audio/${sleutel(deel().zeg)}.mp3`; stem.playbackRate = tempo(); }
+    function ga(s, d) { speelt = false; stem.pause(); si = s; di = d; u = 0; klaarStap = wacht = false; even.hidden = true; beurt.hidden = kijk.hidden = true; zin.hidden = false; doel.hidden = true; stopLezen(); t.naar(si, di); t.toon(); laadStem(); zetStap(); zetKnoppen(); }
     function speel(aan) {
       speelt = aan; zetKnoppen(); if (aan && !doel.hidden) { doel.hidden = kijk.hidden = true; stopLezen(); zetStap(); }
       if (aan) { if (u < audioDuur()) { stem.play().catch(() => { /* zonder stem gaat de animatie gewoon door */ }); } vorig = 0; cancelAnimationFrame(raf); raf = requestAnimationFrame(beeld); wakker(); }
       else stem.pause();
     }
-    function wissel() { if (klaarStap) return volgende(); speel(!speelt); }
+    function wissel() { if (klaarStap) return volgende(); if (wacht) return verderDeel(); speel(!speelt); }
+    function verderDeel() { wacht = false; even.hidden = true; di++; u = 0; t.begin(si, di); laadStem(); zetStap(); speel(true); }
     function volgende() { if (si < l.stappen.length - 1) { ga(si + 1, 0); speel(true); } else { ga(si, l.stappen[si].delen.length - 1); einde(); } }
+    const uitleg = i => ((window.UITLEG || {})[l.id] || [])[i];
     function einde() {
-      speelt = false; klaarStap = true; t.tot(1); t.toon(); u = D(); zetStap(); zetKnoppen();
+      speelt = wacht = false; even.hidden = true; klaarStap = true; t.tot(1); t.toon(); u = D(); zetStap(); zetKnoppen();
       const laatste = si === l.stappen.length - 1;
       staat.gezien[l.id] = laatste ? 0 : Math.max(staat.gezien[l.id] || 0, si + 1); if (laatste) staat.klaar[l.id] = true; bewaar();
       beurt.replaceChildren(el('p', {}, el('b', {}, laatste ? 'Klaar met je tekening?' : 'Jouw beurt'), laatste ? 'Werk rustig af en neem er een foto van.' : l.stappen[si].doen),
         laatste ? el('a', { class: 'knop', href: '#/foto/' + l.id }, 'Neem een foto') : el('button', { type: 'button', class: 'knop', onclick: volgende }, 'Volgende stap'),
+        uitleg(si) ? el('div', { class: 'hoe' }, el('b', {}, 'Zo doe je dat'), el('p', {}, uitleg(si)), leesKnop([uitleg(si)])) : '',
         laatste && l.zelf ? el('a', { class: 'knop stil', href: '#/zelf/' + l.id }, 'Nu zelf, zonder voorbeeld') : '',
         el('button', { type: 'button', class: 'knop stil', onclick: opnieuw }, 'Bekijk deze stap opnieuw'));
       beurt.hidden = false; zin.hidden = true;
@@ -156,12 +166,16 @@
       if (!speelt) return;
       // de stem is de klok, zodat tekening en uitleg ook op een trage tablet gelijk lopen
       if (!stem.paused && !stem.ended && stem.currentTime > 0) u = Math.max(u, stem.currentTime);
-      else u += Math.min(1, (nu - (vorig || nu)) / 1000) * (staat.traag ? .8 : 1);
+      else u += Math.min(1, (nu - (vorig || nu)) / 1000) * tempo();
       vorig = nu;
       const d = D();
       t.tot(Math.min(1, u / d)); t.toon(); zetStap();
       if (u >= d) {
-        if (di < l.stappen[si].delen.length - 1) { t.tot(1); di++; u = 0; t.begin(si, di); laadStem(); stem.play().catch(() => {}); zetStap(); }
+        if (di < l.stappen[si].delen.length - 1) {
+          t.tot(1);
+          // even stoppen zodat het kind dit stukje kan natekenen
+          if (staat.perStukje !== false && (deel().doe || []).some(o => ['lijn', 'hulp', 'toon', 'vacht', 'haren', 'gom', 'veeg', 'gomhulp'].includes(o.op))) { wacht = true; speelt = false; t.toon(); even.hidden = false; zetKnoppen(); return; }
+          di++; u = 0; t.begin(si, di); laadStem(); stem.play().catch(() => {}); zetStap(); }
         else return einde();
       }
       raf = requestAnimationFrame(beeld);

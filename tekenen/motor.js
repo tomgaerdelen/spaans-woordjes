@@ -287,7 +287,7 @@
     alles() { const l = (this.les.beeld || this.les.stappen.length) - 1; this.naar(l, this.les.stappen[l].delen.length - 1); this.tot(1); this.aant = []; this.toon(); }
     toon() {
       const x = this.x, c = this.c;
-      x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.fillStyle = '#fdfdfb'; x.fillRect(0, 0, c.width, c.height);
+      x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.fillStyle = this.les.papier || '#fdfdfb'; x.fillRect(0, 0, c.width, c.height);
       x.globalAlpha = this.hulpA; x.drawImage(this.lagen.hulp.c, 0, 0); x.globalAlpha = 1;
       x.drawImage(this.lagen.toon.c, 0, 0); x.drawImage(this.lagen.lijn.c, 0, 0);
       x.setTransform(this.s, 0, 0, this.s, 0, 0);
@@ -325,7 +325,7 @@
       }
       if (this.gomt) { x.fillStyle = '#e88aa0'; x.beginPath(); x.roundRect(-20, -62, 40, 66, 9); x.fill(); x.fillStyle = '#3c6fb5'; x.fillRect(-21, -62, 42, 30); x.restore(); return; }
       const t = this.tint, k = t && [1, 3, 5].map(i => parseInt(t.slice(i, i + 2), 16)), kleur = k && Math.max(...k) - Math.min(...k) > 45 ? t : null;
-      x.fillStyle = kool ? KOOL : kleur || POTLOOD; x.beginPath(); if (kool) { x.moveTo(-3, 0); x.lineTo(-8, -26); x.lineTo(8, -26); x.lineTo(3, 0); } else { x.moveTo(0, 0); x.lineTo(-4, -13); x.lineTo(4, -13); } x.fill();
+      x.fillStyle = kool ? t || KOOL : kleur || POTLOOD; x.beginPath(); if (kool) { x.moveTo(-3, 0); x.lineTo(-8, -26); x.lineTo(8, -26); x.lineTo(3, 0); } else { x.moveTo(0, 0); x.lineTo(-4, -13); x.lineTo(4, -13); } x.fill();
       x.fillStyle = '#ecc99b'; x.beginPath(); if (kool) { x.moveTo(-8, -26); x.lineTo(-13, -46); x.lineTo(13, -46); x.lineTo(8, -26); } else { x.moveTo(-4, -13); x.lineTo(-12, -40); x.lineTo(12, -40); x.lineTo(4, -13); } x.fill();
       if (kool) { x.fillStyle = '#33302e'; x.fillRect(-13, -196, 26, 150); x.fillStyle = '#191716'; x.fillRect(5, -196, 8, 150); x.fillStyle = '#c9ccca'; x.fillRect(-13, -170, 26, 7); x.restore(); return; }
       x.fillStyle = kleur || '#f2b61b'; x.fillRect(-12, -170, 24, 130); x.fillStyle = kleur ? 'rgba(0,0,0,.22)' : '#d99a06'; x.fillRect(4, -170, 8, 130);

@@ -41,6 +41,10 @@ Extra: `samen: true` (tegelijk met de vorige), `van`/`tot` (breuk van het deel).
 `schoon: true` bij een stap = begin met een leeg blad. `beeld: 5` bij de les = het voorbeeldbeeld is het einde van stap 5.
 Extra bij `haren`: `wild`, `kort`, `dun`. Hulpfuncties voor vormen: `window.VORM` in `motor.js`.
 
+## Tempo en uitleg
+De les wacht na elk getekend stukje (knop "Wacht na elk stukje", `staat.perStukje`). Extra uitleg per stap staat in `uitleg.js` (zelfde volgorde als de stappen) en verschijnt bij "Jouw beurt". Schrijf `zeg` uitgebreid en concreet: waar beginnen, welke kant op, hoe groot.
+`papier: '#bea482'` bij een les geeft gekleurd papier (houtskool met wit en sepia via `kleur`).
+
 ## Feedback
 `POST feedback` gaat naar de Cloudflare Worker (functie `tekenFeedback`), die Claude aanspreekt. Sleutel en code staan enkel daar.
 De app stuurt mee of er met potlood of houtskool getekend is. Bij zelf tekenen gaat er geen voorbeeld mee, wel de opdracht. Elk adres `/<kind>/tekenen/` heeft een eigen map en een eigen code.

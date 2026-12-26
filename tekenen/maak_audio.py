@@ -25,6 +25,7 @@ async def maak(k, z, slot):
 async def alles():
     slot = asyncio.Semaphore(6)
     await asyncio.gather(*(maak(k, z, slot) for k, z in zinnen.items()))
+for z in re.findall(r"'([^']{12,})'", open("uitleg.js", encoding="utf8").read()): zinnen[sleutel(z)] = z
 os.makedirs("audio", exist_ok=True)
 asyncio.run(alles())
 for p in glob.glob("audio/*.mp3"):
