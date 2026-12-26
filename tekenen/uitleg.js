@@ -331,5 +331,49 @@ window.UITLEG = {
     'Laat boven de stam veel plaats vrij voor de kruin.',
     'Boogjes maak je vanuit je pols, een voor een.',
     'Zet eerst drie appels ver van elkaar, en vul dan de rest aan.',
-    'Kleine draaiende bewegingen lijken het meest op blaadjes.']
+    'Kleine draaiende bewegingen lijken het meest op blaadjes.'],
+  profielmeisje: [
+    'De cirkel is alleen hulp. Teken hem zo zacht dat je hem haast niet ziet.',
+    'Trek de lijn traag en kijk steeds hoe ver neus en kin uitsteken.',
+    'Zet het oog niet te dicht tegen de neuslijn. Laat een klein stukje vrij.',
+    'Zwaai elke lok eerst in de lucht en trek ze dan in een keer.',
+    'Draai je blad gerust, zodat de streken makkelijk gaan.'],
+  profieljongen: [
+    'Kijk goed welke kant je op tekent: de neus komt rechts.',
+    'Teken de neus niet te groot. Een kinderneus is klein en wipt een beetje.',
+    'Het oor staat iets schuin, net zoals de kaak.',
+    'Korte haartjes zet je een voor een, met een snelle polsbeweging.',
+    'Vergelijk de voorkant en de achterkant van de nek.'],
+  schouders: [
+    'Meet met je potlood hoe breed het hoofd is, en zet die maat twee keer uit.',
+    'Denk aan een kleerhanger: schuin naar beneden, dan rond.',
+    'Teken links en meteen daarna rechts, dan blijft het gelijk.',
+    'Kleur in een richting en blijf binnen de lijnen.',
+    'Kijk eerst waar de ogen komen voor je ze zet.'],
+  lichaam: [
+    'Gebruik je lat, en zet de streepjes precies even ver uit elkaar.',
+    'Druk zo zacht dat je het straks makkelijk kan gommen.',
+    'Teken rond de stokjes, niet erop. Zo krijgt het lijf dikte.',
+    'Houd handen en voeten eenvoudig, daar hoef je niet te lang aan te werken.',
+    'Kleur eerst de randen en vul dan het midden.'],
+  huisje: [
+    'Trek lange lijnen in een keer, met je lat als steun.',
+    'Meet even hoe ver elk raam van de rand staat.',
+    'Maak de rookwolkjes rond en laat ze elkaar een beetje raken.',
+    'Kleur in een richting, dan ziet het er netjes uit.'],
+  hond: [
+    'Draai de kop eerst een paar keer zacht rond voor je doorzet.',
+    'Het witte puntje in het oog zit links boven, bij beide ogen.',
+    'Maak de pootjes even groot en zet ze op dezelfde hoogte.',
+    'Druk zacht bij de tong, dan wordt rood vanzelf roze.'],
+  wolf: [
+    'Teken de maan heel zacht, want de wolf komt ervoor.',
+    'Kijk waar de neus is, en waar de punt van het oor. Die staan dicht bij elkaar.',
+    'Laat de staart echt breed, als een pluim.',
+    'Lange streken op de rug, korte op de kop.'],
+  draak: [
+    'Teken de kop niet te klein, want er komt een groot oog in.',
+    'Zwaai de lange ruglijn eerst in de lucht.',
+    'De boogjes van de vleugel zijn hol, naar binnen gebogen.',
+    'Werk van licht naar donker: eerst geel, dan pas rood.']
 };

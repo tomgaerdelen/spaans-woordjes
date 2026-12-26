@@ -50,3 +50,8 @@ De les wacht na elk getekend stukje (knop "Wacht na elk stukje", `staat.perStukj
 De app stuurt mee of er met potlood of houtskool getekend is. Bij zelf tekenen gaat er geen voorbeeld mee, wel de opdracht. Elk adres `/<kind>/tekenen/` heeft een eigen map en een eigen code.
 "Neem een foto" opent op Android en iPad de camera-app (`capture`), elders een camerascherm in de app zelf; "Kies een foto" neemt een bestaande.
 Tekeningen staan in IndexedDB op het toestel, voortgang in localStorage `tekenatelier.v1`. Dat formaat compatibel houden.
+
+## Basis en uitbreiding
+Een les kan extra stappen "maak het echt" (schaduw, glans, textuur) krijgen in `uitbreiding.js`: `window.UITBREIDING[<id>] = [{ titel, doen, uitleg, delen }]`. De app plakt ze achter de basisstappen en toont na de basis "Je tekening is klaar!" met de keuze om verder te gaan.
+Zo een les heeft ook `voorbeelden/<id>-echt.webp` nodig (1000×750), te maken met `render.html?les=<id>&echt=1`.
+`uitleg.js` telt enkel de basisstappen; de uitleg van een uitbreiding staat bij de stap zelf.

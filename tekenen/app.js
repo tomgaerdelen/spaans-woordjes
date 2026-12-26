@@ -2,6 +2,8 @@
   'use strict';
   const $ = (s, w) => (w || document).querySelector(s), scherm = $('#scherm'), stem = $('#stem');
   const API = 'feedback';
+  // uitbreiding met schaduw en techniek: komt achter de basisstappen; l.basis = aantal basisstappen
+  for (const l of window.LESSEN) { const u = (window.UITBREIDING || {})[l.id]; if (u && !l.basis) { l.basis = l.stappen.length; l.beeld = l.beeld || l.basis; l.stappen = l.stappen.concat(u); } }
   const GROEPEN = {
     eerste: ['Makkelijk beginnen', 'Rustige tekeningen voor wie even zin heeft in iets eenvoudigs.'],
     basis: ['Opwarmen', 'Een losse hand, dat is het begin van elke tekening.'],
@@ -12,7 +14,8 @@
     landschap: ['Bomen en landschap', 'Zo maak je diepte: ver weg is licht, dichtbij is donker.'],
     gebouwen: ['Gebouwen', 'Dozen, buizen en kegels worden huizen, torens en kastelen.'],
     zelf: ['Zelf tekenen', 'Opdrachten zonder voorbeeld. Hier word je echt een tekenaar.'],
-    gezichten: ['Gezichten en haar', 'Waar staan de ogen echt, en hoe teken je haar dat beweegt?'],
+    gezichten: ['Gezichten en mensen', 'Van voren, van opzij, met schouders en helemaal rechtop.'],
+    fantasie: ['Fantasie', 'Draken en andere wezens die alleen in je hoofd bestaan.'],
     voertuigen: ['Voertuigen en ruimte', 'Auto, robot, vliegtuig en ruimteschip: bouwen met eenvoudige vormen.'],
     houtskool: ['Houtskool', 'Donker, zacht en snel. Je veegt met je vinger en tekent licht met je gom.']
   };
@@ -82,7 +85,7 @@
         el('ul', { class: 'bladen' }, ls.map(l => {
           const n = p.filter(q => q.les === l.id).length;
           const st = n ? `${n} ${n === 1 ? 'tekening' : 'tekeningen'} in je map` : klaar(l.id) ? 'Les bekeken' : staat.gezien[l.id] > 0 ? `Bezig, stap ${staat.gezien[l.id] + 1}` : '';
-          return el('li', {}, el('a', { class: 'vel', href: (l.vrij ? '#/zelf/' : '#/les/') + l.id }, l.vrij ? '' : el('img', { src: `voorbeelden/${l.id}.webp`, alt: '', loading: 'lazy', width: 1000, height: 750 }), el('span', {}, el('b', {}, l.titel), l.vrij ? el('em', {}, l.tekst.split('. ')[0] + '.') : '', el('small', {}, `${MOEILIJK[l.niveau]}, ${l.minuten} minuten`), st ? el('small', { class: n || klaar(l.id) ? 'klaar' : undefined }, st) : '')));
+          return el('li', {}, el('a', { class: 'vel', href: (l.vrij ? '#/zelf/' : '#/les/') + l.id }, l.vrij ? '' : el('img', { src: `voorbeelden/${l.id}.webp`, alt: '', loading: 'lazy', width: 1000, height: 750 }), el('span', {}, el('b', {}, l.titel), l.vrij ? el('em', {}, l.tekst.split('. ')[0] + '.') : '', el('small', {}, `${MOEILIJK[l.niveau]}, ${l.minuten} minuten${l.basis ? ', met uitbreiding' : ''}`), st ? el('small', { class: n || klaar(l.id) ? 'klaar' : undefined }, st) : '')));
         }))));
     }
     scherm.replaceChildren(...uit);
@@ -116,7 +119,7 @@
     const opnieuw = () => { ga(si, 0); speel(true); };
     const bTraag = el('button', { type: 'button', onclick: () => { staat.traag = !staat.traag; bewaar(); zetKnoppen(); } }, 'Trager');
     const bStil = el('button', { type: 'button', onclick: () => { staat.stil = !staat.stil; bewaar(); zetKnoppen(); } });
-    l.stappen.forEach((s, i) => lijst.append(el('li', {}, el('button', { type: 'button', onclick: () => { ga(i, 0); speel(true); } }, el('i', {}, String(i + 1)), s.titel))));
+    l.stappen.forEach((s, i) => lijst.append(el('li', { 'data-kop': i === l.basis && 'Uitbreiding: maak het echt' }, el('button', { type: 'button', onclick: () => { ga(i, 0); speel(true); } }, el('i', {}, String(i + 1)), s.titel))));
     scherm.replaceChildren(el('section', { class: 'les' },
       el('div', { class: 'tekenblad' }, c, doel),
       el('div', { class: 'zij' }, el('h1', {}, l.titel), zin, kijk, even, beurt, lijst, bStukje),
@@ -150,15 +153,17 @@
     function wissel() { if (klaarStap) return volgende(); if (wacht) return verderDeel(); speel(!speelt); }
     function verderDeel() { wacht = false; even.hidden = true; di++; u = 0; t.begin(si, di); laadStem(); zetStap(); speel(true); }
     function volgende() { if (si < l.stappen.length - 1) { ga(si + 1, 0); speel(true); } else { ga(si, l.stappen[si].delen.length - 1); einde(); } }
-    const uitleg = i => ((window.UITLEG || {})[l.id] || [])[i];
+    const uitleg = i => l.stappen[i].uitleg || ((window.UITLEG || {})[l.id] || [])[i];
     function einde() {
       speelt = wacht = false; even.hidden = true; klaarStap = true; t.tot(1); t.toon(); u = D(); zetStap(); zetKnoppen();
       const laatste = si === l.stappen.length - 1;
-      staat.gezien[l.id] = laatste ? 0 : Math.max(staat.gezien[l.id] || 0, si + 1); if (laatste) staat.klaar[l.id] = true; bewaar();
-      beurt.replaceChildren(el('p', {}, el('b', {}, laatste ? 'Klaar met je tekening?' : 'Jouw beurt'), laatste ? 'Werk rustig af en neem er een foto van.' : l.stappen[si].doen),
-        laatste ? el('a', { class: 'knop', href: '#/foto/' + l.id }, 'Neem een foto') : el('button', { type: 'button', class: 'knop', onclick: volgende }, 'Volgende stap'),
+      const basisKlaar = !laatste && si === l.basis - 1;
+      staat.gezien[l.id] = laatste || basisKlaar ? 0 : Math.max(staat.gezien[l.id] || 0, si + 1); if (laatste || basisKlaar) staat.klaar[l.id] = true; bewaar();
+      beurt.replaceChildren(el('p', {}, el('b', {}, laatste ? 'Klaar met je tekening?' : basisKlaar ? 'Je tekening is klaar!' : 'Jouw beurt'), laatste ? 'Werk rustig af en neem er een foto van.' : basisKlaar ? 'Wil je ze nog echter maken? In de uitbreiding werk je met schaduw en licht.' : l.stappen[si].doen),
+        ...(basisKlaar ? [el('img', { class: 'echt', src: `voorbeelden/${l.id}-echt.webp`, alt: 'Zo ziet het eruit met de uitbreiding' }), el('button', { type: 'button', class: 'knop', onclick: volgende }, 'Uitbreiding: maak het echt'), el('a', { class: 'knop stil', href: '#/foto/' + l.id }, 'Neem een foto')]
+          : [laatste ? el('a', { class: 'knop', href: '#/foto/' + l.id }, 'Neem een foto') : el('button', { type: 'button', class: 'knop', onclick: volgende }, 'Volgende stap')]),
         uitleg(si) ? el('div', { class: 'hoe' }, el('b', {}, 'Zo doe je dat'), el('p', {}, uitleg(si)), leesKnop([uitleg(si)])) : '',
-        laatste && l.zelf ? el('a', { class: 'knop stil', href: '#/zelf/' + l.id }, 'Nu zelf, zonder voorbeeld') : '',
+        (laatste || basisKlaar) && l.zelf ? el('a', { class: 'knop stil', href: '#/zelf/' + l.id }, 'Nu zelf, zonder voorbeeld') : '',
         el('button', { type: 'button', class: 'knop stil', onclick: opnieuw }, 'Bekijk deze stap opnieuw'));
       beurt.hidden = false; zin.hidden = true;
     }
