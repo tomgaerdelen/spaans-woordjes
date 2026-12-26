@@ -117,7 +117,7 @@
     scherm.replaceChildren(...uit);
     // de volgende tekening tekent zichzelf één keer
     const t = new Tekenaar(c, volg, Math.min(1.6, Math.max(.6, c.clientWidth * devicePixelRatio / 1000)));
-    if (matchMedia('(prefers-reduced-motion:reduce)').matches) return t.alles();
+    if (matchMedia('(prefers-reduced-motion:reduce)').matches) { opruimen.push(() => t.weg()); return t.alles(); }
     const delen = volg.stappen.slice(0, volg.beeld).flatMap((s, i) => s.delen.map((d, j) => [i, j, t.duur(i, j)])).filter(d => d[2] > 0), tot = delen.reduce((a, d) => a + d[2], 0);
     let k = 0, u = 0, vorig = 0, id; t.begin(delen[0][0], delen[0][1]);
     const f = nu => {
@@ -126,7 +126,7 @@
       if (k >= delen.length) { t.alles(); return; }
       t.tot(u / delen[k][2]); t.aant = []; t.toon(); id = requestAnimationFrame(f);
     };
-    id = requestAnimationFrame(f); opruimen.push(() => cancelAnimationFrame(id));
+    id = requestAnimationFrame(f); opruimen.push(() => { cancelAnimationFrame(id); t.weg(); });
   }
 
   /* ---------- les afspelen ---------- */
@@ -150,7 +150,7 @@
       el('div', { class: 'tekenblad' }, c, doel),
       el('div', { class: 'zij' }, el('h1', {}, l.titel), zin, kijk, even, beurt, lijst, bStukje),
       el('div', { class: 'bediening' }, bVorig, bSpeel, knop('weer', 'Stap opnieuw', () => opnieuw()), el('button', { type: 'button', 'aria-label': 'Volgende stap', onclick: () => volgende(), html: 'Volgende' + ic('verder') }), el('div', { class: 'balk' }, vul), bTraag, bStil)));
-    const t = new Tekenaar(c, l, Math.min(1.7, Math.max(1, c.clientWidth * devicePixelRatio / 1000)));
+    const t = new Tekenaar(c, l, Math.min(1.25, Math.max(1, c.clientWidth * devicePixelRatio / 1000)));
     let wacht = false, si = 0, di = 0, u = 0, speelt = false, klaarStap = false, vorig = 0, raf = 0, slot = null;
     c.addEventListener('click', () => wissel());
 
@@ -164,9 +164,10 @@
       bTraag.setAttribute('aria-pressed', staat.traag); bStil.innerHTML = ic(staat.stil ? 'uit' : 'aan'); bStil.setAttribute('aria-label', staat.stil ? 'Stem aanzetten' : 'Stem uitzetten');
       bVorig.disabled = si === 0; stem.muted = staat.stil; stem.playbackRate = tempo();
     }
+    let getoond = '';
     function zetStap() {
-      zin.textContent = deel().zeg;
-      [...lijst.children].forEach((li, i) => { const b = li.firstChild; b.classList.toggle('gedaan', i < si); i === si ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'); });
+      if (zin.textContent !== deel().zeg) zin.textContent = deel().zeg;
+      if (getoond !== String(si)) { getoond = String(si); [...lijst.children].forEach((li, i) => { const b = li.firstChild; b.classList.toggle('gedaan', i < si); i === si ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'); }); }
       const s = l.stappen[si], tot = s.delen.length; vul.style.width = 100 * (di + Math.min(1, u / D())) / tot + '%';
     }
     function laadStem() { stem.src = `audio/${sleutel(deel().zeg)}.mp3`; stem.playbackRate = tempo(); }
@@ -215,7 +216,7 @@
     const toets = e => { if (e.target.closest('button,a,input')) return; if (e.key === ' ') { e.preventDefault(); wissel(); } else if (e.key === 'ArrowRight') volgende(); else if (e.key === 'ArrowLeft') { ga(Math.max(0, si - 1), 0); speel(true); } };
     const zicht = () => { if (document.hidden && speelt) speel(false); };
     document.addEventListener('keydown', toets); document.addEventListener('visibilitychange', zicht);
-    opruimen.push(() => { speelt = false; stopLezen(); stem.pause(); cancelAnimationFrame(raf); if (slot) slot.release(); document.removeEventListener('keydown', toets); document.removeEventListener('visibilitychange', zicht); document.body.classList.remove('leszicht'); });
+    opruimen.push(() => { speelt = false; stopLezen(); stem.pause(); cancelAnimationFrame(raf); t.weg(); if (slot) slot.release(); document.removeEventListener('keydown', toets); document.removeEventListener('visibilitychange', zicht); document.body.classList.remove('leszicht'); });
     const s0 = beginstap !== undefined ? beginstap : staat.gezien[l.id] || 0;
     ga(Math.max(0, Math.min(l.stappen.length - 1, s0)), 0);
     if (s0 === 0) { doel.hidden = false; kijk.hidden = !l.kijk; }

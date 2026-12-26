@@ -190,6 +190,8 @@
       for (const n of ['hulp', 'toon', 'lijn']) { const c = document.createElement('canvas'); c.width = canvas.width; c.height = canvas.height; const x = c.getContext('2d'); x.setTransform(this.s, 0, 0, this.s, 0, 0); this.lagen[n] = { c, x }; }
       this.wis();
     }
+    // geheugen van de tekenvellen meteen vrijgeven als het scherm sluit
+    weg() { for (const c of [this.c, ...Object.values(this.lagen).map(l => l.c)]) c.width = c.height = 0; }
     wis() {
       for (const n in this.lagen) this.lagen[n].x.clearRect(0, 0, W, H);
       this.hulpA = 1; this.stap = 0; this.deel = 0; this.gedaan = 0; this.punt = null; this.aant = []; this.gomt = false; this.veegt = false;
