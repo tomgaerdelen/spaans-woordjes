@@ -127,3 +127,20 @@ h2{font-size:1.6rem;text-align:center;line-height:1.15;margin:4px 0 14px}
 @keyframes pop{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.15) rotate(-5deg)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-90%) scale(1)}}
 @media(max-width:420px){body:not(.thuis) .kiko{width:54px}body:not(.thuis) .wolkje{font-size:.95rem;padding:5px 10px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}.pop{animation:none}}
+
+/* gesprek met Kiko */
+.chat{display:flex;flex-direction:column;gap:10px;margin:0 0 14px}
+.bel{max-width:85%;padding:10px 14px;border-radius:20px;background:#fff;box-shadow:0 3px 0 rgba(20,33,61,.12);font-size:1.15rem}
+.bel.van-kiko{align-self:flex-start;border-bottom-left-radius:6px}
+.bel.van-jij{align-self:flex-end;border-bottom-right-radius:6px;background:#1d4e9e;color:#fff}
+.bel small{display:block;font-size:.95rem;color:#4a5573;margin-top:2px}
+.bel small[hidden]{display:none}
+.bel span{display:flex;gap:8px;margin-top:6px}
+.bel span button{font:inherit;font-size:.85rem;border:0;border-radius:999px;background:#dcebff;color:#14213d;padding:6px 12px;cursor:pointer;min-height:34px}
+.beurtvak{text-align:center}
+.beurtvak .nr{margin:0;font-size:.9rem;color:#4a5573}
+.beurtvak .opdracht{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:1.5rem;margin:2px 0 10px}
+.micro{font:800 1.3rem "Baloo 2",sans-serif;border:0;border-radius:999px;background:#e2483d;color:#fff;padding:14px 34px;box-shadow:0 5px 0 #a82f27;cursor:pointer}
+.micro.hoort{background:#2e9e6b;box-shadow:0 5px 0 #1f6d49;animation:hoort 1s ease-in-out infinite alternate}
+@keyframes hoort{to{transform:scale(1.06)}}
+@media (prefers-reduced-motion:reduce){.micro.hoort{animation:none}}

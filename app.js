@@ -108,6 +108,7 @@ function home() {
 }
 
 const SPELLEN = [
+  ["praat", "💬", "Praat met Kiko", "Een gesprekje in het Spaans", "#0c8a9a"],
   ["kaarten", "🃏", "Flashcards", "Draai de kaart om", "#1d4e9e"],
   ["kiezen", "🎯", "Kies het juiste", "Tik op het goede antwoord", "#e2483d"],
   ["luister", "👂", "Luisteren", "Welk woord hoor je?", "#8a4fc4"],
@@ -115,8 +116,9 @@ const SPELLEN = [
   ["typ", "✏️", "Schrijven", "Typ het Spaanse woord", "#e07a00"]
 ];
 function menu(sleutel, lijst, titel) {
+  const metGesprek = LESSEN.some(l => "les" + l.nr === sleutel && l.gesprek);
   praat("Wat gaan we doen?");
-  scherm.innerHTML = `<h2>${titel}</h2><div class="spellen">${SPELLEN.map(([s, pl, naam, uitleg, k]) =>
+  scherm.innerHTML = `<h2>${titel}</h2><div class="spellen">${SPELLEN.filter(([s]) => s !== "praat" || metGesprek).map(([s, pl, naam, uitleg, k]) =>
     `<a class="spel" style="--k:${k}" href="#${sleutel}/${s}"><span>${pl}</span><div><b>${naam}</b><small>${uitleg}</small></div></a>`).join("")}</div>
     <details class="lijst"><summary>📖 Bekijk de woorden</summary>${lijst.map((w, i) =>
       `<div><span>${w.pl}</span><span>${w.nl}</span><b lang="es">${w.es}</b><button data-i="${i}" aria-label="Luister">🔊</button></div>`).join("")}</details>`;
@@ -251,10 +253,121 @@ function typ(lijst, sleutel) {
   })();
 }
 
+/* ── gesprek met Kiko ── */
+const Herken = window.SpeechRecognition || window.webkitSpeechRecognition;
+let oor = null;                      // de lopende spraakherkenning
+function afstand(a, b) {
+  let rij = [...Array(b.length + 1).keys()];
+  for (let i = 1; i <= a.length; i++) {
+    let schuin = rij[0]; rij[0] = i;
+    for (let j = 1; j <= b.length; j++) {
+      const oud = rij[j];
+      rij[j] = Math.min(rij[j] + 1, rij[j - 1] + 1, schuin + (a[i - 1] !== b[j - 1]));
+      schuin = oud;
+    }
+  }
+  return rij[b.length];
+}
+function verstaan(gehoord, doel) {
+  const g = kaal(gehoord), d = kaal(doel);
+  if (doel.endsWith("…")) return (" " + g).includes(" " + d + " ") || (d === "me llamo" && (" " + g).includes(" soy "));
+  if ((" " + g + " ").includes(" " + d + " ")) return true;
+  return d.length >= 5 && 1 - afstand(g, d) / Math.max(g.length, d.length) >= .75;
+}
+function gesprek(les, sleutel) {
+  const beurten = les.gesprek, totaal = beurten.filter(b => b.j).length;
+  let i = 0, nr = 0, juist = 0;
+  praat("We praten in het Spaans. Durf maar!");
+  scherm.innerHTML = `<h2>Praat met Kiko</h2><div class="chat" id="chat" aria-live="polite"></div><div class="beurtvak" id="vak">
+    <p class="uitleg">Kiko zegt iets in het Spaans. Jij ziet in het Nederlands wat je moet zeggen.</p>
+    <div class="knoppen"><button class="knop" id="start">💬 Begin het gesprek</button></div></div>`;
+  const chat = $("#chat"), vak = $("#vak");
+  function bel(wie, es, nl) {
+    const d = document.createElement("div"); d.className = "bel van-" + wie;
+    d.innerHTML = `<b lang="es"></b>${nl ? '<small hidden></small><span><button data-a="hoor" aria-label="Nog eens horen">🔊</button><button data-a="nl">Wat betekent dat?</button></span>' : ""}`;
+    d.querySelector("b").textContent = es;
+    if (nl) {
+      d.querySelector("small").textContent = nl;
+      d.querySelector('[data-a="hoor"]').onclick = () => zeg(es);
+      d.querySelector('[data-a="nl"]').onclick = () => { const s = d.querySelector("small"); s.hidden = !s.hidden; };
+    }
+    chat.append(d); d.scrollIntoView({ block: "nearest" });
+  }
+  function volgende() {
+    if (i >= beurten.length) return einde(juist, totaal, () => gesprek(les, sleutel), sleutel);
+    const b = beurten[i];
+    if (b.k) { bel("kiko", b.k[0], b.k[1]); zeg(b.k[0].replace("👋", "")); }
+    if (!b.j) {
+      vak.innerHTML = `<div class="knoppen"><button class="knop" id="klaar">Gesprek klaar!</button></div>`;
+      $("#klaar").onclick = () => { i++; volgende(); };
+      return;
+    }
+    vraag(b.j[0], b.j[1]);
+  }
+  function vraag(opdracht, es) {
+    let fouten = 0, hulp = false, af = false;
+    vak.innerHTML = `<p class="nr">Jouw beurt · ${++nr} van ${totaal}</p><p class="opdracht">${opdracht}</p>
+      ${Herken ? '<button class="micro" id="micro">🎤 Praat</button>' : ""}
+      <p class="uitleg" id="uit" aria-live="polite"></p>
+      <div class="knoppen"><button class="knop wit" id="help">💡 Help me</button><button class="knop wit" id="tik">👆 Liever tikken</button></div>
+      <div class="keuzes" id="opties" hidden></div>`;
+    vak.scrollIntoView({ block: "nearest" });
+    const uit = $("#uit");
+    function klaar(gezegd) {
+      if (af) return; af = true; oor?.abort();
+      bel("jij", gezegd);
+      const eerste = !fouten && !hulp;
+      const w = ALLE.find(x => x.les === les.nr && kaal(x.es) === kaal(es));
+      if (w) onthoud(w, eerste);
+      if (eerste) juist++;
+      goed(); if (fouten) herkanst();
+      vak.innerHTML = ""; i++; later(volgende, 1100);
+    }
+    function fout(tekst) { if (!fouten) mis(); fouten++; uit.textContent = tekst; if (fouten >= 2) toonHulp(); }
+    function toonHulp() {
+      hulp = true;
+      uit.innerHTML = `Zeg: <b lang="es">${es}</b>`; zeg(es);
+    }
+    $("#help").onclick = toonHulp;
+    $("#tik").onclick = () => {
+      oor?.abort();
+      const anders = [...new Set(beurten.filter(x => x.j && kaal(x.j[1]) !== kaal(es)).map(x => x.j[1]))];
+      const vak2 = $("#opties"); vak2.hidden = false;
+      vak2.innerHTML = schud([es, ...schud(anders).slice(0, 2)]).map(o => `<button class="keuze" lang="es">${o}</button>`).join("");
+      vak2.querySelectorAll("button").forEach(k => k.onclick = () => {
+        if (k.textContent === es) { zeg(es); klaar(es); } else { k.classList.add("fout"); k.disabled = true; fout("Nog niet. Kies een ander."); }
+      });
+      vak2.scrollIntoView({ block: "nearest" });
+    };
+    const micro = $("#micro");
+    if (micro) micro.onclick = () => {
+      if (oor) return oor.stop();
+      window.speechSynthesis?.cancel();
+      const r = new Herken(); oor = r; r.lang = "es-ES"; r.maxAlternatives = 5;
+      micro.classList.add("hoort"); micro.textContent = "👂 Ik luister…";
+      r.onresult = e => {
+        const alt = [...e.results[0]].map(a => a.transcript);
+        const raak = alt.find(a => verstaan(a, es));
+        if (raak) klaar(es.endsWith("…") ? raak : es);
+        else fout(`Ik hoorde "${alt[0]}". Probeer nog eens.`);
+      };
+      r.onerror = e => {
+        if (af || e.error === "aborted") return;
+        uit.textContent = e.error === "no-speech" ? "Ik hoorde niets. Probeer nog eens." : "De microfoon werkt niet. Tik op \u201cLiever tikken\u201d.";
+      };
+      r.onend = () => { if (oor === r) oor = null; micro.classList.remove("hoort"); micro.textContent = "🎤 Praat"; };
+      try { r.start(); } catch (err) { oor = null; }
+    };
+    else $("#tik").click();
+  }
+  $("#start").onclick = volgende;
+}
+
 /* ── navigatie via #les2/memory, zodat de terugknop van de tablet werkt ── */
 function route() {
   beurt++; reeks = 0;
   window.SpaansAvatar?.closeStudioModal();
+  oor?.abort();
   if (window.speechSynthesis) speechSynthesis.cancel();
   const [sleutel, spel] = location.hash.slice(1).split("/");
   const les = LESSEN.find(l => "les" + l.nr === sleutel);
@@ -265,7 +378,8 @@ function route() {
   document.body.classList.toggle("thuis", !lijst);
   if (!lijst) return home();
   const titel = les ? `Les ${les.nr}: ${les.titel}` : "Alles door elkaar";
-  if (spel === "kaarten") kaarten(lijst, sleutel);
+  if (spel === "praat" && les?.gesprek) gesprek(les, sleutel);
+  else if (spel === "kaarten") kaarten(lijst, sleutel);
   else if (spel === "kiezen") quiz(lijst, sleutel, false);
   else if (spel === "luister") quiz(lijst, sleutel, true);
   else if (spel === "memory") memory(lijst, sleutel);
