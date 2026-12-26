@@ -2,10 +2,16 @@
 
 Tekenlessen als animatie met Vlaamse stem, foto van de eigen tekening met feedback, en een map die de groei toont.
 
+## Hoe we leren (niet zomaar natekenen)
+Elke les heeft drie delen: eerst kijken (vragen), samen tekenen in stappen, dan zelf zonder voorbeeld.
+Houd een mix: techniek, leren kijken, dieren, natuur, gebouwen en vrije opdrachten door elkaar in het leerpad.
+Elk onderwerp begint met een makkelijke les. Alle lessen zijn open. Lijnen: eerst in de lucht oefenen, dan in één vlotte beweging trekken.
+Vrije opdrachten en de opwarming van de dag staan in `opdrachten.js`.
+
 ## Een les toevoegen
 1. Maak `lessen/<id>.js` naar het model van `bol.js` (techniek) of `dolfijn.js` (dier).
 2. Zet de regel `<script src="lessen/<id>.js?v=1"></script>` in `index.html`, op de juiste plaats in het leerpad.
-   Nieuw onderwerp (bv. mensen, landschap)? Voeg de groep ook toe aan `GROEPEN` in `app.js`.
+   Nieuw onderwerp (bv. mensen)? Voeg de groep ook toe aan `GROEPEN` in `app.js`.
 3. Bekijk alle stappen: `contact.html?les=<id>`. Eindbeeld: `render.html?les=<id>`; bewaar dat (1000 x 750) als `voorbeelden/<id>.webp`.
 4. Stem: `python maak_audio.py` (nodig: `pip install edge-tts mutagen`). Enkel nieuwe zinnen worden ingesproken.
 5. Verhoog `?v=` in `index.html` bij gewijzigde bestanden, commit en push.
@@ -30,9 +36,12 @@ Vormen (`v`): punten `[[x, y], ...]` (vloeiend), `{ recht: [...] }`, `{ ovaal: [
 Houtskool: zet `materiaal: 'houtskool'` bij de les en `kool: true` bij `lijn`, `toon`, `vacht` en `haren` (voorbeeld: `kerkuil.js`).
 Extra: `samen: true` (tegelijk met de vorige), `van`/`tot` (breuk van het deel).
 
-`check` = vragen voor zelfcontrole, `aandacht` = waar de feedback op let.
+`check` = vragen voor zelfcontrole, `aandacht` = waar de feedback op let (hoogstens 600 tekens; hoogstens 15 stappen).
+`niveau` = 1 makkelijk, 2 iets moeilijker, 3 uitdaging. `kijk: ['...?', '...?']` op één regel = vragen vooraf, `zelf: '...'` = opdracht erna. Beide worden voorgelezen.
+`schoon: true` bij een stap = begin met een leeg blad. `beeld: 5` bij de les = het voorbeeldbeeld is het einde van stap 5.
+Extra bij `haren`: `wild`, `kort`, `dun`. Hulpfuncties voor vormen: `window.VORM` in `motor.js`.
 
 ## Feedback
 `POST feedback` gaat naar de Cloudflare Worker (functie `tekenFeedback`), die Claude aanspreekt. Sleutel en code staan enkel daar.
-De app stuurt mee of er met potlood of houtskool getekend is. Elk adres `/<kind>/tekenen/` heeft een eigen map en een eigen code.
+De app stuurt mee of er met potlood of houtskool getekend is. Bij zelf tekenen gaat er geen voorbeeld mee, wel de opdracht. Elk adres `/<kind>/tekenen/` heeft een eigen map en een eigen code.
 Tekeningen staan in IndexedDB op het toestel, voortgang in localStorage `tekenatelier.v1`. Dat formaat compatibel houden.

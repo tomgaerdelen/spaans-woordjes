@@ -3,9 +3,11 @@
   const T = [0, .13, .27, .43, .95];
   const BALK = { recht: [[110, 350], [890, 350], [890, 430], [110, 430], [110, 350]] };
   LES({
-    id: 'grijstinten', groep: 'schaduw', titel: 'Vijf grijstinten', minuten: 12,
+    id: 'grijstinten', groep: 'schaduw', titel: 'Vijf grijstinten', minuten: 12, niveau: 1,
     leer: 'Je maakt met één potlood vijf verschillende tinten grijs.',
     nodig: ['potlood HB', 'zacht potlood 2B', 'papier'],
+    kijk: ['Zoek iets wits in je kamer. Is het overal even wit?', 'Waar is de donkerste plek in de kamer?'],
+    zelf: 'Zoek vijf dingen in huis die elk een andere tint grijs hebben. Teken er vijf vakjes voor, van licht naar donker, en maak elk vakje even donker als het echte ding.',
     stappen: [
       { titel: 'Vijf vakjes', doen: 'Teken vijf vakjes naast elkaar.', delen: [
         { zeg: 'Schaduw tekenen begint met grijstinten. Teken vijf vakjes naast elkaar. Een meetlat mag.', doe: T.map((t, i) => ({ op: 'lijn', v: vak(i), dik: 2.2, a: .7 })) }] },

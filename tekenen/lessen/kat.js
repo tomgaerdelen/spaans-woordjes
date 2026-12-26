@@ -18,9 +18,11 @@
   const spv = v => v.map(a => [1000 - a[0], a[1], a[2], a[3], -a[4], a[5]]);
   const dub = v => v.concat(spv(v));
   LES({
-    id: 'kat', groep: 'dieren', titel: 'Kattenkop', minuten: 35,
+    id: 'kat', groep: 'dieren', titel: 'Kattenkop', minuten: 35, niveau: 3,
     leer: 'Je tekent een gezicht dat links en rechts gelijk is, met echte kattenogen en strepen.',
     nodig: ['potlood HB', 'zacht potlood 2B of 4B', 'gom', 'papier'],
+    kijk: ['Hoe ver staan de ogen uit elkaar: past er nog een oog tussen?', 'Staan de ogen in de helft van de kop, of hoger?', 'Welke kant wijzen de haartjes op?'],
+    zelf: 'Kies een foto van een hond of een kat die je kent. Meet eerst waar de ogen, de neus en de oren staan, en teken dan pas.',
     stappen: [
       { titel: 'Cirkel met een kruis', doen: 'Teken zacht een cirkel met een kruis erin.', delen: [
         { zeg: 'We kijken een kat recht in de ogen. Teken eerst heel zacht een grote cirkel.', doe: [{ op: 'hulp', v: { ovaal: [500, 392, 200, 192, 0] } }] },

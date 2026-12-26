@@ -9,8 +9,10 @@ def sleutel(t):                       # zelfde berekening als in app.js
     for c in t: h = (h * 33 + ord(c)) & 0xFFFFFFFF
     return format(h, "08x")
 zinnen = {}
-for f in glob.glob("lessen/*.js"):
-    for z in re.findall(r"zeg: '([^']*)'", open(f, encoding="utf8").read()): zinnen[sleutel(z)] = z
+for f in glob.glob("lessen/*.js") + ["opdrachten.js"]:
+    tekst = open(f, encoding="utf8").read()
+    vragen = [v for blok in re.findall(r"kijk: \[('.*?')\]", tekst) for v in re.findall(r"'([^']*)'", blok)]   # voorgelezen bij Eerst kijken
+    for z in re.findall(r"(?:zeg|zelf|tekst): '([^']{12,})'", tekst) + vragen: zinnen[sleutel(z)] = z
 async def maak(k, z, slot):
     p = f"audio/{k}.mp3"
     if os.path.exists(p) and os.path.getsize(p) > 0: return

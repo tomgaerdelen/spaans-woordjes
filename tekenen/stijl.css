@@ -32,7 +32,7 @@ main{flex:1;outline:none;width:100%;max-width:1240px;margin:0 auto;padding:8px 2
 .groep>p{color:#d9ebe8;margin:4px 0 18px;max-width:60ch}
 .bladen{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:24px;list-style:none;padding:0;margin:0}
 .vel{display:block;background:var(--blad);text-decoration:none;height:100%;box-shadow:0 6px 14px rgba(0,0,0,.22)}
-.vel img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.vel img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
 .vel span{display:block;padding:12px 16px 16px;border-top:1px solid var(--lijn)}
 .vel b{display:block;font:600 21px/1.2 Grandstander,sans-serif}
 .vel small{font-size:16px;color:var(--zacht)}
@@ -126,6 +126,23 @@ input[type=text],input[type=password]{font:inherit;min-height:52px;padding:8px 1
   .leszicht main{max-width:none;padding:0 14px 14px}
   .leszicht .kop{max-width:none;padding:8px 24px}
   .les{width:min(100%,calc((100dvh - 160px)*4/3 + 330px));margin:0 auto}
-  .zij{max-height:calc(100dvh - 160px);overflow:auto}
+  .zij{height:0;min-height:100%;overflow:auto}.zij>*{flex-shrink:0}.zin:has(+.kijk:not([hidden])){min-height:0}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* opwarming, onderwerpen, eerst kijken en zelf tekenen */
+.warm{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:-20px 0 32px;padding:20px 28px;background:var(--geel)}
+.warm h2{font-size:22px;margin-bottom:4px}.warm p{max-width:62ch}.warm .knop{flex:none}
+.spring{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:36px}
+.spring button{min-height:52px;padding:8px 18px 6px;border:0;border-radius:12px;background:var(--mat-diep);color:#fff;font:600 17px/1.15 Grandstander,sans-serif;cursor:pointer;text-align:left}
+.spring small{display:block;font:400 15px/1.3 "Atkinson Hyperlegible",sans-serif;color:#d9ebe8}
+.groep{scroll-margin-top:90px}
+.vel em{display:block;font-style:normal;margin:6px 0 8px;font-size:17px;line-height:1.4}
+.vel small{display:block}
+.kijk{display:flex;flex-direction:column;gap:12px;padding:16px 18px;background:#eceeea}
+.kijk b{font:800 21px/1.2 Grandstander,sans-serif}
+.kijk ol{margin:0;padding-left:1.3em;display:grid;gap:8px;line-height:1.35}
+.knop svg{width:24px;height:24px;fill:currentColor}
+.opdracht{font-size:22px;line-height:1.45;border-left:8px solid var(--geel);padding:4px 0 4px 20px;margin-top:16px}
+ol.goed{padding-left:1.4em}
+@media (max-width:560px){.warm{flex-direction:column;align-items:flex-start;padding:18px}}

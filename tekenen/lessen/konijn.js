@@ -15,9 +15,11 @@
   const OOG = { ovaal: [300, 300, 23, 20, -12, 0, 360] };
   const veld = [[240, 345, -50], [280, 270, -30], [340, 250, -10], [300, 350, 10], [380, 300, 25], [350, 380, 40], [340, 460, 80], [350, 580, 95], [430, 340, 20], [500, 310, 8], [600, 320, 18], [700, 390, 50], [745, 480, 85], [720, 580, 130], [560, 400, 15], [440, 450, 60], [440, 540, 40], [560, 480, 60], [620, 460, 35], [680, 520, 70], [600, 560, 60], [600, 610, 175], [400, 120, -78], [430, 200, -78], [500, 130, -58], [470, 200, -55]];
   LES({
-    id: 'konijn', groep: 'dieren', titel: 'Konijn', minuten: 30,
+    id: 'konijn', groep: 'dieren', titel: 'Konijn', minuten: 30, niveau: 2,
     leer: 'Je tekent een zittend dier met een dikke, zachte vacht.',
     nodig: ['potlood HB', 'zacht potlood 2B', 'gom', 'papier'],
+    kijk: ['Welke drie ovalen zie je in het konijn?', 'Zijn de oren langer of korter dan de kop?', 'Waar valt de schaduw?'],
+    zelf: 'Teken een konijn dat iets anders doet: slapen, eten of springen. Begin met zachte ovalen en kijk naar een foto uit een boek.',
     stappen: [
       { titel: 'Drie ovalen', doen: 'Teken zacht een groot ovaal, een dij en een kop.', delen: [
         { zeg: 'Een zittend konijn is een grote, ronde bol met een kleinere bol ervoor. Teken eerst heel zacht het grote lijf.', doe: [{ op: 'hulp', v: { ovaal: [560, 455, 200, 158, 16] } }] },

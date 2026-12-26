@@ -12,9 +12,11 @@
   const OOG = { ovaal: [600, 246, 17, 17, 0, 0, 360] };
   const veld = [[600, 200, 200], [520, 190, 160], [480, 260, 125], [400, 350, 130], [320, 440, 130], [620, 340, 105], [640, 420, 120], [560, 500, 160], [450, 530, 178], [340, 520, 165]];
   LES({
-    id: 'roodborstje', groep: 'dieren', titel: 'Roodborstje', minuten: 25,
+    id: 'roodborstje', groep: 'dieren', titel: 'Roodborstje', minuten: 25, niveau: 2,
     leer: 'Je leert veertjes tekenen met korte streepjes die allemaal dezelfde kant op liggen.',
     nodig: ['potlood HB', 'zacht potlood 2B', 'oranje kleurpotlood', 'gom', 'papier'],
+    kijk: ['Hoe schuin staat het lijfje?', 'Is de kop groot of klein, vergeleken met het lijf?', 'Welke kant liggen de veertjes op?'],
+    zelf: 'Kijk een paar minuten door het raam naar een vogel. Maak vijf heel snelle schetsjes van een halve minuut, met alleen een ovaal, een cirkel, een snavel en een staart.',
     stappen: [
       { titel: 'Twee ronde vormen', doen: 'Teken zacht een ei voor het lijf en een cirkel voor de kop.', delen: [
         { zeg: 'Een roodborstje is een rond, bol vogeltje. Teken eerst heel zacht een schuin ei voor het lijf.', doe: [{ op: 'hulp', v: { ovaal: [478, 414, 212, 134, -34] } }] },

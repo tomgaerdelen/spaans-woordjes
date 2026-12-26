@@ -3,9 +3,11 @@
   const LAP = [[560, 420], [680, 390], [800, 410], [900, 470], [910, 580], [840, 670], [700, 690], [580, 650], [530, 540]];
   const golf = [[560, 440, 30], [640, 420, 15], [740, 430, 35], [860, 480, 65], [580, 560, 45], [700, 540, 40], [820, 580, 75], [640, 650, 30], [780, 660, 60]];
   LES({
-    id: 'vacht', groep: 'dieren', titel: 'Zachte vacht', minuten: 15,
+    id: 'vacht', groep: 'dieren', titel: 'Zachte vacht', minuten: 15, niveau: 2,
     leer: 'Je leert korte, lange en gestreepte vacht tekenen.',
     nodig: ['potlood HB', 'zacht potlood 2B', 'papier'],
+    kijk: ['Welke kant groeien de haartjes op?', 'Waar zijn ze kort, en waar lang?', 'Zie je overal haartjes, of vooral in het donker?'],
+    zelf: 'Neem een zachte knuffel. Teken een stukje vacht zo groot als je hand, en volg de richting die je echt ziet.',
     stappen: [
       { titel: 'Eén haartje', doen: 'Oefen een rij haartjes: begin stevig en laat los op het einde.', delen: [
         { zeg: 'Een haartje is geen gewoon streepje. Het begint dik en eindigt in een heel dun puntje. Zet je potlood neer, veeg, en til het meteen op.', doe: [{ op: 'haren', v: { recht: [[110, 130], [900, 130]] }, hoek: -55, len: 62, stap: 44, dik: 6, bocht: -.2 }] },

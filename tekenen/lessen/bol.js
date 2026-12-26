@@ -2,9 +2,11 @@
   const BOL = { ovaal: [470, 330, 190, 190, 0, -110, 262] };
   const SLAG = { ovaal: [610, 508, 240, 44, -5, 0, 360] };
   LES({
-    id: 'bol', groep: 'schaduw', titel: 'Van cirkel naar bol', minuten: 15,
+    id: 'bol', groep: 'schaduw', titel: 'Van cirkel naar bol', minuten: 15, niveau: 1,
     leer: 'Met schaduw maak je van een platte cirkel een ronde bol.',
     nodig: ['potlood HB', 'zacht potlood 2B', 'gom', 'papier'],
+    kijk: ['Waar is de bol het lichtst?', 'Is de overgang van licht naar donker zacht of scherp?', 'Waar is de schaduw op de tafel het donkerst?'],
+    zelf: 'Leg een appel of een bal naast een lamp. Teken wat je echt ziet: waar valt het licht, en waar de schaduw? Verzet daarna de lamp en teken opnieuw.',
     stappen: [
       { titel: 'De cirkel', doen: 'Teken heel zacht een grote cirkel.', delen: [
         { zeg: 'Vandaag leer je een geheim van alle tekenaars. Met schaduw wordt een platte cirkel een echte, ronde bol.' },

@@ -13,9 +13,11 @@
   const LIJF = [RUG, { recht: [[500, 247], [618, 262]] }, RUG2, { recht: [[846, 424], [822, 446]] }, omk(BUIK), omk(SNUITO), omk(SNUITB)];
   const STAART = [STAART1, STAART1A, STAART2, STAART2A];
   LES({
-    id: 'dolfijn', groep: 'dieren', titel: 'Dolfijn', minuten: 20,
+    id: 'dolfijn', groep: 'dieren', titel: 'Dolfijn', minuten: 20, niveau: 2,
     leer: 'Je bouwt een dier op uit grote vormen en maakt een gladde huid rond met schaduw.',
     nodig: ['potlood HB', 'zacht potlood 2B', 'gom', 'papier'],
+    kijk: ['Welke grote boog zie je van de snuit tot de staart?', 'Hoeveel keer past de kop in de hele dolfijn?', 'Waar is de dolfijn het lichtst?'],
+    zelf: 'Teken een dolfijn of een vis die de andere kant op springt. Begin weer met de boog, en laat het licht van dezelfde kant komen.',
     stappen: [
       { titel: 'De boog', doen: 'Teken heel zacht een boog met daarop een lang ovaal.', delen: [
         { zeg: 'We tekenen een dolfijn die uit het water springt. Begin met één gebogen lijn. Dat is zijn sprong.', doe: [{ op: 'hulp', v: [[150, 392], [300, 345], [470, 330], [640, 345], [770, 390], [870, 455]] }] },

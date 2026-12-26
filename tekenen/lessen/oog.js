@@ -7,9 +7,11 @@
   const veld = [[500, 150, -80], [350, 200, -120], [250, 300, -150], [200, 420, 175], [650, 170, -55], [760, 240, -35], [830, 360, 0], [300, 520, 140], [420, 570, 110], [560, 580, 80], [700, 520, 45], [790, 450, 20]];
   const RAND = { ovaal: [502, 370, 400, 300, -4, 0, 360] };
   LES({
-    id: 'oog', groep: 'dieren', titel: 'Een glanzend dierenoog', minuten: 20,
+    id: 'oog', groep: 'dieren', titel: 'Een glanzend dierenoog', minuten: 20, niveau: 2,
     leer: 'Een oog met een glanspunt laat elk dier leven.',
     nodig: ['potlood HB', 'zacht potlood 2B of 4B', 'gom', 'papier'],
+    kijk: ['Waar zit het glanspunt?', 'Is het oogwit echt wit?', 'Welke plek is het allerdonkerst?'],
+    zelf: 'Kijk in de spiegel en teken je eigen oog. Teken alleen wat je ziet, ook de weerspiegeling van het raam.',
     stappen: [
       { titel: 'De vorm van het oog', doen: 'Teken zacht een bol en daarover een amandelvorm.', delen: [
         { zeg: 'We tekenen het oog van een hond, heel groot. Een oog is eigenlijk een bol, waar de oogleden overheen liggen. Teken dus eerst een zachte cirkel.', doe: [{ op: 'hulp', v: { ovaal: [502, 372, 190, 180, 0] } }] },

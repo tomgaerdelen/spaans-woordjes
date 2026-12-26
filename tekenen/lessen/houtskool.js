@@ -3,9 +3,11 @@
   const EI = { ovaal: [640, 540, 128, 98, -14, 0, 360] };
   const ROND = { ovaal: [640, 540, 128, 98, -14] };
   LES({
-    id: 'houtskool', groep: 'houtskool', titel: 'Werken met houtskool', minuten: 20, materiaal: 'houtskool',
+    id: 'houtskool', groep: 'houtskool', titel: 'Werken met houtskool', minuten: 20, niveau: 1, materiaal: 'houtskool',
     leer: 'Je leert breed tekenen, uitvegen met je vinger en licht terughalen met je gom.',
     nodig: ['houtskoolpotlood', 'kneedgom of zachte gom', 'stevig papier', 'een kladblaadje voor onder je hand'],
+    kijk: ['Welke streken zijn smal, en welke breed?', 'Waar is er geveegd?', 'Waar is er licht weggegomd?'],
+    zelf: 'Maak een heel blad grijs met houtskool en je vinger. Teken er dan met je gom een maan, wolken of een landschap in.',
     stappen: [
       { titel: 'Smal en breed', doen: 'Teken drie smalle lijnen en drie brede banen.', delen: [
         { zeg: 'Houtskool is donkerder en zachter dan een gewoon potlood. Het geeft ook af, dus leg een kladblaadje onder je hand.', doe: [] },

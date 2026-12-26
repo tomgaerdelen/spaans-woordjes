@@ -17,9 +17,11 @@
   const stip = [[404, 520], [452, 548], [420, 590], [470, 622], [398, 650], [446, 690], [548, 530], [592, 556], [560, 600], [606, 634], [536, 664], [584, 700], [500, 580], [506, 716], [516, 508]];
   const kruinVeld = [[500, 110, -90], [380, 160, -140], [620, 160, -40], [320, 300, 170], [680, 300, 10], [350, 430, 130], [650, 430, 50]];
   LES({
-    id: 'kerkuil', groep: 'houtskool', titel: 'Kerkuil', minuten: 35, materiaal: 'houtskool',
+    id: 'kerkuil', groep: 'houtskool', titel: 'Kerkuil', minuten: 35, niveau: 3, materiaal: 'houtskool',
     leer: 'Je tekent een witte uil in de nacht. Het donker maak je met houtskool, het licht met je gom.',
     nodig: ['houtskoolpotlood', 'kneedgom of zachte gom', 'stevig papier', 'een kladblaadje voor onder je hand'],
+    kijk: ['Welke vorm heeft het gezicht?', 'Waar is de uil bijna wit, en waar heel donker?', 'Zie je echt lijnen, of vooral vlekken?'],
+    zelf: 'Teken een ander dier van de nacht in houtskool: een vleermuis, een egel of een vos. Begin met de donkere vlekken, en teken het licht met je gom.',
     stappen: [
       { titel: 'De grote vormen', doen: 'Teken heel zacht de kop, de schouders en het hart.', delen: [
         { zeg: 'Een kerkuil heeft een wit gezicht in de vorm van een hart. Begin heel zacht met een grote, ronde kop.', doe: [{ op: 'hulp', v: { ovaal: [500, 285, 194, 192, 0] } }] },
